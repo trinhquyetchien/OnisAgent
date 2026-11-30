@@ -26,6 +26,10 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>OnisAgent uses the microphone to turn your spoken chat into text.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>OnisAgent uses speech recognition to understand your voice chat.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

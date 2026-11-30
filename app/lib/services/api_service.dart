@@ -162,6 +162,7 @@ class ApiService {
     bool userConfirmed = false,
     String? idempotencyKey,
     String? userId,
+    String responseMode = 'text',
   }) async {
     final response = await _client.post(
       _uri('/api/v1/chat'),
@@ -171,6 +172,7 @@ class ApiService {
         'session_id': sessionId,
         'user_id': userId ?? 'default_user',
         'user_confirmed': userConfirmed,
+        'response_mode': responseMode,
         'idempotency_key': ?idempotencyKey,
         ...?(slots == null ? null : {'slots': slots}),
       }),
