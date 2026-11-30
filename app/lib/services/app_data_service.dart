@@ -268,6 +268,12 @@ class AppDataService extends ChangeNotifier {
     notifyListeners();
   }
 
+  void clearChatHistory() {
+    if (_messages.isEmpty) return;
+    _messages.clear();
+    notifyListeners();
+  }
+
   void addChatHitlProposal({
     required String action,
     required Map<String, dynamic> payload,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../models/auth_user.dart';
+import '../app_data_service.dart';
 import 'auth_service_interface.dart';
 import 'api_auth_service.dart';
 
@@ -51,7 +52,7 @@ class AuthStateNotifier extends ChangeNotifier {
     try {
       final session = await _authService.getCurrentSession();
       if (session != null) {
-        _currentUser = session.user;
+        _setCurrentUser(session.user);
         if (session.user.isEmailVerified) {
           _status = AuthStatus.authenticated;
         } else {
@@ -59,9 +60,11 @@ class AuthStateNotifier extends ChangeNotifier {
           _status = AuthStatus.unverified;
         }
       } else {
+        _setCurrentUser(null);
         _status = AuthStatus.unauthenticated;
       }
     } catch (e) {
+      _setCurrentUser(null);
       _status = AuthStatus.unauthenticated;
       _errorMessage = e.toString();
     } finally {
@@ -86,7 +89,7 @@ class AuthStateNotifier extends ChangeNotifier {
         password: password,
         rememberMe: rememberMe,
       );
-      _currentUser = session.user;
+      _setCurrentUser(session.user);
 
       if (session.user.isEmailVerified) {
         _status = AuthStatus.authenticated;
@@ -124,7 +127,7 @@ class AuthStateNotifier extends ChangeNotifier {
         email: email,
         password: password,
       );
-      _currentUser = session.user;
+      _setCurrentUser(session.user);
       _pendingVerificationEmail = session.user.email;
       _status = AuthStatus.unverified;
       return true;
@@ -148,7 +151,7 @@ class AuthStateNotifier extends ChangeNotifier {
 
     try {
       final session = await _authService.loginWithSocial(provider: provider);
-      _currentUser = session.user;
+      _setCurrentUser(session.user);
       _status = AuthStatus.authenticated;
       _pendingVerificationEmail = null;
       return true;
@@ -307,12 +310,19 @@ class AuthStateNotifier extends ChangeNotifier {
     try {
       await _authService.logout();
     } finally {
-      _currentUser = null;
+      _setCurrentUser(null, forceClear: true);
       _pendingVerificationEmail = null;
       _status = AuthStatus.unauthenticated;
       _errorMessage = null;
       _isLoading = false;
       notifyListeners();
     }
+  }
+
+  void _setCurrentUser(AuthUser? user, {bool forceClear = false}) {
+    if (forceClear || _currentUser?.id != user?.id) {
+      AppDataService().clearChatHistory();
+    }
+    _currentUser = user;
   }
 }

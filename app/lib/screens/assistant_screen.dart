@@ -61,6 +61,7 @@ class _AssistantScreenState extends State<AssistantScreen>
     final text = (overrideText ?? _controller.text).trim();
     if (text.isEmpty) return;
 
+    final requestUserId = AuthStateNotifier().currentUser?.id;
     final dataService = AppDataService();
     final userMsg = ChatMessage(text: text, isUser: true, time: DateTime.now());
 
@@ -77,11 +78,13 @@ class _AssistantScreenState extends State<AssistantScreen>
     try {
       final response = await _apiService.sendMessage(
         text: text,
-        userId: AuthStateNotifier().currentUser?.id,
+        userId: requestUserId,
         idempotencyKey: idempotencyKey,
         responseMode: responseMode,
       );
-      if (!mounted) return;
+      if (!mounted || AuthStateNotifier().currentUser?.id != requestUserId) {
+        return;
+      }
 
       if (response.status == 'READY') {
         await _syncLocalDashboard(dataService);
@@ -138,7 +141,9 @@ class _AssistantScreenState extends State<AssistantScreen>
         }
       }
     } on Exception catch (e) {
-      if (!mounted) return;
+      if (!mounted || AuthStateNotifier().currentUser?.id != requestUserId) {
+        return;
+      }
       _handleOfflineFallback(text, dataService, e);
     } finally {
       if (mounted) {
@@ -156,6 +161,7 @@ class _AssistantScreenState extends State<AssistantScreen>
     HitlActionProposal proposal,
     AppDataService service,
   ) async {
+    final requestUserId = AuthStateNotifier().currentUser?.id;
     if (proposal.actionType != 'chat_confirm') {
       await service.approveHitlProposal(proposal.id);
       return;
@@ -168,11 +174,17 @@ class _AssistantScreenState extends State<AssistantScreen>
         slots: slots is Map<String, dynamic> ? slots : null,
         userConfirmed: true,
         idempotencyKey: proposal.idempotencyKey,
-        userId: AuthStateNotifier().currentUser?.id,
+        userId: requestUserId,
       );
+      if (!mounted || AuthStateNotifier().currentUser?.id != requestUserId) {
+        return;
+      }
       if (response.status == 'READY') {
         service.markHitlProposalStatus(proposal.id, HitlStatus.approved);
         await service.refresh();
+      }
+      if (!mounted || AuthStateNotifier().currentUser?.id != requestUserId) {
+        return;
       }
       service.addChatMessage(
         ChatMessage(
@@ -188,6 +200,9 @@ class _AssistantScreenState extends State<AssistantScreen>
         ),
       );
     } on Exception catch (error) {
+      if (!mounted || AuthStateNotifier().currentUser?.id != requestUserId) {
+        return;
+      }
       service.addChatMessage(
         ChatMessage(
           text: 'Không thể xác nhận thao tác với backend: $error',

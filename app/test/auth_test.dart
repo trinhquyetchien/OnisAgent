@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:app/models/auth_user.dart';
+import 'package:app/models/models.dart';
 import 'package:app/services/auth/mock_auth_service.dart';
 import 'package:app/services/auth/auth_state_notifier.dart';
+import 'package:app/services/app_data_service.dart';
 import 'package:app/screens/auth/login_screen.dart';
 import 'package:app/screens/auth/register_screen.dart';
 import 'package:app/screens/auth/email_verification_screen.dart';
@@ -146,6 +148,44 @@ void main() {
       await notifier.logout();
       expect(notifier.status, AuthStatus.unauthenticated);
       expect(notifier.currentUser, isNull);
+    });
+
+    test('Switching accounts and logging out clears chat messages', () async {
+      final notifier = AuthStateNotifier();
+      final appData = AppDataService();
+      notifier.setAuthService(MockAuthService());
+
+      expect(
+        await notifier.login(email: 'demo@onis.ai', password: 'password123'),
+        isTrue,
+      );
+      appData.addChatMessage(
+        ChatMessage(
+          text: 'Account A private message',
+          isUser: true,
+          time: DateTime.now(),
+        ),
+      );
+      expect(appData.messages, hasLength(1));
+
+      await notifier.logout();
+      expect(appData.messages, isEmpty);
+
+      expect(
+        await notifier.login(email: 'alex@onis.ai', password: 'password123'),
+        isTrue,
+      );
+      expect(appData.messages, isEmpty);
+
+      appData.addChatMessage(
+        ChatMessage(
+          text: 'Account B private message',
+          isUser: true,
+          time: DateTime.now(),
+        ),
+      );
+      await notifier.logout();
+      expect(appData.messages, isEmpty);
     });
 
     test('Login with unverified user sets status to unverified', () async {
