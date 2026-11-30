@@ -14,7 +14,7 @@ import re
 import time
 import unicodedata
 import os
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import FastAPI, Header, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
@@ -366,6 +366,10 @@ class ChatRequest(BaseModel):
     slots: dict[str, Any] | None = Field(default=None, description="Explicit slot overrides if any")
     user_confirmed: bool = Field(default=False, description="Explicit approval for sensitive actions")
     idempotency_key: str | None = Field(default=None, description="Stable key used to prevent duplicate HITL execution")
+    response_mode: Literal["text", "voice"] = Field(
+        default="text",
+        description="Use a concise narration prompt for voice replies.",
+    )
 
 
 class AuthCredentials(BaseModel):
@@ -1243,6 +1247,7 @@ def chat(request: ChatRequest, authorization: str | None = Header(default=None))
             prompt=request.text,
             system_prompt=custom_system_prompt,
             context=reasoning_context,
+            voice_mode=request.response_mode == "voice",
         )
 
         total_latency_ms = round((time.perf_counter() - start) * 1000, 2)

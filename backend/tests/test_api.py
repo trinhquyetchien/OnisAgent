@@ -22,6 +22,12 @@ from src.main import app, storage
 def client(tmp_path, monkeypatch):
     monkeypatch.setattr(storage, "path", tmp_path / "onis_state.json")
     monkeypatch.setattr(main, "AUTH_REQUIRED", False)
+    monkeypatch.setattr(
+        main.ollama_client,
+        "generate_reasoning_response",
+        lambda **kwargs: "Phân tích mẫu dựa trên dữ liệu đã cung cấp. "
+        "Bạn có thể chọn một bước tiếp theo phù hợp.",
+    )
     engine = create_database_engine(f"sqlite:///{tmp_path / 'health-test.db'}")
     monkeypatch.setattr(postgres, "SessionLocal", postgres.sessionmaker(bind=engine))
     with TestClient(app) as test_client:
@@ -213,7 +219,7 @@ def test_chat_task_query_deadline(client):
 
 
 def test_chat_cross_plan_expense_task(client):
-    """Test cross.plan_expense_task routes to REASONING_PATH with Ollama planning & action chips."""
+    """Test cross.plan_expense_task routes to REASONING_PATH and returns action chips."""
     res = client.post("/api/v1/chat", json={"text": "tính đi đà lạt 3 ngày dự chi khoảng 3 triệu"})
     assert res.status_code == 200
     data = res.json()
@@ -223,6 +229,42 @@ def test_chat_cross_plan_expense_task(client):
     assert len(data["message"]) > 50
     assert "Lưu kế hoạch" in data["quick_replies"]
     assert "Tạo ngân sách" in data["quick_replies"]
+
+
+def test_chat_voice_mode_uses_concise_ollama_response(client, monkeypatch):
+    observed = {}
+
+    def generate_voice_reply(**kwargs):
+        observed.update(kwargs)
+        return "Kế hoạch đã sẵn sàng."
+
+    monkeypatch.setattr(
+        main.ollama_client,
+        "generate_reasoning_response",
+        generate_voice_reply,
+    )
+
+    response = client.post(
+        "/api/v1/chat",
+        json={
+            "text": "tính đi đà lạt 3 ngày dự chi khoảng 3 triệu",
+            "response_mode": "voice",
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.json()["message"] == "Kế hoạch đã sẵn sàng."
+    assert observed["voice_mode"] is True
+    assert observed["context"]["intent"] == "cross.plan_expense_task"
+
+
+def test_chat_rejects_unknown_response_mode(client):
+    response = client.post(
+        "/api/v1/chat",
+        json={"text": "Lập kế hoạch đi Đà Lạt", "response_mode": "audio"},
+    )
+
+    assert response.status_code == 422
 
 
 def test_transaction_crud_and_correction(client):

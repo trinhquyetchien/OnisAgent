@@ -19,6 +19,7 @@ Nhiệm vụ của bạn:
 1. Phân tích sâu, khách quan tình hình thu chi, dự toán tiết kiệm hoặc lập lịch công việc theo ma trận Eisenhower (Khẩn cấp vs Quan trọng).
 2. Trả lời bằng tiếng Việt tự nhiên, gãy gọn, có cấu trúc bullet point rõ ràng, đưa ra lời khuyên thực tế và mang tính hành động cao.
 3. Không bịa đặt số liệu tài chính nằm ngoài dữ liệu ngữ cảnh (Context) được cung cấp."""
+VOICE_RESPONSE_INSTRUCTIONS = """Đây là phản hồi thoại: trả lời bằng tiếng Việt tự nhiên, không dùng markdown, tối đa 2 câu ngắn. Nêu kết quả trước; không đọc lại toàn bộ dữ liệu ngữ cảnh."""
 
 
 class OllamaClient:
@@ -28,16 +29,21 @@ class OllamaClient:
         self,
         base_url: str | None = None,
         model: str | None = None,
-        timeout: float = 12.0,
+        timeout: float | None = None,
     ) -> None:
         try:
             settings = load_settings()
             self.base_url = (base_url or settings.ollama_base_url).rstrip("/")
             self.model = model or settings.ollama_model
+            self.timeout = (
+                timeout
+                if timeout is not None
+                else settings.ollama_timeout_seconds
+            )
         except Exception:
             self.base_url = (base_url or "http://127.0.0.1:11434").rstrip("/")
             self.model = model or "qwen2.5:3b"
-        self.timeout = timeout
+            self.timeout = timeout if timeout is not None else 60.0
 
     def is_available(self) -> bool:
         """Check if local Ollama server is running and reachable."""
@@ -53,6 +59,7 @@ class OllamaClient:
         prompt: str,
         system_prompt: str | None = None,
         context: dict[str, Any] | None = None,
+        voice_mode: bool = False,
     ) -> str:
         """Send prompt to local Ollama model with context.
 
@@ -65,6 +72,8 @@ class OllamaClient:
             Reasoned response string in Vietnamese.
         """
         sys_instructions = system_prompt or DEFAULT_SYSTEM_PROMPT
+        if voice_mode:
+            sys_instructions = f"{sys_instructions}\n\n{VOICE_RESPONSE_INSTRUCTIONS}"
 
         user_content = prompt
         if context:

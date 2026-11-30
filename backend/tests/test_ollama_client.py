@@ -10,7 +10,18 @@ def test_ollama_client_init_defaults():
     client = OllamaClient()
     assert client.base_url.startswith("http")
     assert "qwen" in client.model.lower()
-    assert client.timeout > 0
+    assert client.timeout == 60.0
+
+
+def test_ollama_client_uses_configured_timeout():
+    settings = MagicMock(
+        ollama_base_url="http://ollama:11434",
+        ollama_model="qwen2.5:3b",
+        ollama_timeout_seconds=90.0,
+    )
+    with patch("src.agents.ollama_client.load_settings", return_value=settings):
+        client = OllamaClient()
+    assert client.timeout == 90.0
 
 
 def test_ollama_client_is_available_live_or_mock():
@@ -43,3 +54,20 @@ def test_ollama_generate_reasoning_response_with_mocked_success():
             context={"balance": 18450000},
         )
         assert "tối ưu" in res
+
+
+def test_ollama_voice_mode_requests_short_spoken_reply():
+    client = OllamaClient()
+    mock_response = MagicMock()
+    mock_response.status_code = 200
+    mock_response.json.return_value = {"message": {"content": "Đã xong."}}
+
+    with patch("httpx.Client.post", return_value=mock_response) as post:
+        client.generate_reasoning_response(
+            prompt="Lập kế hoạch",
+            voice_mode=True,
+        )
+
+    system_prompt = post.call_args.kwargs["json"]["messages"][0]["content"]
+    assert "tối đa 2 câu ngắn" in system_prompt
+    assert "không dùng markdown" in system_prompt
