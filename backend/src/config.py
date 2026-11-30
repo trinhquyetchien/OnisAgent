@@ -20,6 +20,7 @@ class Settings:
     sample_data_path: Path
     ollama_base_url: str = "http://127.0.0.1:11434"
     ollama_model: str = "qwen2.5:3b"
+    ollama_timeout_seconds: float = 60.0
     reasoning_provider: str = "ollama"
 
 
@@ -42,5 +43,6 @@ def load_settings() -> Settings:
         sample_data_path=sample_path,
         ollama_base_url=os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434").strip(),
         ollama_model=os.getenv("OLLAMA_MODEL", "qwen2.5:3b").strip(),
+        ollama_timeout_seconds=float(os.getenv("OLLAMA_TIMEOUT_SECONDS", "60").strip()),
         reasoning_provider=os.getenv("REASONING_PROVIDER", "ollama").strip().lower(),
     )
