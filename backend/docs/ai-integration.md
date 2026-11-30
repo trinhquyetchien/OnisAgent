@@ -70,3 +70,12 @@ plugin voice, nên dùng text chat trên nền tảng này.
 - Thao tác nhạy cảm: `BLOCKED`.
 - Loan, savings, transfer chỉ ghi sau xác nhận người dùng.
 - Xóa task hàng loạt hoặc task phá hủy yêu cầu HITL approval.
+
+## Text/voice normalization and session design
+
+See [`voice-chat-architecture.md`](voice-chat-architecture.md) for the shared
+intent-first text/voice pipeline, Vietnamese STT normalization examples,
+bounded Qwen context, JSON extraction contracts, and proposed PostgreSQL/Redis
+schemas. Redis is active for ephemeral chat context and slot filling; PostgreSQL
+chat-history persistence remains a future adapter. Kev and validated backend
+handlers remain authoritative.
