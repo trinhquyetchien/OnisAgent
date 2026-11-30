@@ -5,13 +5,13 @@ Calibrated Classifier (Linear Support Vector Machine / Logistic Regression)
 for ultra-fast sub-10ms inference and calibrated probability confidence scores.
 """
 
-import re
 from typing import Any
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.calibration import CalibratedClassifierCV
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.pipeline import FeatureUnion, Pipeline
 from sklearn.svm import LinearSVC
+from src.utils.vietnamese_normalizer import normalize_vietnamese_text
 
 
 class VietnameseTextNormalizer(BaseEstimator, TransformerMixin):
@@ -30,17 +30,7 @@ class VietnameseTextNormalizer(BaseEstimator, TransformerMixin):
     def _normalize_single(text: str) -> str:
         if not text:
             return ""
-        t = text.lower().strip()
-        # Normalize punctuation spacing
-        t = re.sub(r"([,.!?:;])", r" \1 ", t)
-        # Normalize common slang tokens
-        t = re.sub(r"\b(\d+)\s*k\b", r"\1k", t)
-        t = re.sub(r"\b(\d+)\s*củ\b", r"\1 củ", t)
-        t = re.sub(r"\b(\d+)\s*tr\b", r"\1 triệu", t)
-        t = re.sub(r"\b(\d+)\s*lít\b", r"\1 lít", t)
-        t = re.sub(r"\b(\d+)\s*xị\b", r"\1 xị", t)
-        t = re.sub(r"\s+", " ", t).strip()
-        return t
+        return normalize_vietnamese_text(text).lower()
 
 
 def build_kev_pipeline() -> Pipeline:

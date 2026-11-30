@@ -36,7 +36,16 @@ def auth_client(tmp_path, monkeypatch, outbox):
     monkeypatch.setattr(postgres, "SessionLocal", postgres.sessionmaker(bind=engine, expire_on_commit=False))
 
     from src.main import app, storage
+    import src.main as main
+
+    from src.engine.session_manager import SessionManager
+
     monkeypatch.setattr(storage, "path", tmp_path / "auth-state.json")
+    monkeypatch.setattr(
+        main,
+        "create_redis_session_manager",
+        lambda: (SessionManager(), None),
+    )
 
     with TestClient(app) as client:
         yield client

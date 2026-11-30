@@ -22,6 +22,8 @@ class Settings:
     ollama_model: str = "qwen2.5:3b"
     ollama_timeout_seconds: float = 60.0
     reasoning_provider: str = "ollama"
+    redis_url: str = "redis://127.0.0.1:6379/0"
+    redis_session_ttl_seconds: int = 1800
 
 
 def load_settings() -> Settings:
@@ -33,6 +35,12 @@ def load_settings() -> Settings:
     sample_path = Path(os.getenv("SAMPLE_DATA_PATH", "data/sample_transactions_onis.csv"))
     if not sample_path.is_absolute():
         sample_path = PROJECT_ROOT / sample_path
+    redis_url = os.getenv("REDIS_URL", "redis://127.0.0.1:6379/0").strip()
+    redis_session_ttl_seconds = int(os.getenv("REDIS_SESSION_TTL_SECONDS", "1800"))
+    if not redis_url:
+        raise ValueError("REDIS_URL must not be empty.")
+    if redis_session_ttl_seconds <= 0:
+        raise ValueError("REDIS_SESSION_TTL_SECONDS must be positive.")
 
     return Settings(
         aws_region=os.getenv("AWS_REGION", "ap-southeast-1"),
@@ -45,4 +53,6 @@ def load_settings() -> Settings:
         ollama_model=os.getenv("OLLAMA_MODEL", "qwen2.5:3b").strip(),
         ollama_timeout_seconds=float(os.getenv("OLLAMA_TIMEOUT_SECONDS", "60").strip()),
         reasoning_provider=os.getenv("REASONING_PROVIDER", "ollama").strip().lower(),
+        redis_url=redis_url,
+        redis_session_ttl_seconds=redis_session_ttl_seconds,
     )

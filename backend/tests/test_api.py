@@ -14,6 +14,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from src.database import postgres
 from src.database.postgres import create_database_engine
+from src.engine.session_manager import SessionManager
 import src.main as main
 from src.main import app, storage
 
@@ -22,6 +23,11 @@ from src.main import app, storage
 def client(tmp_path, monkeypatch):
     monkeypatch.setattr(storage, "path", tmp_path / "onis_state.json")
     monkeypatch.setattr(main, "AUTH_REQUIRED", False)
+    monkeypatch.setattr(
+        main,
+        "create_redis_session_manager",
+        lambda: (SessionManager(), None),
+    )
     monkeypatch.setattr(
         main.ollama_client,
         "generate_reasoning_response",

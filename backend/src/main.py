@@ -8,7 +8,9 @@ Provides production-ready RESTful endpoints connecting:
 """
 
 from contextlib import asynccontextmanager
+from datetime import date
 from decimal import Decimal, InvalidOperation
+import logging
 from pathlib import Path
 import re
 import time
@@ -20,7 +22,9 @@ from fastapi import FastAPI, Header, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 import joblib
 import numpy as np
+import redis
 from pydantic import BaseModel, Field
+from redis.exceptions import RedisError
 from sqlalchemy import select, text
 from sqlalchemy.exc import SQLAlchemyError
 
@@ -33,6 +37,7 @@ from src.engine.response_templates import (
     template_task_complete,
 )
 from src.engine.session_manager import SessionManager
+from src.config import load_settings
 from src.engine.slot_validator import SlotValidator
 from src.database.json_storage import JsonStorage
 from src.auth_service import AuthError
@@ -43,12 +48,18 @@ from src.models import auth_models  # noqa: F401 - register SQLAlchemy auth tabl
 from src.api_auth import router as auth_router
 from src.models.auth_models import AuthUser
 from src.security import verify_access_token
+from src.utils.vietnamese_normalizer import (
+    normalize_money_for_slots,
+    normalize_vietnamese_text,
+    resolve_relative_deadline,
+)
 import jwt
 
 # ----------------- CONSTANTS & PATHS -----------------
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 MODEL_PATH = PROJECT_ROOT / "models" / "checkpoints" / "kev" / "kev_intent_model.joblib"
 CONFIDENCE_THRESHOLD = 0.50  # Validate/recalibrate this threshold on a held-out set.
+logger = logging.getLogger(__name__)
 
 
 def _looks_like_task_today_query(text: str) -> bool:
@@ -107,6 +118,7 @@ def _looks_like_greeting_summary(text: str) -> bool:
 class AppState:
     kev_model: Any = None
     session_manager: SessionManager = SessionManager()
+    redis_client: redis.Redis | None = None
     supported_intents: list[str] = []
 
 
@@ -116,6 +128,23 @@ storage = JsonStorage()
 # Tests that exercise unauthenticated legacy endpoints explicitly override this
 # module flag in their isolated fixture.
 AUTH_REQUIRED = os.getenv("AUTH_REQUIRED", "true").casefold() == "true"
+
+
+def create_redis_session_manager() -> tuple[SessionManager, redis.Redis]:
+    """Create and verify the required Redis session store."""
+    settings = load_settings()
+    client = redis.Redis.from_url(
+        settings.redis_url,
+        decode_responses=True,
+        socket_connect_timeout=5,
+        socket_timeout=5,
+    )
+    try:
+        client.ping()
+    except RedisError as exc:
+        client.close()
+        raise RuntimeError(f"Redis session store is unavailable at {settings.redis_url}.") from exc
+    return SessionManager(client, ttl_seconds=settings.redis_session_ttl_seconds), client
 
 
 def load_kev_model() -> Any:
@@ -143,6 +172,8 @@ def get_kev_model() -> Any:
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Lifespan context manager for startup and shutdown events."""
+    state.session_manager, state.redis_client = create_redis_session_manager()
+    print("🧠 [Session] Redis chat context and slot state are ready.")
     try:
         postgres.init_db()
         print("🗄️ [Database] Authentication schema is ready.")
@@ -158,8 +189,14 @@ async def lifespan(app: FastAPI):
         print(f"⚠️ [Startup Warning] Could not load Kev checkpoint: {exc}")
         state.kev_model = None
         state.supported_intents = []
-    yield
-    print("🛑 OnisAgent FastAPI server shutting down.")
+    try:
+        yield
+    finally:
+        if state.redis_client is not None:
+            state.redis_client.close()
+        state.redis_client = None
+        state.session_manager = SessionManager()
+        print("🛑 OnisAgent FastAPI server shutting down.")
 
 
 # ----------------- FASTAPI APP SETUP -----------------
@@ -195,16 +232,22 @@ app.include_router(auth_router)
 
 
 # ----------------- SCHEMAS -----------------
-def parse_slots_from_text(text: str, intent: str) -> dict[str, Any]:
+def parse_slots_from_text(
+    text: str,
+    intent: str,
+    *,
+    current_date: date | None = None,
+) -> dict[str, Any]:
     """Helper heuristic slot extractor for common Vietnamese utterances."""
     slots: dict[str, Any] = {}
+    text = normalize_money_for_slots(text)
     lower = text.lower()
 
     # 1. Amount extraction (e.g., 45k, 45.000, 2 củ, 5 lít, 2 xị, 1tr, 500 ngàn)
-    match_k = re.search(r"(\d+(?:[.,]\d+)?)\s*(?:k|nghìn|ngàn|d|đ|vnd)", lower)
-    match_cu = re.search(r"(\d+(?:[.,]\d+)?)\s*(?:củ|triệu|tr)", lower)
-    match_xi = re.search(r"(\d+(?:[.,]\d+)?)\s*(?:xị)", lower)
-    match_lit = re.search(r"(\d+(?:[.,]\d+)?)\s*(?:lít)", lower)
+    match_k = re.search(r"\b(\d+(?:[.,]\d+)?)\s*(?:k\b|nghìn\b|ngàn\b|d\b|đ\b|vnd\b)", lower)
+    match_cu = re.search(r"\b(\d+(?:[.,]\d+)?)\s*(?:củ\b|triệu\b|tr\b)", lower)
+    match_xi = re.search(r"\b(\d+(?:[.,]\d+)?)\s*xị\b", lower)
+    match_lit = re.search(r"\b(\d+(?:[.,]\d+)?)\s*lít\b", lower)
     match_num = re.search(r"\b(\d{4,})\b", lower)
 
     if match_k:
@@ -321,8 +364,18 @@ def parse_slots_from_text(text: str, intent: str) -> dict[str, Any]:
             text,
             flags=re.IGNORECASE,
         ).strip()
+        title = re.sub(
+            r"\s+(?:trước|vào|lúc|ngày|hạn)\s+(?:(?:\d{1,2}(?::\d{2})?\s*(?:h|giờ))\s+)?"
+            r"(?:hôm nay|ngày mai|mai|ngày mốt|ngày kia|mốt|tuần sau|tuần tới)\s*$",
+            "",
+            title,
+            flags=re.IGNORECASE,
+        ).strip()
         if title:
             slots["title"] = title
+        deadline = resolve_relative_deadline(text, current_date)
+        if deadline:
+            slots["deadline"] = deadline.isoformat()
 
     if intent == "task.schedule_event":
         slots.setdefault("start_time", text)
@@ -690,6 +743,27 @@ class ChatResponse(BaseModel):
     latency_ms: float
 
 
+def _record_chat_response(
+    response: ChatResponse,
+    session_id: str,
+    user_id: str,
+) -> ChatResponse:
+    try:
+        state.session_manager.append_message(
+            session_id=session_id,
+            user_id=user_id,
+            role="assistant",
+            content=response.reply,
+        )
+    except RedisError:
+        logger.exception("Could not persist assistant context in Redis.")
+        response.data = {
+            **(response.data or {}),
+            "session_context_warning": "Chat history could not be saved to Redis.",
+        }
+    return response
+
+
 # ----------------- DETERMINISTIC ACTION EXECUTOR -----------------
 def execute_fast_path_action(intent: str, slots: dict[str, Any], user_id: str = "default_user") -> tuple[str, dict[str, Any] | None, list[str]]:
     """Execute zero-LLM deterministic action using pure Decimal calculator or response templates.
@@ -1022,7 +1096,8 @@ def classify_intent(request: ClassifyRequest, authorization: str | None = Header
         )
 
     start = time.perf_counter()
-    probs = model.predict_proba([request.text])[0]
+    normalized_text = normalize_vietnamese_text(request.text)
+    probs = model.predict_proba([normalized_text])[0]
     best_idx = int(np.argmax(probs))
     intent = model.classes_[best_idx]
     confidence = float(probs[best_idx])
@@ -1051,7 +1126,7 @@ def classify_intent(request: ClassifyRequest, authorization: str | None = Header
         route = "REASONING_PATH"
     else:
         route = "FAST_PATH"
-    raw_slots = parse_slots_from_text(request.text, intent)
+    raw_slots = parse_slots_from_text(normalized_text, intent)
 
     return ClassifyResponse(
         intent=intent,
@@ -1082,24 +1157,42 @@ def chat(request: ChatRequest, authorization: str | None = Header(default=None))
     user_id = auth_user["id"] if auth_user else request.user_id
 
     start = time.perf_counter()
+    recent_history = state.session_manager.get_history(request.session_id, user_id)
+    state.session_manager.append_message(
+        session_id=request.session_id,
+        user_id=user_id,
+        role="user",
+        content=request.text,
+    )
     session = state.session_manager.get_session(request.session_id, user_id)
 
     # 1. Inference with Kev
-    probs = model.predict_proba([request.text])[0]
+    normalized_text = normalize_vietnamese_text(request.text)
+    probs = model.predict_proba([normalized_text])[0]
     best_idx = int(np.argmax(probs))
     detected_intent = model.classes_[best_idx]
     confidence = float(probs[best_idx])
 
-    if _looks_like_greeting_summary(request.text):
+    intent_overridden = True
+    if _looks_like_greeting_summary(normalized_text):
         detected_intent = "system.greeting_summary"
-    elif _looks_like_cross_plan(request.text):
+    elif _looks_like_cross_plan(normalized_text):
         detected_intent = "cross.plan_expense_task"
-    elif _looks_like_budget_plan(request.text):
+    elif _looks_like_budget_plan(normalized_text):
         detected_intent = "finance.budget_plan"
-    elif _looks_like_task_plan(request.text):
+    elif _looks_like_task_plan(normalized_text):
         detected_intent = "task.plan_schedule"
-    elif _looks_like_task_today_query(request.text):
+    elif _looks_like_task_today_query(normalized_text):
         detected_intent = "task.query_today"
+    else:
+        intent_overridden = False
+
+    if (
+        confidence < CONFIDENCE_THRESHOLD
+        and not intent_overridden
+        and detected_intent.startswith(("finance.", "task."))
+    ):
+        detected_intent = "system.general_chat"
 
     # If the session is actively waiting for clarification and confidence is borderline,
     # respect the pending intent
@@ -1122,7 +1215,9 @@ def chat(request: ChatRequest, authorization: str | None = Header(default=None))
         route = "FAST_PATH"
 
     # 2. Extract raw slots from user input
-    extracted_slots = parse_slots_from_text(request.text, active_intent)
+    extracted_slots = parse_slots_from_text(normalized_text, active_intent)
+    if "note" in extracted_slots:
+        extracted_slots["note"] = request.text
     if request.slots:
         extracted_slots.update(request.slots)
 
@@ -1156,36 +1251,44 @@ def chat(request: ChatRequest, authorization: str | None = Header(default=None))
     if action_res.status == ExecutionStatus.NEED_CLARIFICATION and route == "FAST_PATH":
         clar = action_res.clarification
         msg = clar.message if clar else "Vui lòng cung cấp thêm thông tin."
-        return ChatResponse(
-            session_id=request.session_id,
-            intent=action_res.intent,
-            confidence=round(confidence, 4),
-            route=route,
-            status="NEED_CLARIFICATION",
-            message=msg,
-            reply=msg,
-            quick_replies=clar.quick_replies if clar else [],
-            slots=serializable_slots,
-            data=None,
-            requires_hitl=False,
-            latency_ms=latency_ms,
+        return _record_chat_response(
+            ChatResponse(
+                session_id=request.session_id,
+                intent=action_res.intent,
+                confidence=round(confidence, 4),
+                route=route,
+                status="NEED_CLARIFICATION",
+                message=msg,
+                reply=msg,
+                quick_replies=clar.quick_replies if clar else [],
+                slots=serializable_slots,
+                data=None,
+                requires_hitl=False,
+                latency_ms=latency_ms,
+            ),
+            request.session_id,
+            user_id,
         )
 
     if action_res.status == ExecutionStatus.BLOCKED:
         msg = action_res.message or "Hành động này cần bạn xác nhận trước khi thực hiện."
-        return ChatResponse(
-            session_id=request.session_id,
-            intent=action_res.intent,
-            confidence=round(confidence, 4),
-            route=route,
-            status="BLOCKED",
-            message=msg,
-            reply=msg,
-            quick_replies=["Xác nhận", "Hủy bỏ"],
-            slots=serializable_slots,
-            data=None,
-            requires_hitl=True,
-            latency_ms=latency_ms,
+        return _record_chat_response(
+            ChatResponse(
+                session_id=request.session_id,
+                intent=action_res.intent,
+                confidence=round(confidence, 4),
+                route=route,
+                status="BLOCKED",
+                message=msg,
+                reply=msg,
+                quick_replies=["Xác nhận", "Hủy bỏ"],
+                slots=serializable_slots,
+                data=None,
+                requires_hitl=True,
+                latency_ms=latency_ms,
+            ),
+            request.session_id,
+            user_id,
         )
 
     hitl_intents = {
@@ -1195,23 +1298,52 @@ def chat(request: ChatRequest, authorization: str | None = Header(default=None))
         "finance.transfer",
     }
     if active_intent in hitl_intents and not request.user_confirmed:
-        return ChatResponse(
-            session_id=request.session_id,
-            intent=action_res.intent,
-            confidence=round(confidence, 4),
-            route=route,
-            status="BLOCKED",
-            message="Hành động tài chính nhạy cảm cần xác nhận trực tiếp trước khi ghi dữ liệu.",
-            reply="Hành động tài chính nhạy cảm cần xác nhận trực tiếp trước khi ghi dữ liệu.",
-            quick_replies=["Xác nhận", "Hủy bỏ"],
-            slots=serializable_slots,
-            data={"requires_approval": True, "idempotency_key": request.idempotency_key},
-            requires_hitl=True,
-            latency_ms=latency_ms,
+        return _record_chat_response(
+            ChatResponse(
+                session_id=request.session_id,
+                intent=action_res.intent,
+                confidence=round(confidence, 4),
+                route=route,
+                status="BLOCKED",
+                message="Hành động tài chính nhạy cảm cần xác nhận trực tiếp trước khi ghi dữ liệu.",
+                reply="Hành động tài chính nhạy cảm cần xác nhận trực tiếp trước khi ghi dữ liệu.",
+                quick_replies=["Xác nhận", "Hủy bỏ"],
+                slots=serializable_slots,
+                data={"requires_approval": True, "idempotency_key": request.idempotency_key},
+                requires_hitl=True,
+                latency_ms=latency_ms,
+            ),
+            request.session_id,
+            user_id,
         )
 
     # 5. Reasoning Path (System 2: Ollama Local LLM)
     if route == "REASONING_PATH":
+        if active_intent == "system.general_chat":
+            llm_reply = ollama_client.generate_reasoning_response(
+                prompt=request.text,
+                voice_mode=request.response_mode == "voice",
+                history=recent_history,
+            )
+            return _record_chat_response(
+                ChatResponse(
+                    session_id=request.session_id,
+                    intent=active_intent,
+                    confidence=round(confidence, 4),
+                    route="REASONING_PATH",
+                    status="READY",
+                    message=llm_reply,
+                    reply=llm_reply,
+                    quick_replies=["Ghi chi tiêu", "Thêm công việc"],
+                    slots={},
+                    data={"provider": "ollama", "model": ollama_client.model, "branch": "GENERAL_CHAT"},
+                    requires_hitl=False,
+                    latency_ms=round((time.perf_counter() - start) * 1000, 2),
+                ),
+                request.session_id,
+                user_id,
+            )
+
         if active_intent == "finance.budget_plan":
             storage.add_record("budgets", user_id, {**serializable_slots, "status": "pending_confirmation"})
         elif active_intent == "cross.plan_expense_task":
@@ -1233,11 +1365,8 @@ def chat(request: ChatRequest, authorization: str | None = Header(default=None))
         custom_system_prompt = None
         if active_intent == "cross.plan_expense_task":
             custom_system_prompt = (
-                "Bạn là OnisAgent - Chuyên gia AI lập kế hoạch hành trình và phân bổ tài chính thông minh.\n"
-                "Khi người dùng đưa ra dự định đi du lịch, phượt, sự kiện hoặc mua sắm gắn ngân sách dự kiến:\n"
-                "1. Lập bảng phân bổ ngân sách ước tính chi tiết và thực tế (Ví dụ: Tiền xe/vé di chuyển, Khách sạn/lưu trú, Ăn uống trải nghiệm, Vé tham quan/hoạt động, và Quỹ dự phòng phát sinh ~10-15%).\n"
-                "2. Đưa ra danh sách các việc cần chuẩn bị (To-do / Packing list: Đặt phòng, vé xe, tư trang cần thiết, đồ dùng cá nhân).\n"
-                "3. Trình bày bằng tiếng Việt rõ ràng, dùng bullet point và emoji sinh động, tính toán khớp với tổng ngân sách dự kiến của người dùng."
+                "Lập gợi ý công việc cho kế hoạch người dùng. Chỉ nêu ngân sách hoặc số liệu do backend cung cấp; "
+                "không ước tính chi phí, tự cộng trừ, tạo task hay ghi dữ liệu. Nếu thiếu số liệu, hỏi người dùng."
             )
             reasoning_chips = ["Lưu kế hoạch", "Tạo ngân sách", "Thêm việc cần chuẩn bị"]
         else:
@@ -1248,41 +1377,50 @@ def chat(request: ChatRequest, authorization: str | None = Header(default=None))
             system_prompt=custom_system_prompt,
             context=reasoning_context,
             voice_mode=request.response_mode == "voice",
+            history=recent_history,
         )
 
         total_latency_ms = round((time.perf_counter() - start) * 1000, 2)
 
-        return ChatResponse(
-            session_id=request.session_id,
-            intent=action_res.intent,
-            confidence=round(confidence, 4),
-            route="REASONING_PATH",
-            status="READY",
-            message=llm_reply,
-            reply=llm_reply,
-            quick_replies=reasoning_chips,
-            slots=serializable_slots,
-            data={"reasoning_context": reasoning_context, "provider": "ollama", "model": ollama_client.model},
-            requires_hitl=False,
-            latency_ms=total_latency_ms,
+        return _record_chat_response(
+            ChatResponse(
+                session_id=request.session_id,
+                intent=action_res.intent,
+                confidence=round(confidence, 4),
+                route="REASONING_PATH",
+                status="READY",
+                message=llm_reply,
+                reply=llm_reply,
+                quick_replies=reasoning_chips,
+                slots=serializable_slots,
+                data={"reasoning_context": reasoning_context, "provider": "ollama", "model": ollama_client.model},
+                requires_hitl=False,
+                latency_ms=total_latency_ms,
+            ),
+            request.session_id,
+            user_id,
         )
 
     # Status is READY -> Execute deterministic action
     reply_msg, reply_data, action_chips = execute_fast_path_action(action_res.intent, action_res.slots, user_id)
 
-    return ChatResponse(
-        session_id=request.session_id,
-        intent=action_res.intent,
-        confidence=round(confidence, 4),
-        route=route,
-        status="READY",
-        message=reply_msg,
-        reply=reply_msg,
-        quick_replies=action_chips,
-        slots=serializable_slots,
-        data=reply_data,
-        requires_hitl=action_res.requires_hitl,
-        latency_ms=latency_ms,
+    return _record_chat_response(
+        ChatResponse(
+            session_id=request.session_id,
+            intent=action_res.intent,
+            confidence=round(confidence, 4),
+            route=route,
+            status="READY",
+            message=reply_msg,
+            reply=reply_msg,
+            quick_replies=action_chips,
+            slots=serializable_slots,
+            data=reply_data,
+            requires_hitl=action_res.requires_hitl,
+            latency_ms=latency_ms,
+        ),
+        request.session_id,
+        user_id,
     )
 
 
