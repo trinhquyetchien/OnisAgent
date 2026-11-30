@@ -30,7 +30,10 @@ OTP được gửi qua SMTP; cấu hình trong `backend/.env.example`. `logout` 
 - `POST /api/v1/intent/classify`
 - `POST /api/v1/chat`
 
-`chat` hỗ trợ clarification qua `slots`, HITL qua `user_confirmed` và `idempotency_key`.
+`chat` hỗ trợ clarification qua `slots`, HITL qua `user_confirmed` và
+`idempotency_key`. `response_mode` nhận `text` (mặc định) hoặc `voice`; chế độ
+voice yêu cầu Ollama trả lời ngắn gọn để đọc bằng TTS. Client gửi transcript STT
+qua cùng endpoint, không tải audio lên backend.
 
 ## Transactions
 

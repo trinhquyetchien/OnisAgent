@@ -65,6 +65,22 @@ set `API_BASE_URL` to the development machine's LAN address instead of
 `backend/.env`; see `backend/.env.example`. Never pass the complete backend
 `.env` to Flutter builds or add the SMTP password to source control.
 
+## Voice chat
+
+Voice input uses `speech_to_text` with Vietnamese locale `vi_VN`; voice replies
+use `flutter_tts` and the platform's installed speech voice. Tap the microphone
+to start/stop Click-to-Talk, or press and hold it for Push-to-Talk. On Android,
+allow microphone access when prompted. On iOS and macOS, the app declares
+microphone and speech-recognition permissions. On Web, use HTTPS or localhost
+and a browser that supports Web Speech API. Windows recognition is experimental
+in the plugin. Unsupported platforms and denied permissions keep text chat
+available; Linux currently uses text chat only.
+
+The speech recognizer may process audio through the device or browser provider.
+OnisAgent sends the recognized transcript—not an audio recording—to its backend.
+Backend Ollama and model setup is documented in
+[`backend/docs/ai-integration.md`](../backend/docs/ai-integration.md).
+
 ## Getting Started
 
 This project is a starting point for a Flutter application.
