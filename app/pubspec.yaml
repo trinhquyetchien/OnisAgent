@@ -43,6 +43,8 @@ dependencies:
   flutter_secure_storage: ^9.2.4
   google_sign_in: ^6.2.2
   google_sign_in_web: 0.12.4+4
+  speech_to_text: ^7.4.0
+  flutter_tts: ^4.2.5
 
 dev_dependencies:
   flutter_test:

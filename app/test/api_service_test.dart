@@ -83,9 +83,11 @@ void main() {
       final response = await service.sendMessage(
         text: 'Chi cà phê 35k',
         userId: 'user-1',
+        responseMode: 'voice',
       );
 
       expect(jsonDecode(capturedRequest.body)['user_id'], 'user-1');
+      expect(jsonDecode(capturedRequest.body)['response_mode'], 'voice');
       expect(response.reply, 'Đã lưu giao dịch');
       expect(response.data['transaction']['id'], 'tx-1');
     },

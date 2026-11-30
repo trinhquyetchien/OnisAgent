@@ -5,6 +5,7 @@ import '../theme/app_theme.dart';
 import '../services/app_data_service.dart';
 import '../services/api_service.dart';
 import '../services/auth/auth_state_notifier.dart';
+import '../services/voice_service.dart';
 import '../models/models.dart';
 
 class AssistantScreen extends StatefulWidget {
@@ -18,9 +19,14 @@ class _AssistantScreenState extends State<AssistantScreen>
     with AutomaticKeepAliveClientMixin {
   final TextEditingController _controller = TextEditingController();
   final ScrollController _scrollController = ScrollController();
+  final VoiceChatService _voiceService = VoiceChatService();
   late final ApiService _apiService;
   bool _isLoading = false;
   bool _isListeningVoice = false;
+  bool _voiceInitialized = false;
+  bool _voiceAvailable = false;
+  bool _pushToTalkActive = false;
+  String _voiceTranscript = '';
 
   @override
   bool get wantKeepAlive => true;
@@ -42,10 +48,16 @@ class _AssistantScreenState extends State<AssistantScreen>
   void dispose() {
     _controller.dispose();
     _scrollController.dispose();
+    if (_voiceInitialized) {
+      unawaited(_voiceService.stopSpeaking());
+    }
     super.dispose();
   }
 
-  Future<void> _sendMessage([String? overrideText]) async {
+  Future<void> _sendMessage([
+    String? overrideText,
+    String responseMode = 'text',
+  ]) async {
     final text = (overrideText ?? _controller.text).trim();
     if (text.isEmpty) return;
 
@@ -67,6 +79,7 @@ class _AssistantScreenState extends State<AssistantScreen>
         text: text,
         userId: AuthStateNotifier().currentUser?.id,
         idempotencyKey: idempotencyKey,
+        responseMode: responseMode,
       );
       if (!mounted) return;
 
@@ -117,6 +130,13 @@ class _AssistantScreenState extends State<AssistantScreen>
         status: response.status,
       );
       dataService.addChatMessage(botMsg);
+      if (responseMode == 'voice') {
+        try {
+          await _voiceService.speak(response.reply);
+        } on Exception catch (error) {
+          _showVoiceError('Không thể phát giọng đọc: $error');
+        }
+      }
     } on Exception catch (e) {
       if (!mounted) return;
       _handleOfflineFallback(text, dataService, e);
@@ -208,89 +228,81 @@ class _AssistantScreenState extends State<AssistantScreen>
     });
   }
 
-  void _openVoiceRecordingModal(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+  Future<void> _toggleVoiceCapture() async {
+    if (_isListeningVoice) {
+      await _finishVoiceCapture();
+    } else {
+      await _startVoiceCapture();
+    }
+  }
 
-    setState(() => _isListeningVoice = true);
+  Future<void> _startVoiceCapture({bool pushToTalk = false}) async {
+    if (_isListeningVoice) return;
+    try {
+      if (!_voiceInitialized) {
+        _voiceAvailable = await _voiceService.initialize(
+          onStatus: _onVoiceStatus,
+          onError: _showVoiceError,
+        );
+        _voiceInitialized = true;
+      }
+      if (!_voiceAvailable) {
+        _showVoiceError(
+          'Nhận dạng giọng nói không khả dụng. Bạn vẫn có thể nhập tin nhắn.',
+        );
+        return;
+      }
 
-    showModalBottomSheet(
-      context: context,
-      isDismissible: true,
-      builder: (ctx) => StatefulBuilder(
-        builder: (context, setSheetState) {
-          return Container(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 72,
-                  height: 72,
-                  decoration: BoxDecoration(
-                    color: AppColors.primary.withAlpha(isDark ? 40 : 25),
-                    shape: BoxShape.circle,
-                    border: Border.all(color: AppColors.primary, width: 2),
-                  ),
-                  child: const Icon(
-                    Icons.mic_rounded,
-                    color: AppColors.primary,
-                    size: 36,
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  'Onis Voice-First Đang Lắng Nghe...',
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
-                    color: theme.colorScheme.onSurface,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  'Ví dụ: "Ghi chi cà phê sữa 35k" hoặc "Tạo task nộp slide"',
-                  style: TextStyle(
-                    color: isDark
-                        ? const Color(0xFF94A3B8)
-                        : const Color(0xFF64748B),
-                    fontSize: 13,
-                  ),
-                ),
-                const SizedBox(height: 24),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: List.generate(
-                    12,
-                    (i) => Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 3),
-                      width: 4,
-                      height: (i % 3 == 0 ? 32 : (i % 2 == 0 ? 20 : 12))
-                          .toDouble(),
-                      decoration: BoxDecoration(
-                        color: AppColors.primary,
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 24),
-                FilledButton.tonal(
-                  onPressed: () {
-                    Navigator.pop(ctx);
-                    setState(() => _isListeningVoice = false);
-                    _sendMessage('Ghi chi cà phê 35k');
-                  },
-                  child: const Text('Mô phỏng: Nói "Ghi chi cà phê 35k"'),
-                ),
-              ],
-            ),
-          );
-        },
-      ),
-    ).then((_) {
+      setState(() {
+        _isListeningVoice = true;
+        _pushToTalkActive = pushToTalk;
+        _voiceTranscript = '';
+      });
+      await _voiceService.startListening((transcript) {
+        _voiceTranscript = transcript;
+        _controller.text = transcript;
+        if (mounted) setState(() {});
+      });
+    } on Exception catch (error) {
       if (mounted) setState(() => _isListeningVoice = false);
+      _showVoiceError(
+        'Không thể truy cập micro. Hãy kiểm tra quyền hoặc nhập tin nhắn: $error',
+      );
+    }
+  }
+
+  Future<void> _finishVoiceCapture() async {
+    if (!_isListeningVoice) return;
+    setState(() {
+      _isListeningVoice = false;
+      _pushToTalkActive = false;
     });
+    try {
+      await _voiceService.stopListening();
+    } on Exception catch (error) {
+      _showVoiceError('Không thể dừng ghi âm: $error');
+      return;
+    }
+
+    final transcript = _voiceTranscript.trim();
+    if (transcript.isEmpty) {
+      _showVoiceError('Chưa nhận diện được lời nói. Bạn có thể nhập tin nhắn.');
+      return;
+    }
+    await _sendMessage(transcript, 'voice');
+  }
+
+  void _onVoiceStatus(String status) {
+    if (status == 'done' && _isListeningVoice && !_pushToTalkActive) {
+      _finishVoiceCapture();
+    }
+  }
+
+  void _showVoiceError(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.maybeOf(context)
+      ?..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override
@@ -434,6 +446,22 @@ class _AssistantScreenState extends State<AssistantScreen>
             ),
           ),
 
+        if (_isListeningVoice && _voiceTranscript.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 6, left: 16, right: 16),
+            child: Text(
+              _voiceTranscript,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: isDark
+                    ? const Color(0xFFCBD5E1)
+                    : const Color(0xFF475569),
+                fontStyle: FontStyle.italic,
+              ),
+            ),
+          ),
+
         // Bottom Input Bar
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -467,23 +495,33 @@ class _AssistantScreenState extends State<AssistantScreen>
                   ),
                 ),
                 const SizedBox(width: 10),
-                // Voice Mic Button
-                Container(
-                  decoration: BoxDecoration(
-                    color: _isListeningVoice
-                        ? AppColors.expense
-                        : AppColors.primary,
-                    shape: BoxShape.circle,
-                  ),
-                  child: IconButton(
-                    icon: Icon(
-                      _isListeningVoice
-                          ? Icons.mic_off_rounded
-                          : Icons.mic_rounded,
-                      color: Colors.white,
-                      size: 22,
+                GestureDetector(
+                  onTap: _toggleVoiceCapture,
+                  onLongPressStart: (_) => _startVoiceCapture(pushToTalk: true),
+                  onLongPressEnd: (_) => _finishVoiceCapture(),
+                  onLongPressCancel: _finishVoiceCapture,
+                  child: Semantics(
+                    button: true,
+                    label: _isListeningVoice
+                        ? 'Dừng ghi âm'
+                        : 'Chạm để nói, nhấn giữ để nói nhanh',
+                    child: Container(
+                      width: 48,
+                      height: 48,
+                      decoration: BoxDecoration(
+                        color: _isListeningVoice
+                            ? AppColors.expense
+                            : AppColors.primary,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        _isListeningVoice
+                            ? Icons.mic_off_rounded
+                            : Icons.mic_rounded,
+                        color: Colors.white,
+                        size: 22,
+                      ),
                     ),
-                    onPressed: () => _openVoiceRecordingModal(context),
                   ),
                 ),
               ],
