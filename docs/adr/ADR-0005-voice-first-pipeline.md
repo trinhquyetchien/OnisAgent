@@ -117,6 +117,22 @@ Khác với giao diện chat văn bản, giao diện giọng nói đòi hỏi s�
   - *Ví dụ mẫu 1:* *"Đã ghi nhận khoản chi 45.000 đ cho Ăn phở. Số dư hiện tại là 12.481.880 đ."*
   - *Ví dụ mẫu 2:* *"Đã tạo nhiệm vụ Hoàn thiện slide họp với hạn chót 9 giờ sáng mai."*
 
+#### 2.5. Triển khai hiện tại trong Flutter
+
+- STT dùng `speech_to_text 7.4.0`, adapter tới Web Speech API trên browser và
+  nhận dạng hệ điều hành trên các nền tảng được plugin hỗ trợ, locale `vi_VN`.
+- TTS dùng `flutter_tts 4.2.5` với giọng tiếng Việt khả dụng trên thiết bị/
+  browser. Đây là TTS nền tảng, không đảm bảo neural voice như Edge-TTS hoặc
+  AWS Polly; có thể thay bằng Neural TTS ở một quyết định triển khai sau.
+- Transcript được gửi tới `POST /api/v1/chat` với `response_mode: "voice"`.
+  Ollama tiếp tục xử lý Reasoning Path (`qwen2.5:3b`); Fast Path, Decimal và
+  HITL không thay đổi.
+- Click-to-Talk và Push-to-Talk dùng chung một lượt nhận dạng. Khi micro hoặc
+  giọng đọc không khả dụng, UI giữ đường nhập text. Audio không được tải lên
+  backend; browser/OS có thể áp dụng chính sách xử lý giọng nói riêng.
+- Ollama Compose image được pin ở `0.40.19`; package và cấu hình chạy được mô
+  tả trong `backend/docs/ai-integration.md`.
+
 ---
 
 ### 3. Options Considered & Rejection Reasons (Các phương án & Lý do bác bỏ)

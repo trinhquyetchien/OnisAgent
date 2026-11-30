@@ -53,6 +53,18 @@ Compose sets `DATABASE_URL` to use the `db` service hostname. For a backend star
 directly on the host, use `localhost` in `DATABASE_URL`. The `/health` endpoint
 returns HTTP 503 when it cannot connect to the database.
 
+The Compose stack pins Ollama `0.40.19` and configures `qwen2.5:3b` as the local
+Reasoning Path model. Pull the model once before starting the backend:
+
+```powershell
+docker compose up -d db ollama
+docker compose exec ollama ollama pull qwen2.5:3b
+docker compose up -d --build backend
+```
+
+For native Ollama setup, version requirements, Flutter voice packages and
+microphone permissions, see [AI integration](docs/ai-integration.md).
+
 Stop containers without deleting PostgreSQL data:
 
 ```powershell
