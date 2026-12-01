@@ -7,19 +7,23 @@ and complex multi-step reasoning with zero external API cost.
 
 import json
 import logging
+from datetime import date, datetime
 from typing import Any
 import httpx
 
 from src.config import load_settings
+from src.agents.prompts import (
+    FINANCE_EXTRACTOR_PROMPT,
+    RESPONSE_GENERATOR_PROMPT,
+    TASK_EXTRACTOR_PROMPT,
+)
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_SYSTEM_PROMPT = """Bạn là OnisAgent - Chuyên gia AI phân tích tài chính cá nhân & tối ưu hóa lịch trình công việc thông minh.
-Nhiệm vụ của bạn:
-1. Phân tích sâu, khách quan tình hình thu chi, dự toán tiết kiệm hoặc lập lịch công việc theo ma trận Eisenhower (Khẩn cấp vs Quan trọng).
-2. Trả lời bằng tiếng Việt tự nhiên, gãy gọn, có cấu trúc bullet point rõ ràng, đưa ra lời khuyên thực tế và mang tính hành động cao.
-3. Không bịa đặt số liệu tài chính nằm ngoài dữ liệu ngữ cảnh (Context) được cung cấp."""
+DEFAULT_SYSTEM_PROMPT = RESPONSE_GENERATOR_PROMPT
 VOICE_RESPONSE_INSTRUCTIONS = """Đây là phản hồi thoại: trả lời bằng tiếng Việt tự nhiên, không dùng markdown, tối đa 2 câu ngắn. Nêu kết quả trước; không đọc lại toàn bộ dữ liệu ngữ cảnh."""
+MAX_HISTORY_MESSAGES = 6
+MAX_CONTEXT_CHARS = 2400
 
 
 class OllamaClient:
@@ -60,6 +64,7 @@ class OllamaClient:
         system_prompt: str | None = None,
         context: dict[str, Any] | None = None,
         voice_mode: bool = False,
+        history: list[dict[str, str]] | None = None,
     ) -> str:
         """Send prompt to local Ollama model with context.
 
@@ -71,28 +76,36 @@ class OllamaClient:
         Returns:
             Reasoned response string in Vietnamese.
         """
-        sys_instructions = system_prompt or DEFAULT_SYSTEM_PROMPT
+        sys_instructions = DEFAULT_SYSTEM_PROMPT
+        if system_prompt:
+            sys_instructions = f"{sys_instructions}\n\n{system_prompt}"
         if voice_mode:
             sys_instructions = f"{sys_instructions}\n\n{VOICE_RESPONSE_INSTRUCTIONS}"
 
         user_content = prompt
         if context:
-            context_str = json.dumps(context, ensure_ascii=False, indent=2)
+            context_str = json.dumps(
+                self._bounded_context(context),
+                ensure_ascii=False,
+                separators=(",", ":"),
+            )
             user_content = (
                 f"### DỮ LIỆU NGỮ CẢNH (CONTEXT DATA):\n{context_str}\n\n"
                 f"### YÊU CẦU NGƯỜI DÙNG:\n{prompt}"
             )
 
+        messages = [{"role": "system", "content": sys_instructions}]
+        messages.extend(self._recent_history(history))
+        messages.append({"role": "user", "content": user_content})
         payload = {
             "model": self.model,
-            "messages": [
-                {"role": "system", "content": sys_instructions},
-                {"role": "user", "content": user_content},
-            ],
+            "messages": messages,
             "stream": False,
+            "keep_alive": "5m",
             "options": {
                 "temperature": 0.4,
                 "top_p": 0.9,
+                "num_ctx": 2048,
             },
         }
 
@@ -111,6 +124,160 @@ class OllamaClient:
             logger.warning("Ollama call failed or timed out (%s). No synthetic response will be returned.", exc)
 
         return self._generate_unavailable_response(context)
+
+    def extract_entities(
+        self,
+        text: str,
+        *,
+        domain: str,
+        current_time: datetime | None = None,
+        history: list[dict[str, str]] | None = None,
+    ) -> dict[str, Any]:
+        """Extract a finance/task JSON draft; never execute the proposed action."""
+        if domain not in {"finance", "task"}:
+            raise ValueError("domain must be 'finance' or 'task'.")
+
+        fallback = self._empty_extraction(domain, "invalid_or_unavailable_model_output")
+        system_prompt = FINANCE_EXTRACTOR_PROMPT if domain == "finance" else TASK_EXTRACTOR_PROMPT
+        user_content = json.dumps(
+            {
+                "current_time": (current_time or datetime.now()).isoformat(),
+                "recent_history": self._recent_history(history),
+                "user_text": text,
+            },
+            ensure_ascii=False,
+            separators=(",", ":"),
+        )
+        payload = {
+            "model": self.model,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_content},
+            ],
+            "format": "json",
+            "stream": False,
+            "keep_alive": "5m",
+            "options": {"temperature": 0.1, "num_ctx": 2048},
+        }
+
+        try:
+            with httpx.Client(timeout=self.timeout) as client:
+                response = client.post(f"{self.base_url}/api/chat", json=payload)
+                response.raise_for_status()
+                content = response.json().get("message", {}).get("content", "")
+            parsed = json.loads(content)
+        except (httpx.HTTPError, json.JSONDecodeError, TypeError, ValueError, AttributeError) as exc:
+            logger.warning("Ollama entity extraction failed (%s). Returning clarification-safe result.", exc)
+            return fallback
+        return self._validate_extraction(parsed, domain, fallback)
+
+    @staticmethod
+    def _recent_history(history: list[dict[str, str]] | None) -> list[dict[str, str]]:
+        if not history:
+            return []
+        valid = [
+            {"role": item["role"], "content": item["content"][:250]}
+            for item in history
+            if isinstance(item, dict)
+            and item.get("role") in {"user", "assistant"}
+            and isinstance(item.get("content"), str)
+        ]
+        return valid[-MAX_HISTORY_MESSAGES:]
+
+    @staticmethod
+    def _bounded_context(context: dict[str, Any]) -> dict[str, Any]:
+        def compact(value: Any, depth: int = 0) -> Any:
+            if isinstance(value, str):
+                return value[:200]
+            if isinstance(value, list):
+                return [compact(item, depth + 1) for item in value[:5]]
+            if isinstance(value, dict) and depth < 3:
+                return {
+                    str(key): compact(item, depth + 1)
+                    for key, item in list(value.items())[:20]
+                }
+            if value is None or isinstance(value, (bool, int, float)):
+                return value
+            return str(value)[:500]
+
+        bounded = compact(context)
+        serialized = json.dumps(bounded, ensure_ascii=False, separators=(",", ":"))
+        if len(serialized) <= MAX_CONTEXT_CHARS:
+            return bounded
+        compact_context: dict[str, Any] = {}
+        for key in ("intent", "confidence", "current_balance", "monthly_income", "monthly_expense"):
+            if key in bounded:
+                compact_context[key] = bounded[key]
+        slots = bounded.get("slots")
+        if isinstance(slots, dict):
+            compact_context["slots"] = {
+                str(key)[:40]: str(value)[:120]
+                for key, value in list(slots.items())[:8]
+            }
+        return compact_context
+
+    @staticmethod
+    def _empty_extraction(domain: str, reason: str) -> dict[str, Any]:
+        fields = (
+            {"action": "unknown", "type": None, "amount": None, "category": None, "note": None, "date": None}
+            if domain == "finance"
+            else {"action": "unknown", "title": None, "deadline": None, "priority": None}
+        )
+        return {**fields, "needs_clarification": True, "extraction_error": reason}
+
+    @classmethod
+    def _validate_extraction(
+        cls,
+        value: Any,
+        domain: str,
+        fallback: dict[str, Any],
+    ) -> dict[str, Any]:
+        if not isinstance(value, dict):
+            return fallback
+
+        result = dict(fallback)
+        actions = {"add", "query", "delete"} if domain == "finance" else {"create", "update", "query"}
+        action = value.get("action")
+        if action not in actions:
+            return fallback
+        result["action"] = action
+        if domain == "finance":
+            result["type"] = value.get("type") if value.get("type") in {"income", "expense"} else None
+            amount = value.get("amount")
+            if isinstance(amount, str) and amount.isdigit():
+                amount = int(amount)
+            result["amount"] = amount if isinstance(amount, int) and not isinstance(amount, bool) and amount > 0 else None
+            result["category"] = value.get("category") if isinstance(value.get("category"), str) else None
+            result["note"] = value.get("note") if isinstance(value.get("note"), str) else None
+            date_value = value.get("date")
+            result["date"] = cls._validated_iso_datetime(date_value)
+            required_missing = action == "add" and (
+                result["type"] is None
+                or result["amount"] is None
+                or not (result["category"] or result["note"])
+            )
+        else:
+            title = value.get("title")
+            result["title"] = title[:200] if isinstance(title, str) and title.strip() else None
+            result["deadline"] = cls._validated_iso_datetime(value.get("deadline"))
+            priority = value.get("priority")
+            result["priority"] = priority if priority in {"low", "medium", "high"} else None
+            required_missing = action in {"create", "update"} and not result["title"]
+        result["needs_clarification"] = required_missing
+        result.pop("extraction_error", None)
+        return result
+
+    @staticmethod
+    def _validated_iso_datetime(value: Any) -> str | None:
+        if not isinstance(value, str):
+            return None
+        try:
+            return datetime.fromisoformat(value.replace("Z", "+00:00")).isoformat()
+        except ValueError:
+            try:
+                return datetime.combine(date.fromisoformat(value), datetime.min.time()).isoformat()
+            except ValueError:
+                return None
 
     def _generate_unavailable_response(self, context: dict[str, Any] | None) -> str:
         """Report unavailable inference without inventing user data."""

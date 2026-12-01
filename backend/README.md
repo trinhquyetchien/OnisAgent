@@ -62,6 +62,13 @@ docker compose exec ollama ollama pull qwen2.5:3b
 docker compose up -d --build backend
 ```
 
+Redis is started by Compose and is required by the backend. It stores only the
+last six chat messages and pending clarification slots, both with a 30-minute
+TTL; finance and task records remain in their existing repositories. For a
+backend started directly on the host, run Redis locally and set
+`REDIS_URL=redis://127.0.0.1:6379/0` (the default) and
+`REDIS_SESSION_TTL_SECONDS=1800`.
+
 For native Ollama setup, version requirements, Flutter voice packages and
 microphone permissions, see [AI integration](docs/ai-integration.md).
 

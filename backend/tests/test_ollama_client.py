@@ -71,3 +71,82 @@ def test_ollama_voice_mode_requests_short_spoken_reply():
     system_prompt = post.call_args.kwargs["json"]["messages"][0]["content"]
     assert "tối đa 2 câu ngắn" in system_prompt
     assert "không dùng markdown" in system_prompt
+
+
+def test_json_entity_extraction_uses_json_mode_and_validates_finance_fields():
+    client = OllamaClient()
+    mock_response = MagicMock()
+    mock_response.status_code = 200
+    mock_response.json.return_value = {
+        "message": {
+            "content": '{"action":"add","type":"expense","amount":45000,"category":"Ăn uống","note":"cà phê","date":null}'
+        }
+    }
+
+    with patch("httpx.Client.post", return_value=mock_response) as post:
+        result = client.extract_entities("chi 45k cà phê", domain="finance")
+
+    payload = post.call_args.kwargs["json"]
+    assert payload["format"] == "json"
+    assert payload["options"] == {"temperature": 0.1, "num_ctx": 2048}
+    assert payload["keep_alive"] == "5m"
+    assert result["amount"] == 45000
+    assert result["needs_clarification"] is False
+
+
+def test_json_entity_extraction_returns_safe_fallback_for_malformed_output():
+    client = OllamaClient()
+    mock_response = MagicMock()
+    mock_response.status_code = 200
+    mock_response.json.return_value = {"message": {"content": "not json"}}
+
+    with patch("httpx.Client.post", return_value=mock_response):
+        result = client.extract_entities("chi 45k", domain="finance")
+
+    assert result["action"] == "unknown"
+    assert result["amount"] is None
+    assert result["needs_clarification"] is True
+    assert result["extraction_error"] == "invalid_or_unavailable_model_output"
+
+
+def test_json_task_extraction_marks_missing_title_for_clarification():
+    client = OllamaClient()
+    mock_response = MagicMock()
+    mock_response.status_code = 200
+    mock_response.json.return_value = {
+        "message": {
+            "content": '{"action":"create","title":null,"deadline":"not-a-date","priority":"urgent"}'
+        }
+    }
+
+    with patch("httpx.Client.post", return_value=mock_response):
+        result = client.extract_entities("Tạo việc", domain="task")
+
+    assert result["needs_clarification"] is True
+    assert result["title"] is None
+    assert result["deadline"] is None
+    assert result["priority"] is None
+
+
+def test_reasoning_context_limits_history_and_context_size():
+    client = OllamaClient()
+    mock_response = MagicMock()
+    mock_response.status_code = 200
+    mock_response.json.return_value = {"message": {"content": "Đã nhận."}}
+    history = [
+        {"role": "user", "content": f"message {index}"}
+        for index in range(10)
+    ]
+
+    with patch("httpx.Client.post", return_value=mock_response) as post:
+        client.generate_reasoning_response(
+            prompt="Tóm tắt",
+            context={"pending_tasks": [{"title": "x" * 1000} for _ in range(20)]},
+            history=history,
+        )
+
+    payload = post.call_args.kwargs["json"]
+    assert len(payload["messages"]) == 8
+    assert payload["messages"][1]["content"] == "message 4"
+    assert payload["options"]["num_ctx"] == 2048
+    assert payload["keep_alive"] == "5m"
