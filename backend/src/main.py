@@ -734,6 +734,49 @@ def _record_chat_response(
     session_id: str,
     user_id: str,
 ) -> ChatResponse:
+    if response.status == "READY":
+        followups = {
+            "finance.get_balance": [
+                "Tôi đã chi những khoản nào?",
+                "Liệt kê toàn bộ lịch sử giao dịch của tôi.",
+            ],
+            "finance.query_expense": [
+                "Số dư hiện tại của tôi là bao nhiêu?",
+                "Liệt kê toàn bộ lịch sử giao dịch của tôi.",
+            ],
+            "finance.query_income": [
+                "Số dư hiện tại của tôi là bao nhiêu?",
+                "Liệt kê toàn bộ lịch sử giao dịch của tôi.",
+            ],
+            "finance.query_transactions": [
+                "Tôi đã chi những khoản nào?",
+                "Số dư hiện tại của tôi là bao nhiêu?",
+            ],
+            "finance.query_debt": [
+                "Liệt kê lịch sử trả nợ của tôi.",
+                "Số dư hiện tại của tôi là bao nhiêu?",
+            ],
+            "finance.record_debt": [
+                "Tôi đang nợ ai?",
+                "Liệt kê lịch sử trả nợ của tôi.",
+            ],
+            "finance.debt_repay": [
+                "Tôi đang nợ ai?",
+                "Liệt kê lịch sử trả nợ của tôi.",
+            ],
+            "task.query_today": [
+                "Liệt kê các việc đã hoàn thành.",
+            ],
+            "task.create": [
+                "Hôm nay tôi có task gì?",
+            ],
+            "task.complete": [
+                "Liệt kê các việc đã hoàn thành.",
+            ],
+        }
+        response.quick_replies = followups.get(response.intent, [])
+    else:
+        response.quick_replies = []
     try:
         state.session_manager.append_message(
             session_id=session_id,
