@@ -1,3 +1,5 @@
+> **Ghi chú hiện trạng (2026-12-17):** ADR là hồ sơ thiết kế lịch sử. Kiểm tra [kiến trúc hiện tại](../architecture.md) và [API](../api.md) trước khi coi một thành phần là đã triển khai.
+
 ---
 id: ADR-0005
 timestamp: 2026-10-15T00:00:00Z
@@ -131,7 +133,7 @@ Khác với giao diện chat văn bản, giao diện giọng nói đòi hỏi s�
   giọng đọc không khả dụng, UI giữ đường nhập text. Audio không được tải lên
   backend; browser/OS có thể áp dụng chính sách xử lý giọng nói riêng.
 - Ollama Compose image được pin ở `0.40.19`; package và cấu hình chạy được mô
-  tả trong `backend/docs/ai-integration.md`.
+  tả trong [`docs/backend/ai-integration.md`](../backend/ai-integration.md).
 
 ---
 

@@ -13,7 +13,7 @@ import pytest
 from sqlalchemy.exc import SQLAlchemyError
 
 from src.database import postgres
-from src.database.postgres import create_database_engine
+from src.database.postgres import Base, create_database_engine
 from src.engine.session_manager import SessionManager
 import src.main as main
 from src.main import app, storage
@@ -21,7 +21,6 @@ from src.main import app, storage
 
 @pytest.fixture
 def client(tmp_path, monkeypatch):
-    monkeypatch.setattr(storage, "path", tmp_path / "onis_state.json")
     monkeypatch.setattr(main, "AUTH_REQUIRED", False)
     monkeypatch.setattr(
         main,
@@ -35,9 +34,11 @@ def client(tmp_path, monkeypatch):
         "Bạn có thể chọn một bước tiếp theo phù hợp.",
     )
     engine = create_database_engine(f"sqlite:///{tmp_path / 'health-test.db'}")
+    Base.metadata.create_all(bind=engine)
     monkeypatch.setattr(postgres, "SessionLocal", postgres.sessionmaker(bind=engine))
     with TestClient(app) as test_client:
         yield test_client
+    engine.dispose()
 
 
 def test_health_endpoints(client):
@@ -84,6 +85,16 @@ def test_classify_intent_endpoint(client):
     assert data["route"] == "FAST_PATH"
     assert data["latency_ms"] >= 0.0
     assert "amount" in data["raw_slots"]
+
+
+def test_invalid_expense_is_not_persisted(client):
+    response = client.post(
+        "/api/v1/chat",
+        json={"text": "chi 45k trà sữa", "slots": {"amount": -1}},
+    )
+    assert response.status_code == 200
+    assert response.json()["status"] == "FAILED"
+    assert storage.list_transactions("default_user") == []
 
 
 def test_chat_expense_normal(client):

@@ -2,14 +2,13 @@
 
 ## Scope and source of truth
 
-PostgreSQL Authentication schema changes are defined by SQLAlchemy models in
-`src/models/auth_models.py` and Alembic revisions in `alembic/versions/`. Alembic
+PostgreSQL schema changes are defined by SQLAlchemy models in
+`src/models/auth_models.py`, `src/models/domain_models.py`, and Alembic revisions in `alembic/versions/`. Alembic
 is the only supported mechanism for changing that schema. Application startup must
 not create or recreate tables with `Base.metadata.create_all()`.
 
-The finance/task collections in `JsonStorage` and DynamoDB are a separate
-persistence path; do not describe them as PostgreSQL tables unless their storage
-implementation changes.
+Finance and task records use PostgreSQL tables created by revision
+`0002_domain_storage`. Model training JSONL files are separate from app data.
 
 ## Required workflow for a schema change
 

@@ -5,7 +5,7 @@ from alembic import context
 from sqlalchemy import engine_from_config, pool
 
 from src.database.postgres import Base
-from src.models import auth_models  # noqa: F401
+from src.models import auth_models, domain_models  # noqa: F401
 
 config = context.config
 if config.config_file_name:
@@ -15,7 +15,7 @@ database_url = os.getenv("DATABASE_URL")
 if database_url:
     config.set_main_option("sqlalchemy.url", database_url)
 else:
-    config.set_main_option("sqlalchemy.url", "sqlite:///data/auth.db")
+    raise RuntimeError("DATABASE_URL must point to PostgreSQL for migrations.")
 
 target_metadata = Base.metadata
 

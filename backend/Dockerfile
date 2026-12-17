@@ -13,7 +13,6 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/* \
     && groupadd --system app \
     && useradd --system --gid app --create-home app \
-    && mkdir -p /app/data/local \
     && chown -R app:app /app
 
 COPY requirements.txt ./

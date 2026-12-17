@@ -5,7 +5,7 @@ This inventory reflects `src/models/auth_models.py` and
 
 ## Primary keys and foreign keys
 
-- Every table has a UUID primary key.
+- The five authentication tables have UUID primary keys. The four application tables use `VARCHAR(64)` primary keys.
 - `auth_identities.user_id`, `auth_sessions.user_id`,
   `email_verification_tokens.user_id`, and `password_reset_tokens.user_id` are
   non-null foreign keys to `users.id` with `ON DELETE CASCADE`.
@@ -32,3 +32,16 @@ This inventory reflects `src/models/auth_models.py` and
 - No check constraints are currently defined.
 
 For column-by-column details, see [`schema.md`](schema.md).
+
+## Application tables (`0002_domain_storage`)
+
+| Table | Index / constraint |
+|---|---|
+| `transactions` | `ix_transactions_user_id`; `ix_transactions_user_created` on `(user_id, created_at)` |
+| `tasks` | `ix_tasks_user_id`; `ix_tasks_user_status` on `(user_id, status)` |
+| `domain_records` | `ix_domain_records_user_collection` on `(user_id, collection)` |
+| `hitl_approvals` | Unique `uq_hitl_user_key` on `(user_id, idempotency_key)` |
+
+All application `user_id` columns are non-null but have no foreign key.
+`amount` is `NUMERIC(20,4)` and non-null. Application timestamps use
+`now()` server defaults for creation/approval; `updated_at` is nullable.

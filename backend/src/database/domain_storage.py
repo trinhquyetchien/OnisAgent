@@ -1,0 +1,284 @@
+"""PostgreSQL repository for the finance and task API."""
+
+from __future__ import annotations
+
+import json
+from datetime import datetime, timezone
+from decimal import Decimal
+from typing import Any
+from uuid import uuid4
+
+from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
+
+from src.database import postgres
+from src.models.domain_models import DomainRecord, HitlApproval, Task, Transaction
+
+
+def _now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def _jsonable(value: Any) -> Any:
+    if isinstance(value, Decimal):
+        return str(value)
+    if isinstance(value, (datetime,)):
+        return value.isoformat()
+    if isinstance(value, dict):
+        return {key: _jsonable(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_jsonable(item) for item in value]
+    return value
+
+
+class DomainStorage:
+    """Keep the API's existing response shapes while persisting in SQL."""
+
+    @staticmethod
+    def _money(value: Any) -> str:
+        amount = Decimal(str(value))
+        rendered = format(amount, "f")
+        return rendered.rstrip("0").rstrip(".") if "." in rendered else rendered
+
+    @staticmethod
+    def _transaction(row: Transaction) -> dict[str, Any]:
+        result = {
+            "id": row.id, "user_id": row.user_id, "amount": DomainStorage._money(row.amount),
+            "type": row.type, "description": row.description, "category": row.category,
+            "account": row.account, "created_at": row.created_at.isoformat(),
+        }
+        if row.updated_at:
+            result["updated_at"] = row.updated_at.isoformat()
+        return result
+
+    @staticmethod
+    def _task(row: Task) -> dict[str, Any]:
+        result = {
+            "id": row.id, "user_id": row.user_id, "status": row.status,
+            "created_at": row.created_at.isoformat(), "title": row.title,
+            **row.values,
+        }
+        if row.updated_at:
+            result["updated_at"] = row.updated_at.isoformat()
+        return result
+
+    @staticmethod
+    def _record(row: DomainRecord) -> dict[str, Any]:
+        result = {
+            "id": row.id, "user_id": row.user_id,
+            "created_at": row.created_at.isoformat(), **row.values,
+        }
+        if row.updated_at:
+            result["updated_at"] = row.updated_at.isoformat()
+        return result
+
+    def add_transaction(self, user_id: str, *, amount: Any, transaction_type: str,
+                        description: str, category: str = "Khác", account: str = "default_account") -> dict[str, Any]:
+        with postgres.SessionLocal.begin() as db:
+            row = Transaction(id=f"tx_{uuid4().hex[:12]}", user_id=user_id,
+                              amount=Decimal(str(amount)), type=transaction_type,
+                              description=description, category=category, account=account,
+                              created_at=_now())
+            db.add(row)
+            db.flush()
+            return self._transaction(row)
+
+    def list_transactions(self, user_id: str, *, category: str | None = None,
+                          keyword: str | None = None) -> list[dict[str, Any]]:
+        with postgres.SessionLocal() as db:
+            rows = db.scalars(select(Transaction).where(Transaction.user_id == user_id).order_by(Transaction.created_at)).all()
+            result = [self._transaction(row) for row in rows]
+        if category and category.lower() not in {"all", "tất cả"}:
+            result = [row for row in result if category.casefold() in row["category"].casefold()]
+        if keyword and keyword not in {"all", "tất cả"}:
+            result = [row for row in result if keyword.casefold() in json.dumps(row, ensure_ascii=False).casefold()]
+        return result
+
+    def get_transaction(self, user_id: str, transaction_id: str) -> dict[str, Any] | None:
+        with postgres.SessionLocal() as db:
+            row = db.scalar(select(Transaction).where(Transaction.user_id == user_id, Transaction.id == transaction_id))
+            return self._transaction(row) if row else None
+
+    def update_transaction(self, user_id: str, transaction_id: str, values: dict[str, Any]) -> dict[str, Any] | None:
+        with postgres.SessionLocal.begin() as db:
+            row = db.scalar(select(Transaction).where(Transaction.user_id == user_id, Transaction.id == transaction_id))
+            if row is None:
+                return None
+            for key in ("amount", "type", "description", "category", "account"):
+                if key in values and values[key] is not None:
+                    setattr(row, key, Decimal(str(values[key])) if key == "amount" else values[key])
+            row.updated_at = _now()
+            db.flush()
+            return self._transaction(row)
+
+    def delete_transaction(self, user_id: str, transaction_id: str) -> dict[str, Any] | None:
+        with postgres.SessionLocal.begin() as db:
+            row = db.scalar(select(Transaction).where(Transaction.user_id == user_id, Transaction.id == transaction_id))
+            if row is None:
+                return None
+            result = self._transaction(row)
+            db.delete(row)
+            return result
+
+    def summary(self, user_id: str) -> dict[str, Decimal]:
+        rows = self.list_transactions(user_id)
+        income = sum((Decimal(row["amount"]) for row in rows if row["type"] == "income"), Decimal(0))
+        expense = sum((Decimal(row["amount"]) for row in rows if row["type"] == "expense"), Decimal(0))
+        return {"income": income, "expense": expense, "balance": income - expense}
+
+    def add_task(self, user_id: str, slots: dict[str, Any]) -> dict[str, Any]:
+        clean = _jsonable(slots)
+        with postgres.SessionLocal.begin() as db:
+            row = Task(id=f"task_{uuid4().hex[:12]}", user_id=user_id,
+                       status="pending", title=str(clean.pop("title")), values=clean,
+                       created_at=_now())
+            db.add(row)
+            db.flush()
+            return self._task(row)
+
+    def list_tasks(self, user_id: str, *, status: str | None = "pending",
+                   keyword: str | None = None) -> list[dict[str, Any]]:
+        with postgres.SessionLocal() as db:
+            query = select(Task).where(Task.user_id == user_id).order_by(Task.created_at)
+            if status and status != "all":
+                query = query.where(Task.status == status)
+            result = [self._task(row) for row in db.scalars(query)]
+        if keyword:
+            result = [row for row in result if keyword.casefold() in json.dumps(row, ensure_ascii=False).casefold()]
+        return result
+
+    def _find_task(self, db: Any, user_id: str, slots: dict[str, Any]) -> Task | None:
+        if slots.get("task_id"):
+            return db.scalar(select(Task).where(Task.user_id == user_id, Task.id == slots["task_id"]))
+        title = slots.get("title")
+        if title:
+            rows = db.scalars(select(Task).where(Task.user_id == user_id)).all()
+            return next((row for row in rows if str(title).casefold() in row.title.casefold()), None)
+        return None
+
+    def update_task(self, user_id: str, slots: dict[str, Any], status: str) -> dict[str, Any] | None:
+        with postgres.SessionLocal.begin() as db:
+            row = self._find_task(db, user_id, slots)
+            if row is None:
+                return None
+            row.status = status
+            changes = {key: value for key, value in slots.items() if key not in {"task_id", "id", "user_id", "status", "title"}}
+            if changes:
+                row.values = {**row.values, **_jsonable(changes)}
+            if "title" in slots and slots.get("task_id"):
+                row.title = str(slots["title"])
+            row.updated_at = _now()
+            db.flush()
+            return self._task(row)
+
+    def delete_task(self, user_id: str, slots: dict[str, Any]) -> dict[str, Any] | None:
+        with postgres.SessionLocal.begin() as db:
+            row = self._find_task(db, user_id, slots)
+            if row is None:
+                return None
+            result = self._task(row)
+            db.delete(row)
+            return result
+
+    def add_record(self, collection: str, user_id: str, values: dict[str, Any]) -> dict[str, Any]:
+        with postgres.SessionLocal.begin() as db:
+            row = DomainRecord(id=f"{collection}_{uuid4().hex[:12]}", user_id=user_id,
+                               collection=collection, values=_jsonable(values), created_at=_now())
+            db.add(row)
+            db.flush()
+            return self._record(row)
+
+    def list_records(self, collection: str, user_id: str) -> list[dict[str, Any]]:
+        with postgres.SessionLocal() as db:
+            rows = db.scalars(select(DomainRecord).where(DomainRecord.collection == collection,
+                                                         DomainRecord.user_id == user_id).order_by(DomainRecord.created_at)).all()
+            return [self._record(row) for row in rows]
+
+    def get_record(self, collection: str, user_id: str, record_id: str) -> dict[str, Any] | None:
+        with postgres.SessionLocal() as db:
+            row = db.scalar(select(DomainRecord).where(DomainRecord.collection == collection,
+                                                       DomainRecord.user_id == user_id, DomainRecord.id == record_id))
+            return self._record(row) if row else None
+
+    def update_record(self, collection: str, user_id: str, record_id: str, values: dict[str, Any]) -> dict[str, Any] | None:
+        with postgres.SessionLocal.begin() as db:
+            row = db.scalar(select(DomainRecord).where(DomainRecord.collection == collection,
+                                                       DomainRecord.user_id == user_id, DomainRecord.id == record_id))
+            if row is None:
+                return None
+            row.values = {**row.values, **_jsonable({key: value for key, value in values.items() if value is not None})}
+            row.updated_at = _now()
+            db.flush()
+            return self._record(row)
+
+    def delete_record(self, collection: str, user_id: str, record_id: str) -> dict[str, Any] | None:
+        with postgres.SessionLocal.begin() as db:
+            row = db.scalar(select(DomainRecord).where(DomainRecord.collection == collection,
+                                                       DomainRecord.user_id == user_id, DomainRecord.id == record_id))
+            if row is None:
+                return None
+            result = self._record(row)
+            db.delete(row)
+            return result
+
+    def add_correction(self, user_id: str, values: dict[str, Any]) -> dict[str, Any]:
+        return self.add_record("correction_history", user_id, values)
+
+    def list_corrections(self, user_id: str) -> list[dict[str, Any]]:
+        return self.list_records("correction_history", user_id)
+
+    def approve_and_execute(self, user_id: str, idempotency_key: str,
+                            action: str, payload: dict[str, Any]) -> dict[str, Any]:
+        """Commit an approval and its side effect in one database transaction."""
+        try:
+            with postgres.SessionLocal.begin() as db:
+                existing = db.scalar(select(HitlApproval).where(
+                    HitlApproval.user_id == user_id,
+                    HitlApproval.idempotency_key == idempotency_key,
+                ))
+                if existing is not None:
+                    return self._approval(existing)
+                approval = HitlApproval(id=f"hitl_{uuid4().hex[:12]}", user_id=user_id,
+                                        idempotency_key=idempotency_key,
+                                        action={"action": action, "payload": _jsonable(payload)},
+                                        approved_at=_now())
+                db.add(approval)
+                db.flush()
+
+                if action == "task_delete":
+                    task = self._find_task(db, user_id, payload)
+                    if task is not None:
+                        db.delete(task)
+                elif action in {"savings_create", "loan_apply"}:
+                    collection = "savings_goals" if action == "savings_create" else "plans"
+                    values = payload if action == "savings_create" else {**payload, "status": "approved"}
+                    db.add(DomainRecord(id=f"{collection}_{uuid4().hex[:12]}",
+                                        user_id=user_id, collection=collection,
+                                        values=_jsonable(values), created_at=_now()))
+                elif action == "transfer":
+                    db.add(Transaction(id=f"tx_{uuid4().hex[:12]}", user_id=user_id,
+                                       amount=Decimal(str(payload["amount"])), type="transfer",
+                                       description=f"Chuyển từ {payload['from_account']} sang {payload['to_account']}",
+                                       category="Chuyển khoản", account=payload["to_account"],
+                                       created_at=_now()))
+                db.flush()
+                return self._approval(approval)
+        except IntegrityError:
+            # A concurrent request won the unique idempotency key race.
+            with postgres.SessionLocal() as db:
+                existing = db.scalar(select(HitlApproval).where(
+                    HitlApproval.user_id == user_id,
+                    HitlApproval.idempotency_key == idempotency_key,
+                ))
+                if existing is None:
+                    raise
+                return self._approval(existing)
+
+    @staticmethod
+    def _approval(row: HitlApproval) -> dict[str, Any]:
+        approved_at = row.approved_at
+        if approved_at.tzinfo is None:
+            approved_at = approved_at.replace(tzinfo=timezone.utc)
+        return {"id": row.id, "user_id": row.user_id,
+                "idempotency_key": row.idempotency_key, "action": row.action,
+                "approved_at": approved_at.isoformat()}

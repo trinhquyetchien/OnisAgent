@@ -17,3 +17,10 @@ relationships in the current relational schema.
 The verification-token and reset-token models declare foreign keys but no ORM
 `relationship()` property. The database referential-integrity behavior remains
 defined by the foreign keys.
+
+## Application ownership
+
+`transactions`, `tasks`, `domain_records`, and `hitl_approvals` each store
+`user_id` as `VARCHAR(64)` and are scoped to that value by the storage layer.
+Revision `0002_domain_storage` does **not** define foreign keys from those
+tables to `users`, so deleting a user does not cascade to application records.

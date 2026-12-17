@@ -1,11 +1,11 @@
-"""SQLAlchemy database setup for authentication."""
+"""SQLAlchemy database setup for authentication and app data."""
 
 from __future__ import annotations
 
 import os
 from collections.abc import Iterator
 
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 from dotenv import load_dotenv
@@ -19,7 +19,10 @@ class Base(DeclarativeBase):
 
 
 def get_database_url() -> str:
-    return os.getenv("DATABASE_URL", "sqlite:///data/auth.db").strip()
+    url = os.getenv("DATABASE_URL", "").strip()
+    if not url.startswith("postgresql+"):
+        raise ValueError("DATABASE_URL must point to PostgreSQL.")
+    return url
 
 
 def create_database_engine(database_url: str | None = None) -> Engine:
@@ -41,11 +44,12 @@ def get_db() -> Iterator[Session]:
 
 
 def init_db() -> None:
-    """Initialize authentication tables without creating implicit accounts."""
-    from src.models import auth_models  # noqa: F401
-    Base.metadata.create_all(bind=engine)
+    """Verify schema availability; apply schema with Alembic separately."""
+    with engine.connect() as connection:
+        for table in ("users", "transactions", "tasks", "domain_records", "hitl_approvals"):
+            connection.execute(text(f"SELECT 1 FROM {table} LIMIT 1"))
 
 
 if __name__ == "__main__":
     init_db()
-    print("✅ Authentication database initialized; register a real account to use it.")
+    print("✅ PostgreSQL schema is ready.")

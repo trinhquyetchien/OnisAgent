@@ -1,13 +1,24 @@
-# PostgreSQL Authentication Schema
+# PostgreSQL Schema
 
-This is the canonical relational schema reference for tables currently mapped by
-SQLAlchemy and managed by Alembic. The finance/task domain collections described in
-[`../database-schema.md`](../database-schema.md) are stored by the JSON/DynamoDB
-repositories; they are not PostgreSQL tables in the current Alembic metadata.
+This is the relational schema reference for tables mapped by SQLAlchemy and
+managed by Alembic. Authentication uses revision `0001_authentication`; finance
+and tasks use revision `0002_domain_storage`.
 
-The schema is defined in `src/models/auth_models.py` and revision
-`alembic/versions/0001_authentication.py`. PostgreSQL is the intended relational
-database; SQLite is used by isolated tests.
+The schema is defined in `src/models/auth_models.py` and
+`src/models/domain_models.py`. PostgreSQL is the runtime database; SQLite is used
+by isolated unit tests.
+
+## Finance and task tables
+
+| Table | Main columns | Purpose |
+|---|---|---|
+| `transactions` | `id`, `user_id`, `amount NUMERIC(20,4)`, `type`, `description`, `category`, `account`, timestamps | Income, expense and transfer entries |
+| `tasks` | `id`, `user_id`, `status`, `title`, `values JSON`, timestamps | Task records |
+| `domain_records` | `id`, `user_id`, `collection`, `values JSON`, timestamps | Debts, budgets, savings goals, reminders, plans and corrections |
+| `hitl_approvals` | `id`, `user_id`, `idempotency_key`, `action JSON`, `approved_at` | Approval history; unique `(user_id, idempotency_key)` |
+
+Application `user_id` is `VARCHAR(64)` without a foreign key to `users.id`.
+Authentication `user_id` is UUID with a foreign key and cascade delete.
 
 ## Tables and columns
 

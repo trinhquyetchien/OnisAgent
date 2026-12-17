@@ -1,3 +1,5 @@
+> Xem [API hiện tại](../api.md) cho hợp đồng và các lưu ý về HITL.
+
 # API Specification
 
 Base URL: `/api/v1`
@@ -44,7 +46,7 @@ qua cùng endpoint, không tải audio lên backend.
 - `DELETE /transactions/{transaction_id}`
 - `POST /transactions/corrections`
 
-Giao dịch lưu `amount` dưới dạng chuỗi Decimal trong repository local.
+Giao dịch lưu `amount` trong cột PostgreSQL `NUMERIC(20,4)`; API biểu diễn số tiền dạng chuỗi thập phân.
 
 ## Tasks
 
@@ -65,4 +67,4 @@ DELETE task không xóa trực tiếp; trả trạng thái `BLOCKED` và yêu c�
 - `POST /hitl/approve`
 
 Request cần `idempotency_key`, `action` và `payload`. Các action gồm `task_delete`,
-`savings_create`, `loan_apply` và `transfer`. Approval lặp lại cùng key không thực thi lặp.
+`savings_create`, `loan_apply`, `transfer`, `balance_override` và `bulk_delete`. Approval lặp lại cùng key không thực thi lặp.

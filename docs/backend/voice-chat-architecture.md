@@ -16,8 +16,8 @@ Implementation order:
    send uncertain utterances to read-only general chat.
 3. Use compact Ollama prompts, JSON mode for entity drafts, strict validation,
    short context, and explicit clarification-safe fallbacks.
-4. Add PostgreSQL chat persistence separately; retain JSON domain storage as
-   the current source of truth until domain repositories are migrated.
+4. PostgreSQL chat persistence is a future adapter. Domain repositories now use
+   PostgreSQL via `src/database/domain_storage.py`.
 
 ## End-to-end flow
 

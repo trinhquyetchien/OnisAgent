@@ -1,8 +1,7 @@
-# PostgreSQL Authentication ERD
+# PostgreSQL ERD
 
-This ERD describes only the relational Authentication tables currently present in
-SQLAlchemy metadata and the Alembic migration. Finance/task JSON and DynamoDB
-collections are described separately in [`../database-schema.md`](../database-schema.md).
+This diagram covers authentication tables from revision `0001_authentication`.
+Revision `0002_domain_storage` also adds the application tables listed below.
 
 ```mermaid
 erDiagram
@@ -62,3 +61,41 @@ Each child `user_id` is required and references `users.id` with
 `ON DELETE CASCADE`. Detailed column definitions are in
 [`schema.md`](schema.md); cardinality and cascade behavior are in
 [`relationships.md`](relationships.md).
+
+## Application tables (revision `0002_domain_storage`)
+
+```mermaid
+erDiagram
+    TRANSACTIONS {
+        VARCHAR id PK
+        VARCHAR user_id
+        NUMERIC amount
+        VARCHAR type
+        VARCHAR description
+        VARCHAR category
+        VARCHAR account
+    }
+    TASKS {
+        VARCHAR id PK
+        VARCHAR user_id
+        VARCHAR status
+        VARCHAR title
+        JSON values
+    }
+    DOMAIN_RECORDS {
+        VARCHAR id PK
+        VARCHAR user_id
+        VARCHAR collection
+        JSON values
+    }
+    HITL_APPROVALS {
+        VARCHAR id PK
+        VARCHAR user_id
+        VARCHAR idempotency_key
+        JSON action
+    }
+```
+
+These four tables contain a user ID string but no database foreign key to `users`.
+They are separated from the authentication graph intentionally to show the
+actual referential constraints.

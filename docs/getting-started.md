@@ -1,0 +1,62 @@
+# Cài đặt và chạy cục bộ
+
+## Điều kiện
+
+- Docker Engine với Compose plugin, Flutter SDK, Chrome và `curl` cho `./run.sh`.
+- Cổng loopback `8000` (API), `55432` (PostgreSQL) và `8025` (Mailpit) còn trống. Flutter Web dùng cổng `7357` mặc định, đổi bằng `WEB_PORT`.
+- Nếu chạy Python trực tiếp: Python phù hợp với `backend/requirements.txt`, PostgreSQL và Redis đang chạy, và Ollama cho nhánh suy luận.
+
+## Chạy cả stack
+
+```bash
+cp backend/.env.example backend/.env
+```
+
+Sửa `backend/.env`: thay `POSTGRES_PASSWORD` và `AUTH_SECRET` bằng giá trị riêng. Nếu dùng Google Sign-In, đặt cùng Web Client ID ở `backend/.env` (`GOOGLE_WEB_CLIENT_ID`) và `app/.env` (`GOOGLE_APP_CLIENT_ID`, tạo từ `app/.env.example`). Không commit file `.env` hoặc đưa SMTP secret vào Flutter.
+
+```bash
+./run.sh --check
+./run.sh
+```
+
+`run.sh` xác minh cấu hình, khởi động `db`, `redis`, `ollama`, `mailpit`, build backend, chạy `alembic upgrade head`, kiểm tra `/health`, tải Ollama model nếu thiếu rồi chạy Flutter Web. Lần tải model đầu tiên có thể lâu. Dùng `./run.sh --backend-only` khi chỉ cần API.
+
+| Dịch vụ | URL cục bộ |
+|---|---|
+| API | `http://127.0.0.1:8000` |
+| Swagger | `http://127.0.0.1:8000/docs` |
+| Mailpit | `http://127.0.0.1:8025` |
+| Flutter Web | `http://localhost:7357` (mặc định) |
+
+Dừng bằng `cd backend && docker compose down`; thao tác này giữ volume dữ liệu. Xem trạng thái bằng `docker compose ps` và log bằng `docker compose logs backend`. Không dùng `down -v` khi cần giữ dữ liệu.
+
+## Chạy backend hoặc Flutter riêng
+
+Từ `backend/`, tạo `.env` và bảo đảm `DATABASE_URL` trỏ đúng PostgreSQL. Compose gán host `db` trong container; tiến trình Python trên máy phải dùng `127.0.0.1:55432` nếu dùng database do Compose mở. Redis trên máy dùng `127.0.0.1:6379`; Compose không công bố cổng Redis, nên cần Redis cục bộ hoặc cấu hình đường kết nối phù hợp. Áp migration trước khi mở API:
+
+```bash
+cd backend
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+alembic upgrade head
+PYTHONPATH=. python -m uvicorn src.main:app --host 127.0.0.1 --port 8000
+```
+
+Từ `app/`, lấy dependency rồi chạy với địa chỉ API phù hợp:
+
+```bash
+cd app
+flutter pub get
+flutter run -d chrome --dart-define=API_BASE_URL=http://127.0.0.1:8000
+```
+
+Android emulator dùng `http://10.0.2.2:8000`; điện thoại thật cần địa chỉ LAN và cấu hình backend có thể truy cập từ máy đó. `app/run_web.ps1` đọc `app/.env` và chạy Chrome tại cổng 7357 trên Windows.
+
+## Kiểm tra sau khi chạy
+
+- `GET /health` trả 503 khi PostgreSQL/schema chưa sẵn sàng; response báo `model_loaded` khi checkpoint Kev có sẵn.
+- Nếu khởi động lỗi Redis, kiểm tra `REDIS_URL` và tình trạng service `redis`.
+- Nếu email không đến, mở Mailpit ở cổng 8025 và kiểm tra cấu hình SMTP.
+- Nếu chat trả 503, kiểm tra file checkpoint tại `backend/models/checkpoints/kev/kev_intent_model.joblib`.
+- Nếu nhánh suy luận không trả lời, kiểm tra `docker compose exec ollama ollama list`; model mặc định là `qwen2.5:3b`.

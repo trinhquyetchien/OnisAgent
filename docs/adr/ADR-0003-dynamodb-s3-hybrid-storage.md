@@ -1,3 +1,5 @@
+> **Đã thay thế trong ứng dụng hiện tại (2026-12-17):** Dữ liệu nghiệp vụ dùng PostgreSQL; Redis giữ phiên chat. DynamoDB/S3 dưới đây là quyết định lịch sử. Xem [lưu trữ hiện tại](../data.md).
+
 ---
 id: ADR-0003
 timestamp: 2026-10-10T00:00:00Z

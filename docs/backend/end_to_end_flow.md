@@ -1,8 +1,10 @@
+> **Tài liệu thiết kế lịch sử:** Sơ đồ SQLite/DynamoDB, thời gian đáp ứng và một số payload trong tài liệu này không phản ánh bản chạy hiện tại. Xem [kiến trúc](../architecture.md) và [API](../api.md).
+
 # OnisAgent – Đặc Tả Kiến Trúc & Luồng Hoạt Động End-to-End (End-to-End Architecture & Use-Case Flows)
 
 > **Tài liệu đặc tả toàn diện luồng hoạt động từ đầu đến cuối cho hệ sinh thái OnisAgent**  
 > Kết nối đồng bộ giữa **Flutter Web/Mobile Client**, **FastAPI Server**, **Mô hình Kev Decision Router (Fast Path)**, **Hệ thống Kiểm thử Slot & Phiên đa lượt (Clarification Engine)**, **Ollama Local LLM (Reasoning Path)** và **Tầng tính toán chính xác 100% Decimal**.  
-> Tuân thủ các nguyên tắc thiết kế: [ADR-0001 (Decimal Money)](file:///home/trinhquyetchien/Projects/Main/Team/OnisAgent/docs/adr/ADR-0001-decimal-money-calculation.md), [ADR-0004 (HITL Safety Gate)](file:///home/trinhquyetchien/Projects/Main/Team/OnisAgent/docs/adr/ADR-0004-human-in-the-loop-workflow.md), [ADR-0006 (Domain Split & Clarification)](file:///home/trinhquyetchien/Projects/Main/Team/OnisAgent/docs/adr/ADR-0006-domain-split-intent-slot-clarification.md).
+> Tuân thủ các nguyên tắc thiết kế: [ADR-0001 (Decimal Money)](../adr/ADR-0001-decimal-money-calculation.md), [ADR-0004 (HITL Safety Gate)](../adr/ADR-0004-human-in-the-loop-workflow.md), [ADR-0006 (Domain Split & Clarification)](../adr/ADR-0006-domain-split-intent-slot-clarification.md).
 
 ---
 
@@ -162,7 +164,7 @@ sequenceDiagram
 ---
 
 ### Trường hợp 3: Chốt An Toàn Human-in-the-Loop (HITL Safety Gate)
-* **Ý nghĩa:** Áp dụng cho các hành vi rủi ro cao gây mất mát dữ liệu hoặc cam kết tài chính lớn ([ADR-0004](file:///home/trinhquyetchien/Projects/Main/Team/OnisAgent/docs/adr/ADR-0004-human-in-the-loop-workflow.md)): Xóa công việc vĩnh viễn (`task.delete`), khởi tạo gói vay lớn (`finance.loan_installment_plan`).
+* **Ý nghĩa:** Áp dụng cho các hành vi rủi ro cao gây mất mát dữ liệu hoặc cam kết tài chính lớn ([ADR-0004](../adr/ADR-0004-human-in-the-loop-workflow.md)): Xóa công việc vĩnh viễn (`task.delete`), khởi tạo gói vay lớn (`finance.loan_installment_plan`).
 * **Mẫu câu thực tế:** *"Xóa vĩnh viễn task làm slide thuyết trình"*.
 
 ```mermaid

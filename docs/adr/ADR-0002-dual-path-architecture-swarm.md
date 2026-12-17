@@ -1,3 +1,5 @@
+> **Ghi chú hiện trạng (2026-12-17):** ADR là hồ sơ thiết kế lịch sử. Kiểm tra [kiến trúc hiện tại](../architecture.md) và [API](../api.md) trước khi coi một thành phần là đã triển khai.
+
 ---
 id: ADR-0002
 timestamp: 2026-10-10T00:00:00Z

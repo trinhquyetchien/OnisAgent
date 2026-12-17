@@ -12,7 +12,9 @@ Base path: `/api/v1/auth`
 | POST | `/logout-all` | Revoke all user sessions |
 | GET | `/me` | Get current user |
 | POST | `/verify-email` | Verify email token |
+| POST | `/resend-verification` | Send a replacement email verification code |
 | POST | `/forgot-password` | Request password reset |
+| POST | `/verify-reset-token` | Check password reset OTP |
 | POST | `/reset-password` | Reset password |
 | POST | `/change-password` | Change password |
 

@@ -4,7 +4,7 @@
 
 - **API / Router:** FastAPI, version `/api/v1`, validation Pydantic.
 - **Service:** xử lý phiên hội thoại, intent, slot và human-in-the-loop.
-- **Repository:** `JsonStorage` cho phát triển/offline; DynamoDB adapter cho dữ liệu AWS.
+- **Repository:** PostgreSQL qua SQLAlchemy cho dữ liệu xác thực, tài chính và công việc.
 - **AI Engine:** pipeline Kev cho Fast Path, Ollama cho Reasoning Path.
 - **Tools:** Decimal calculators cho khoản vay và chia hóa đơn.
 
@@ -18,11 +18,11 @@
 
 ## Cấu trúc dữ liệu
 
-`users`, `sessions`, `transactions`, `tasks`, `debts`, `budgets`, `savings_goals`, `reminders`, `plans`, `correction_history`, `hitl_approvals`.
+`users`, `auth_sessions`, `transactions`, `tasks`, `domain_records`, `hitl_approvals`.
 
-Các collection trên thuộc repository JSON/DynamoDB cho miền tài chính và công
-việc. PostgreSQL hiện quản lý riêng dữ liệu Authentication qua SQLAlchemy và
-Alembic; xem [PostgreSQL schema](database/schema.md) và [ERD](database/erd.md).
+`domain_records` chứa các collection `debts`, `budgets`, `savings_goals`,
+`reminders`, `plans` và `correction_history`. Redis giữ ngữ cảnh hội thoại ngắn hạn.
+Xem [PostgreSQL schema](database/schema.md).
 
 ## Quản lý cấu hình
 

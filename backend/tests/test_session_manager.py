@@ -82,7 +82,6 @@ class FakeRedis:
 
 
 def test_redis_session_ttl_must_be_positive(monkeypatch):
-    monkeypatch.setenv("DATA_SOURCE", "csv")
     monkeypatch.setenv("REDIS_SESSION_TTL_SECONDS", "0")
 
     with pytest.raises(ValueError, match="must be positive"):

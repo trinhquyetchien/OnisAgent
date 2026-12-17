@@ -1,8 +1,10 @@
+> **Catalog thiết kế:** Một intent trong danh sách không đồng nghĩa đã có handler chạy được. Xem `backend/src/main.py` và [kiến trúc hiện tại](../architecture.md).
+
 # OnisAgent – Danh Mục Intent & Đặc Tả Slot Toàn Diện (Extended Intent Catalog & Slot Specification)
 
 > **Tài liệu đặc tả chuẩn hóa 33 Intent chuyên sâu cho OnisAgent Core Engine**  
 > Bao quát 4 nhóm: **Miền Tài Chính (Finance)**, **Miền Công Việc & Thời Gian (Task & Schedule)**, **Giao Thoa Miền (Cross-Domain)** và **Hệ Thống (System)**.  
-> Tuân thủ các nguyên tắc [ADR-0001](file:///home/trinhquyetchien/Projects/Main/Team/OnisAgent/docs/adr/ADR-0001-decimal-money-calculation.md), [ADR-0004](file:///home/trinhquyetchien/Projects/Main/Team/OnisAgent/docs/adr/ADR-0004-human-in-the-loop-workflow.md) và [ADR-0006](file:///home/trinhquyetchien/Projects/Main/Team/OnisAgent/docs/adr/ADR-0006-domain-split-intent-slot-clarification.md).
+> Tuân thủ các nguyên tắc [ADR-0001](../adr/ADR-0001-decimal-money-calculation.md), [ADR-0004](../adr/ADR-0004-human-in-the-loop-workflow.md) và [ADR-0006](../adr/ADR-0006-domain-split-intent-slot-clarification.md).
 
 ---
 

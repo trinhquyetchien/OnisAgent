@@ -39,12 +39,11 @@ from src.engine.response_templates import (
 from src.engine.session_manager import SessionManager
 from src.config import load_settings
 from src.engine.slot_validator import SlotValidator
-from src.database.json_storage import JsonStorage
-from src.auth_service import AuthError
+from src.database.domain_storage import DomainStorage
 from src.schemas.base import ExecutionStatus
 from src.tools.calculator import calculate_loan_amortization
 from src.database import postgres
-from src.models import auth_models  # noqa: F401 - register SQLAlchemy auth tables
+from src.models import auth_models, domain_models  # noqa: F401 - register SQLAlchemy tables
 from src.api_auth import router as auth_router
 from src.models.auth_models import AuthUser
 from src.security import verify_access_token
@@ -123,7 +122,7 @@ class AppState:
 
 
 state = AppState()
-storage = JsonStorage()
+storage = DomainStorage()
 # Production API calls must be associated with a real authenticated account.
 # Tests that exercise unauthenticated legacy endpoints explicitly override this
 # module flag in their isolated fixture.
@@ -176,7 +175,7 @@ async def lifespan(app: FastAPI):
     print("🧠 [Session] Redis chat context and slot state are ready.")
     try:
         postgres.init_db()
-        print("🗄️ [Database] Authentication schema is ready.")
+        print("🗄️ [Database] PostgreSQL schema is ready.")
     except Exception as exc:
         # Keep health endpoints available so an operator can see the database
         # failure instead of masking it with an import/startup error.
@@ -499,13 +498,13 @@ def _resolve_user(authorization: str | None) -> dict[str, Any] | None:
         with postgres.SessionLocal() as db:
             user = db.scalar(select(AuthUser).where(AuthUser.id == user_id))
         if not user or not user.is_active:
-            raise AuthError("Tài khoản không tồn tại.")
+            raise ValueError("Tài khoản không tồn tại.")
         return {
             "id": str(user.id),
             "email": user.email,
             "name": user.display_name,
         }
-    except (jwt.PyJWTError, ValueError, AuthError) as exc:
+    except (jwt.PyJWTError, ValueError) as exc:
         raise HTTPException(status_code=401, detail="Token không hợp lệ hoặc đã hết hạn.") from exc
 
 
@@ -674,18 +673,6 @@ def add_transaction_correction(request: CorrectionRequest, authorization: str | 
 def approve_hitl(request: HitlApprovalRequest, authorization: str | None = Header(default=None)):
     user = _resolve_user(authorization)
     user_id = user["id"] if user else "default_user"
-    action = {"action": request.action, "payload": request.payload}
-    existing = next(
-        (
-            item for item in storage.list_records("hitl_approvals", user_id)
-            if item.get("idempotency_key") == request.idempotency_key
-        ),
-        None,
-    )
-    if existing:
-        return {"ok": True, "approval": existing}
-
-    transfer_values = None
     if request.action == "transfer":
         try:
             amount = Decimal(str(request.payload.get("amount")))
@@ -702,28 +689,9 @@ def approve_hitl(request: HitlApprovalRequest, authorization: str | None = Heade
             or not to_account.strip()
         ):
             raise HTTPException(status_code=422, detail="Thông tin chuyển khoản không hợp lệ.")
-        transfer_values = (amount, from_account.strip(), to_account.strip())
-
-    approval = storage.approve_hitl(user_id, request.idempotency_key, action)
-
-    if request.action == "task_delete" and request.payload.get("task_id"):
-        storage.delete_task(user_id, {"task_id": request.payload["task_id"]})
-    elif request.action == "task_delete" and request.payload.get("title"):
-        storage.delete_task(user_id, {"title": request.payload["title"]})
-    elif request.action == "savings_create":
-        storage.add_record("savings_goals", user_id, request.payload)
-    elif request.action == "loan_apply":
-        storage.add_record("plans", user_id, {**request.payload, "status": "approved"})
-    elif transfer_values:
-        amount, from_account, to_account = transfer_values
-        storage.add_transaction(
-            user_id,
-            amount=amount,
-            transaction_type="transfer",
-            description=f"Chuyển từ {from_account} sang {to_account}",
-            category="Chuyển khoản",
-            account=to_account,
-        )
+    approval = storage.approve_and_execute(
+        user_id, request.idempotency_key, request.action, request.payload,
+    )
 
     return {"ok": True, "approval": approval}
 
@@ -1066,7 +1034,8 @@ def health_check():
     """Check database connectivity, model state, and supported intent catalog."""
     try:
         with postgres.SessionLocal() as db:
-            db.execute(text("SELECT 1"))
+            for table in ("users", "transactions", "tasks", "domain_records", "hitl_approvals"):
+                db.execute(text(f"SELECT 1 FROM {table} LIMIT 1"))
     except SQLAlchemyError as exc:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
@@ -1248,6 +1217,24 @@ def chat(request: ChatRequest, authorization: str | None = Header(default=None))
     }
 
     # 4. Handle response states
+    if action_res.status == ExecutionStatus.FAILED:
+        msg = action_res.message or "Thông tin chưa hợp lệ. Vui lòng kiểm tra lại."
+        return _record_chat_response(
+            ChatResponse(
+                session_id=request.session_id,
+                intent=action_res.intent,
+                confidence=round(confidence, 4),
+                route=route,
+                status="FAILED",
+                message=msg,
+                reply=msg,
+                slots=serializable_slots,
+                latency_ms=latency_ms,
+            ),
+            request.session_id,
+            user_id,
+        )
+
     if action_res.status == ExecutionStatus.NEED_CLARIFICATION and route == "FAST_PATH":
         clar = action_res.clarification
         msg = clar.message if clar else "Vui lòng cung cấp thêm thông tin."
