@@ -16,7 +16,10 @@ htmlcov
 tests
 docs
 scripts
-data
+data/*
+!data/intent_100/
+data/intent_100/*
+!data/intent_100/kev_train.jsonl
 models/*
 !models/checkpoints/
 models/checkpoints/*

@@ -78,6 +78,14 @@ echo "[run] Starting PostgreSQL, Redis, Ollama and local email inbox..."
 curl --fail --silent --show-error --max-time 5 "$API_BASE_URL/health" >/dev/null \
   || fail "Backend health check failed at $API_BASE_URL/health."
 
+if ! (
+  cd "$BACKEND_DIR"
+  docker compose exec -T backend python -c \
+    'from src.agents.rag_retriever import get_intent_retriever; matches = get_intent_retriever().retrieve("ghi sổ chi cà phê muối", limit=1); assert matches, "RAG index returned no matches"; print("[run] RAG intent corpus is ready.")'
+); then
+  fail "RAG corpus is missing or could not be loaded by the backend."
+fi
+
 ollama_model="$(read_env_value "$BACKEND_ENV" OLLAMA_MODEL)"
 ollama_model="${ollama_model:-qwen2.5:3b}"
 echo "[run] Ensuring Ollama model $ollama_model is available..."

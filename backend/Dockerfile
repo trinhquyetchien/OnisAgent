@@ -21,6 +21,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY --chown=app:app src ./src
 COPY --chown=app:app alembic ./alembic
 COPY --chown=app:app alembic.ini ./
+COPY --chown=app:app data/intent_100/kev_train.jsonl ./data/intent_100/kev_train.jsonl
 COPY --chown=app:app models/checkpoints/kev/kev_intent_model.joblib ./models/checkpoints/kev/kev_intent_model.joblib
 
 USER app
