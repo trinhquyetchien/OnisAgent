@@ -139,6 +139,7 @@ if [ "$MODE" = "--android-apk" ]; then
   cd "$APP_DIR"
   flutter pub get
   flutter build apk --debug "--dart-define=API_BASE_URL=$API_BASE_URL"
+  [ -s "$APP_DIR/build/app/outputs/flutter-apk/app-debug.apk" ] || fail "Android APK build did not produce app-debug.apk."
   apk_url="http://$phone_ip:$APK_PORT/app-debug.apk"
   print_phone_link "$apk_url"
   echo "[run] Serving Android APK on port $APK_PORT. Keep this terminal open while installing."
