@@ -62,6 +62,11 @@ def test_100_intent_lexical_rules_disambiguate_known_confusions():
         "Có việc gì sắp quá hạn cần giải quyết ngay không?": "task.query_deadline",
         "Những đầu việc gắn với project nào": "task.query_project",
         "Xem việc đến hạn cuối tuần này": "task.query_upcoming",
+        "Ghi giùm: Xóa bỏ công việc họp nhóm dự án OnisAgent nha": "task.delete",
+        "Sắp xếp lại lịch trình công việc hôm nay tránh quá tải": "task.plan_schedule",
+        "Liệt kê danh sách việc tag Học tập": "task.query_by_tag",
+        "Xem toàn bộ việc của dự án tốt nghiệp VKU": "task.query_by_tag",
+        "Nhắc nè: liệt kê giúp tôi các việc sắp đến hạn trong 3 ngày tới giùm với": "task.query_today",
         "Tôi đã làm việc ba tiếng hôm nay": "task.record_work_session",
         "Đổi priority của task này sang cao": "task.set_priority",
     }

@@ -8,7 +8,7 @@ and complex multi-step reasoning with zero external API cost.
 import json
 import logging
 from datetime import date, datetime
-from typing import Any
+from typing import Any, Callable
 import httpx
 
 from src.config import load_settings
@@ -24,6 +24,7 @@ DEFAULT_SYSTEM_PROMPT = RESPONSE_GENERATOR_PROMPT
 VOICE_RESPONSE_INSTRUCTIONS = """Đây là phản hồi thoại: trả lời bằng tiếng Việt tự nhiên, không dùng markdown, tối đa 2 câu ngắn. Nêu kết quả trước; không đọc lại toàn bộ dữ liệu ngữ cảnh."""
 MAX_HISTORY_MESSAGES = 6
 MAX_CONTEXT_CHARS = 2400
+MAX_AGENT_TOOL_ROUNDS = 4
 
 
 class OllamaClient:
@@ -124,6 +125,121 @@ class OllamaClient:
             logger.warning("Ollama call failed or timed out (%s). No synthetic response will be returned.", exc)
 
         return self._generate_unavailable_response(context)
+
+    def generate_agent_response(
+        self,
+        prompt: str,
+        *,
+        system_prompt: str,
+        context: dict[str, Any],
+        tools: list[dict[str, Any]],
+        tool_executor: Callable[[str, dict[str, Any]], dict[str, Any]],
+        history: list[dict[str, str]] | None = None,
+    ) -> dict[str, Any]:
+        """Run a bounded Ollama tool loop and return only observed tool outcomes."""
+        context_str = json.dumps(
+            self._bounded_context(context),
+            ensure_ascii=False,
+            separators=(",", ":"),
+        )
+        messages = [{"role": "system", "content": system_prompt}]
+        messages.extend(self._recent_history(history))
+        messages.append(
+            {
+                "role": "user",
+                "content": (
+                    f"### NGỮ CẢNH TRUY XUẤT VÀ THÔNG TIN PHIÊN:\n{context_str}\n\n"
+                    f"### YÊU CẦU:\n{prompt}"
+                ),
+            }
+        )
+        tool_results: list[dict[str, Any]] = []
+        tool_rounds = 0
+        empty_reply_retried = False
+        while tool_rounds <= MAX_AGENT_TOOL_ROUNDS:
+            try:
+                with httpx.Client(timeout=self.timeout) as client:
+                    response = client.post(
+                        f"{self.base_url}/api/chat",
+                        json={
+                            "model": self.model,
+                            "messages": messages,
+                            "tools": tools,
+                            "stream": False,
+                            "keep_alive": "5m",
+                            "options": {
+                                "temperature": 0.1,
+                                "num_ctx": 4096,
+                                "num_predict": 256,
+                            },
+                        },
+                    )
+                    response.raise_for_status()
+                    response_data = response.json()
+                    message = response_data.get("message")
+            except httpx.HTTPError as exc:
+                logger.error("Ollama RAG/tool request failed: %s", exc)
+                raise
+            if not isinstance(message, dict):
+                raise RuntimeError("Ollama returned a malformed tool response.")
+
+            calls = message.get("tool_calls") or []
+            if not calls:
+                reply = str(message.get("content") or "").strip()
+                if not reply:
+                    if not empty_reply_retried:
+                        logger.warning("Ollama returned an empty RAG reply; retrying once.")
+                        messages.append(
+                            {
+                                "role": "user",
+                                "content": (
+                                    "Phản hồi trước chưa có nội dung. Hãy trả lời bằng tiếng Việt; "
+                                    "nếu thiếu dữ liệu, hãy hỏi lại ngắn gọn."
+                                ),
+                            }
+                        )
+                        empty_reply_retried = True
+                        continue
+                    raise RuntimeError(
+                        "Ollama returned neither a reply nor a tool call "
+                        f"(done_reason={response_data.get('done_reason')!r})."
+                    )
+                return {"reply": reply, "tool_results": tool_results}
+
+            if tool_rounds >= MAX_AGENT_TOOL_ROUNDS:
+                raise RuntimeError("Ollama exceeded the allowed number of tool rounds.")
+            tool_rounds += 1
+            messages.append(message)
+            for call in calls:
+                function = call.get("function") if isinstance(call, dict) else None
+                if not isinstance(function, dict):
+                    raise RuntimeError("Ollama returned a malformed tool call.")
+                name = function.get("name")
+                arguments = function.get("arguments", {})
+                if not isinstance(name, str) or not isinstance(arguments, dict):
+                    raise RuntimeError("Ollama returned invalid tool arguments.")
+                try:
+                    result = tool_executor(name, arguments)
+                except ValueError as exc:
+                    result = {"error": str(exc), "operation_completed": False}
+                if result.get("requires_confirmation") is True:
+                    confirmation = result.get("confirmation")
+                    if not isinstance(confirmation, dict):
+                        raise RuntimeError("Confirmation tool result is malformed.")
+                    return {
+                        "reply": str(confirmation["message"]),
+                        "tool_results": tool_results,
+                        "confirmation": confirmation,
+                    }
+                tool_results.append({"tool": name, "result": result})
+                messages.append(
+                    {
+                        "role": "tool",
+                        "tool_name": name,
+                        "content": json.dumps(result, ensure_ascii=False, default=str),
+                    }
+                )
+        raise RuntimeError("Ollama exceeded the allowed number of tool rounds.")
 
     def extract_entities(
         self,

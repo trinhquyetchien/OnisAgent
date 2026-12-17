@@ -22,6 +22,7 @@ from src.main import app, storage
 @pytest.fixture
 def client(tmp_path, monkeypatch):
     monkeypatch.setattr(main, "AUTH_REQUIRED", False)
+    monkeypatch.setattr(main, "CONFIDENCE_THRESHOLD", 0.0)
     monkeypatch.setattr(
         main,
         "create_redis_session_manager",

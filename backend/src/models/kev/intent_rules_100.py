@@ -56,14 +56,36 @@ def resolve_100_intent(text: str) -> str | None:
         return "task.assign"
     if _has(value, "chia nhiem vu", "chia cong viec", "tach cong viec", "chia nho cong viec"):
         return "task.break_down"
+    if _has(value, "sap xep lai lich trinh", "lap lich trinh", "thoi gian bieu") and _has(
+        value, "cong viec", "viec", "task", "deadline"
+    ):
+        return "task.plan_schedule"
     if _has(value, "tao nhanh viec", "tao viec con", "them viec con", "tao subtask"):
         return "task.create_subtask"
     if _has(value, "xem mot task cu the", "xem chi tiet task", "chi tiet cong viec"):
         return "task.get"
+    if _has(value, "xoa", "huy", "bo cong viec", "bo dau viec") and _has(
+        value, "task", "cong viec", "nhiem vu", "dau viec"
+    ):
+        return "task.delete"
+    if (
+        _has(value, "tag", "nhan")
+        and _has(value, "cong viec", "viec", "task")
+        and _has(value, "liet ke", "xem", "danh sach", "loc")
+    ):
+        return "task.query_by_tag"
+    if (
+        _has(value, "du an")
+        and _has(value, "toan bo", "danh sach", "liet ke", "xem")
+        and _has(value, "cong viec", "viec", "task", "dau viec")
+    ):
+        return "task.query_by_tag"
     if _has(value, "hien cac reminder", "liet ke reminder", "danh sach nhac nho", "toi co nhac nho nao"):
         return "task.list_reminders"
     if _has(value, "viec gap", "cong viec gap", "task gap") and _has(value, "bao nhieu", "liet ke", "xem", "nao"):
         return "task.query_priority"
+    if _has(value, "sap den han trong") and _has(value, "liet ke", "danh sach", "nhac"):
+        return "task.query_today"
     if _has(value, "xem viec den han", "viec sap den han", "viec sap toi han"):
         return "task.query_upcoming"
     if _has(value, "viec gi sap qua han", "viec sap qua han", "con viec nao sap qua han"):

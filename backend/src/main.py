@@ -17,9 +17,11 @@ import time
 import unicodedata
 import os
 from typing import Any, Literal
+from uuid import uuid4
 
 from fastapi import FastAPI, Header, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
+import httpx
 import joblib
 import numpy as np
 import redis
@@ -29,6 +31,9 @@ from sqlalchemy import select, text
 from sqlalchemy.exc import SQLAlchemyError
 
 from src.agents.ollama_client import ollama_client
+from src.agents.database_tools import TOOL_DEFINITIONS, execute_database_tool
+from src.agents.prompts import RAG_AGENT_PROMPT
+from src.agents.rag_retriever import get_intent_retriever
 from src.engine.response_templates import (
     format_currency,
     template_finance_split_bill,
@@ -60,7 +65,7 @@ import jwt
 # ----------------- CONSTANTS & PATHS -----------------
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 MODEL_PATH = PROJECT_ROOT / "models" / "checkpoints" / "kev" / "kev_intent_model.joblib"
-CONFIDENCE_THRESHOLD = 0.50  # Validate/recalibrate this threshold on a held-out set.
+CONFIDENCE_THRESHOLD = 0.75
 logger = logging.getLogger(__name__)
 
 
@@ -712,7 +717,7 @@ class ClassifyRequest(BaseModel):
 class ClassifyResponse(BaseModel):
     intent: str
     confidence: float
-    route: str  # "FAST_PATH" or "REASONING_PATH"
+    route: str  # FAST_PATH, REASONING_PATH, or RAG_AGENT_PATH
     latency_ms: float
     raw_slots: dict[str, Any] = Field(default_factory=dict)
 
@@ -1166,6 +1171,116 @@ def _record_chat_response(
             "session_context_warning": "Chat history could not be saved to Redis.",
         }
     return response
+
+
+def _run_rag_agent(
+    request: ChatRequest,
+    user_id: str,
+    intent: str,
+    confidence: float,
+    slots: dict[str, Any],
+    history: list[dict[str, str]],
+    started_at: float,
+) -> ChatResponse:
+    retrieved = get_intent_retriever().retrieve(request.text)
+    context = {
+        "predicted_intent": intent,
+        "kev_confidence": round(confidence, 4),
+        "parsed_slots": slots,
+        "retrieved_examples": retrieved,
+    }
+    try:
+        result = ollama_client.generate_agent_response(
+            prompt=request.text,
+            system_prompt=RAG_AGENT_PROMPT,
+            context=context,
+            tools=TOOL_DEFINITIONS,
+            tool_executor=lambda name, arguments: execute_database_tool(
+                name,
+                arguments,
+                user_id,
+                storage,
+            ),
+            history=history,
+        )
+    except httpx.HTTPError as exc:
+        logger.exception("RAG agent could not reach Ollama.")
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Trợ lý AI hiện chưa kết nối được mô hình ngôn ngữ.",
+        ) from exc
+    except RuntimeError as exc:
+        logger.exception("RAG agent returned an invalid response.")
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="Mô hình ngôn ngữ trả về phản hồi không hợp lệ.",
+        ) from exc
+
+    confirmation = result.get("confirmation")
+    response_data: dict[str, Any] = {
+        "provider": "ollama",
+        "model": ollama_client.model,
+        "retrieved_sources": [
+            {
+                "source": item.get("source"),
+                "intent": item.get("intent"),
+                "score": item.get("score"),
+            }
+            for item in retrieved
+        ],
+        "tools_used": [item["tool"] for item in result.get("tool_results", [])],
+    }
+    response_status = "READY"
+    requires_hitl = False
+    if confirmation:
+        action = confirmation.get("action")
+        payload = confirmation.get("payload")
+        allowed_actions = {
+            "task_delete",
+            "savings_create",
+            "loan_apply",
+            "transfer",
+            "transaction_delete",
+            "budget_delete",
+            "savings_delete",
+            "event_delete",
+            "reminder_delete",
+        }
+        if not isinstance(action, str) or action not in allowed_actions or not isinstance(payload, dict):
+            raise HTTPException(
+                status_code=status.HTTP_502_BAD_GATEWAY,
+                detail="Yêu cầu xác nhận từ mô hình không hợp lệ.",
+            )
+        response_status = "BLOCKED"
+        requires_hitl = True
+        response_data.update(
+            {
+                "requires_confirmation": True,
+                "hitl_action": action,
+                "hitl_payload": payload,
+                "idempotency_key": request.idempotency_key or uuid4().hex,
+            }
+        )
+
+    reply = str(result["reply"])
+    return _record_chat_response(
+        ChatResponse(
+            session_id=request.session_id,
+            intent=intent,
+            confidence=round(confidence, 4),
+            route="RAG_AGENT_PATH",
+            status=response_status,
+            message=reply,
+            reply=reply,
+            quick_replies=["Xem dữ liệu đã lưu", "Hỏi lại"],
+            slots=slots,
+            data=response_data,
+            requires_hitl=requires_hitl,
+            latency_ms=round((time.perf_counter() - started_at) * 1000, 2),
+        ),
+        request.session_id,
+        user_id,
+    )
 
 
 # ----------------- DETERMINISTIC ACTION EXECUTOR -----------------
@@ -1643,6 +1758,7 @@ def classify_intent(request: ClassifyRequest, authorization: str | None = Header
     best_idx = int(np.argmax(probs))
     intent = model.classes_[best_idx]
     confidence = float(probs[best_idx])
+    kev_confidence = confidence
     latency_ms = (time.perf_counter() - start) * 1000
     fast_override = False
 
@@ -1673,9 +1789,11 @@ def classify_intent(request: ClassifyRequest, authorization: str | None = Header
         "system.general_chat",
     }
     is_reasoning_intent = (intent in REASONING_INTENTS)
-    if intent in EXPANDED_READ_ONLY_INTENTS | NEW_100_INTENTS or (fast_override and not is_reasoning_intent):
+    if kev_confidence < CONFIDENCE_THRESHOLD:
+        route = "RAG_AGENT_PATH"
+    elif intent in EXPANDED_READ_ONLY_INTENTS | NEW_100_INTENTS or (fast_override and not is_reasoning_intent):
         route = "FAST_PATH"
-    elif is_reasoning_intent or confidence < CONFIDENCE_THRESHOLD:
+    elif is_reasoning_intent:
         route = "REASONING_PATH"
     else:
         route = "FAST_PATH"
@@ -1697,7 +1815,7 @@ def chat(request: ChatRequest, authorization: str | None = Header(default=None))
     1. Kev Decision Classifier -> predicts intent & confidence.
     2. Heuristic/Regex Slot Extraction -> extracts raw slot values.
     3. SessionManager & SlotValidator -> handles multi-turn clarification.
-    4. Fast Path Execution or Clarification Response.
+    4. Fast Path, reasoning, or low-confidence RAG/tool execution.
     """
     model = get_kev_model()
     if not model:
@@ -1725,6 +1843,7 @@ def chat(request: ChatRequest, authorization: str | None = Header(default=None))
     best_idx = int(np.argmax(probs))
     detected_intent = model.classes_[best_idx]
     confidence = float(probs[best_idx])
+    kev_confidence = confidence
 
     intent_overridden = True
     if _looks_like_greeting_summary(normalized_text):
@@ -1747,14 +1866,6 @@ def chat(request: ChatRequest, authorization: str | None = Header(default=None))
     if intent_overridden and detected_intent != model.classes_[best_idx]:
         confidence = float(probs[list(model.classes_).index(detected_intent)])
 
-    if (
-        confidence < CONFIDENCE_THRESHOLD
-        and not intent_overridden
-        and detected_intent.startswith(("finance.", "task."))
-        and detected_intent not in NEW_100_INTENTS
-    ):
-        detected_intent = "system.general_chat"
-
     # If the session is actively waiting for clarification and confidence is borderline,
     # respect the pending intent
     if (
@@ -1773,9 +1884,11 @@ def chat(request: ChatRequest, authorization: str | None = Header(default=None))
         "system.general_chat",
     }
     is_reasoning_intent = (active_intent in REASONING_INTENTS)
-    if active_intent in EXPANDED_READ_ONLY_INTENTS | NEW_100_INTENTS or (intent_overridden and not is_reasoning_intent):
+    if kev_confidence < CONFIDENCE_THRESHOLD:
+        route = "RAG_AGENT_PATH"
+    elif active_intent in EXPANDED_READ_ONLY_INTENTS | NEW_100_INTENTS or (intent_overridden and not is_reasoning_intent):
         route = "FAST_PATH"
-    elif is_reasoning_intent or confidence < CONFIDENCE_THRESHOLD:
+    elif is_reasoning_intent:
         route = "REASONING_PATH"
     else:
         route = "FAST_PATH"
@@ -1828,6 +1941,21 @@ def chat(request: ChatRequest, authorization: str | None = Header(default=None))
             clean_num = re.sub(r"[^\d]", "", request.text)
             if clean_num:
                 extracted_slots["amount"] = int(clean_num)
+
+    if kev_confidence < CONFIDENCE_THRESHOLD:
+        rag_slots = {
+            key: float(value) if isinstance(value, Decimal) else value
+            for key, value in extracted_slots.items()
+        }
+        return _run_rag_agent(
+            request=request,
+            user_id=user_id,
+            intent=active_intent,
+            confidence=kev_confidence,
+            slots=rag_slots,
+            history=recent_history,
+            started_at=start,
+        )
 
     # 3. Process turn with SessionManager & SlotValidator
     action_res = state.session_manager.process_turn(
