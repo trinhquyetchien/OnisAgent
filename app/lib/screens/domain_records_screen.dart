@@ -46,6 +46,32 @@ class _DomainRecordsScreenState extends State<DomainRecordsScreen> {
   List<Map<String, dynamic>> _records = [];
   bool _loading = true;
   String? _error;
+  String _debtFilter = 'all';
+
+  bool _matchesFilter(Map<String, dynamic> record) =>
+      widget.collection != 'debts' ||
+      _debtFilter == 'all' ||
+      record['debt_type'] == _debtFilter;
+
+  String _displayValue(String key, dynamic value) {
+    final raw = value?.toString() ?? '';
+    if (key == 'debt_type') {
+      return switch (raw) {
+        'borrow' => 'Tôi vay người này',
+        'lend' => 'Người này vay tôi',
+        _ => raw,
+      };
+    }
+    if (key == 'status') {
+      return switch (raw) {
+        'open' => 'Còn nợ',
+        'partial' => 'Đã trả một phần',
+        'repaid' => 'Đã trả hết',
+        _ => raw,
+      };
+    }
+    return _formatValue(key, value);
+  }
 
   @override
   void initState() {
@@ -245,7 +271,10 @@ class _DomainRecordsScreenState extends State<DomainRecordsScreen> {
         decoration: InputDecoration(labelText: field.label),
         items: [
           for (final choice in field.choices)
-            DropdownMenuItem(value: choice, child: Text(choice)),
+            DropdownMenuItem(
+              value: choice,
+              child: Text(_displayValue(field.key, choice)),
+            ),
         ],
         onChanged: (value) {
           if (value != null) onChoiceChanged(value);
@@ -350,6 +379,20 @@ class _DomainRecordsScreenState extends State<DomainRecordsScreen> {
             ],
           ),
         ),
+        if (widget.collection == 'debts')
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+            child: SegmentedButton<String>(
+              segments: const [
+                ButtonSegment(value: 'all', label: Text('Tất cả')),
+                ButtonSegment(value: 'borrow', label: Text('Tôi vay')),
+                ButtonSegment(value: 'lend', label: Text('Cho vay')),
+              ],
+              selected: {_debtFilter},
+              onSelectionChanged: (selected) =>
+                  setState(() => _debtFilter = selected.first),
+            ),
+          ),
         if (_error != null)
           MaterialBanner(
             content: Text(_error!),
@@ -367,12 +410,21 @@ class _DomainRecordsScreenState extends State<DomainRecordsScreen> {
                     style: theme.textTheme.bodyMedium,
                   ),
                 )
+              : _records.where(_matchesFilter).isEmpty
+              ? Center(
+                  child: Text(
+                    'Chưa có khoản nợ nào trong mục này.',
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                )
               : ListView.separated(
                   padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
-                  itemCount: _records.length,
+                  itemCount: _records.where(_matchesFilter).length,
                   separatorBuilder: (_, _) => const SizedBox(height: 8),
                   itemBuilder: (context, index) {
-                    final record = _records[index];
+                    final record = _records
+                        .where(_matchesFilter)
+                        .elementAt(index);
                     final title =
                         record[widget.primaryField]?.toString() ??
                         record['person']?.toString() ??
@@ -380,7 +432,7 @@ class _DomainRecordsScreenState extends State<DomainRecordsScreen> {
                     final details = widget.fields
                         .where((field) => field.key != widget.primaryField)
                         .map((field) {
-                          final value = _formatValue(
+                          final value = _displayValue(
                             field.key,
                             record[field.key],
                           );
@@ -390,10 +442,47 @@ class _DomainRecordsScreenState extends State<DomainRecordsScreen> {
                         })
                         .whereType<String>()
                         .join(' • ');
+                    final isDebt = widget.collection == 'debts';
+                    final debtType = record['debt_type']?.toString();
+                    final debtStatus = record['status']?.toString();
+                    final statusColor = debtStatus == 'repaid'
+                        ? Colors.green
+                        : debtStatus == 'partial'
+                        ? Colors.orange
+                        : theme.colorScheme.error;
                     return Card(
                       child: ListTile(
-                        title: Text(title),
-                        subtitle: details.isEmpty ? null : Text(details),
+                        title: Text(
+                          isDebt
+                              ? '${debtType == 'borrow' ? 'Tôi vay' : 'Cho vay'} • $title'
+                              : title,
+                        ),
+                        subtitle: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (isDebt)
+                              Padding(
+                                padding: const EdgeInsets.only(top: 6),
+                                child: Chip(
+                                  visualDensity: VisualDensity.compact,
+                                  label: Text(
+                                    _displayValue('status', debtStatus),
+                                  ),
+                                  backgroundColor: statusColor.withValues(
+                                    alpha: 0.12,
+                                  ),
+                                  side: BorderSide.none,
+                                  labelStyle: TextStyle(color: statusColor),
+                                ),
+                              ),
+                            if (details.isNotEmpty) Text(details),
+                            if (isDebt && record['remaining_amount'] != null)
+                              Text(
+                                'Còn lại: ${_formatValue('amount', record['remaining_amount'])}',
+                              ),
+                          ],
+                        ),
                         trailing: PopupMenuButton<String>(
                           onSelected: (action) {
                             if (action == 'edit') _editRecord(record);

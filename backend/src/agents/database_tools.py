@@ -524,6 +524,10 @@ def execute_database_tool(
         result = storage.repay_debt(user_id, person, debt_type, _amount(arguments.get("amount")))
         if result is None:
             raise ValueError("Không tìm thấy duy nhất một khoản nợ đang mở phù hợp.")
+        if result.get("error") == "insufficient_funds":
+            raise ValueError(f"Số dư {result['balance']} không đủ; khoản nợ chưa thay đổi.")
+        if result.get("error"):
+            raise ValueError("Số tiền trả vượt dư nợ còn lại; khoản nợ chưa thay đổi.")
         return {"repayment": result["repayment"], "debt": result["debt"]}
 
     if name == "request_delete":

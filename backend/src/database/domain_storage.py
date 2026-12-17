@@ -333,6 +333,14 @@ class DomainStorage:
         """Apply a repayment to one matching open debt and persist its receipt atomically."""
         payment_amount = Decimal(str(amount))
         with postgres.SessionLocal.begin() as db:
+            transactions = db.scalars(
+                select(Transaction).where(Transaction.user_id == user_id).with_for_update()
+            ).all()
+            balance = sum(
+                (row.amount if row.type == "income" else -row.amount
+                 for row in transactions if row.type in {"income", "expense"}),
+                Decimal(0),
+            )
             rows = db.scalars(select(DomainRecord).where(
                 DomainRecord.collection == "debts",
                 DomainRecord.user_id == user_id,
@@ -351,6 +359,8 @@ class DomainStorage:
             remaining = Decimal(str(debt.values.get("remaining_amount", debt.values.get("amount", "0"))))
             if payment_amount <= 0 or payment_amount > remaining:
                 return {"error": "repayment_exceeds_balance", "remaining_amount": str(remaining)}
+            if debt_type == "borrow" and payment_amount > balance:
+                return {"error": "insufficient_funds", "balance": str(balance)}
 
             new_remaining = remaining - payment_amount
             updated_values = {
@@ -372,12 +382,27 @@ class DomainStorage:
                     "debt_type": debt_type,
                     "amount": payment_amount,
                     "remaining_amount": new_remaining,
+                    "transaction_type": "expense" if debt_type == "borrow" else "income",
                 }),
                 created_at=_now(),
             )
+            transaction_type = "expense" if debt_type == "borrow" else "income"
+            transaction = Transaction(
+                id=f"tx_{uuid4().hex[:12]}", user_id=user_id,
+                amount=payment_amount, type=transaction_type,
+                description=(f"Trả nợ cho {person}" if debt_type == "borrow"
+                             else f"Thu hồi nợ từ {person}"),
+                category="Trả nợ" if debt_type == "borrow" else "Thu hồi nợ",
+                account="default_account", created_at=_now(),
+            )
             db.add(repayment)
+            db.add(transaction)
             db.flush()
-            return {"debt": self._record(debt), "repayment": self._record(repayment)}
+            return {
+                "debt": self._record(debt), "repayment": self._record(repayment),
+                "transaction": self._transaction(transaction),
+                "balance": str(balance - payment_amount if debt_type == "borrow" else balance + payment_amount),
+            }
 
     def get_approval(self, user_id: str, idempotency_key: str) -> dict[str, Any] | None:
         with postgres.SessionLocal() as db:

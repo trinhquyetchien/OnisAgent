@@ -3,9 +3,80 @@ import 'package:intl/intl.dart';
 import '../services/app_data_service.dart';
 import '../theme/app_theme.dart';
 import '../models/models.dart';
+import '../services/alarm_service.dart';
 
 class DeadlinesScreen extends StatelessWidget {
   const DeadlinesScreen({super.key});
+
+  Future<void> _setClockAlarm(BuildContext context) async {
+    final time = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.now(),
+    );
+    if (time == null || !context.mounted) return;
+    try {
+      await AlarmService().setAlarm(hour: time.hour, minute: time.minute);
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'Đã cài báo thức ${time.format(context)} trong ứng dụng Đồng hồ.',
+            ),
+          ),
+        );
+      }
+    } on Exception catch (error) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Không cài được báo thức: $error')),
+        );
+      }
+    }
+  }
+
+  Future<void> _setTimer(BuildContext context) async {
+    final controller = TextEditingController();
+    final minutes = await showDialog<int>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Báo thức sau bao lâu?'),
+        content: TextField(
+          controller: controller,
+          keyboardType: TextInputType.number,
+          decoration: const InputDecoration(labelText: 'Số phút'),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Hủy'),
+          ),
+          FilledButton(
+            onPressed: () =>
+                Navigator.pop(dialogContext, int.tryParse(controller.text)),
+            child: const Text('Cài'),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (minutes == null || minutes <= 0 || minutes > 1440 || !context.mounted) {
+      return;
+    }
+    try {
+      await AlarmService().setAlarm(durationMinutes: minutes);
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Đã cài hẹn giờ sau $minutes phút.')),
+        );
+      }
+    } on Exception catch (error) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Không cài được hẹn giờ: $error')),
+        );
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -80,6 +151,22 @@ class DeadlinesScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 20),
+              Wrap(
+                spacing: 8,
+                children: [
+                  FilledButton.icon(
+                    onPressed: () => _setClockAlarm(context),
+                    icon: const Icon(Icons.alarm_add_rounded),
+                    label: const Text('Cài báo thức'),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: () => _setTimer(context),
+                    icon: const Icon(Icons.timer_outlined),
+                    label: const Text('Hẹn giờ sau…'),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
 
               // Progress Overview Card
               Card(

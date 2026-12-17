@@ -87,6 +87,8 @@ tiếp vẫn tồn tại. Intent được định tuyến theo quy tắc và con
 
 ## Công việc và lịch — 44 intent
 
+`task.set_alarm` là intent bổ sung cho ứng dụng Android: “Cài báo thức lúc 7 giờ 30” hoặc “Hẹn giờ sau 15 phút”. Intent này được đưa vào danh sách Ollama có thể chọn khi Kev dưới ngưỡng; checkpoint Kev 111 nhãn hiện chưa chứa nhãn này. Android chuyển yêu cầu sang ứng dụng Đồng hồ để chuông vẫn hoạt động khi OnisAgent đóng. Hẹn giờ hỗ trợ tối đa 24 giờ; báo thức theo giờ áp dụng cho lần tiếp theo của giờ đó.
+
 | Intent | Mục đích | Trạng thái |
 |---|---|---|
 | `task.assign` | Giao việc/phân công người phụ trách | Mới, có handler |

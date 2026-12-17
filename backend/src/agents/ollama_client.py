@@ -99,6 +99,7 @@ class OllamaClient:
             "finance.query_transactions": ("category", "keyword", "time_range"),
             "finance.query_debt": ("person", "debt_type"),
             "finance.budget_plan": ("limit_amount", "amount", "category", "period"),
+            "task.set_alarm": ("hour", "minute", "duration_minutes", "label"),
         }.get(intent)
         if slot_keys == ():
             return {}
@@ -116,6 +117,9 @@ class OllamaClient:
                 "Bỏ qua trường không có giá trị. Số tiền là VND; 35k = 35000. "
                 "Diễn giải ngày tương đối theo current_datetime. "
                 "debt_type: borrow khi người dùng nợ người khác, lend khi người khác nợ người dùng. "
+                "Với task.set_alarm: 'lúc 7 giờ 30' -> hour=7, minute=30; "
+                "'sau 15 phút' -> duration_minutes=15; 'sau 2 giờ' -> duration_minutes=120. "
+                "Không tự đoán giờ hoặc khoảng chờ nếu người dùng không nói. "
                 f"Các trường được phép: {', '.join(allowed_keys)}."
             ),
         }]
@@ -165,6 +169,7 @@ class OllamaClient:
                 "finance.query_savings_contributions = chỉ lịch sử góp quỹ. "
                 "Không chọn intent tiết kiệm hoặc nợ nếu chỉ hỏi lịch sử giao dịch. "
                 "finance.budget_plan = lập kế hoạch chi tiêu từ số dư hiện có hoặc đặt hạn mức mới; "
+                "task.set_alarm = đặt báo thức thật vào giờ cụ thể hoặc hẹn giờ sau một khoảng thời gian; "
                 "nếu người dùng muốn lên kế hoạch, không chọn finance.get_balance chỉ vì có từ số dư. "
                 f"Danh sách: {json.dumps(allowed_intents, ensure_ascii=False)}"
             ),

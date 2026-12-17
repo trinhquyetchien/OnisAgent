@@ -6,6 +6,7 @@ import '../services/app_data_service.dart';
 import '../services/api_service.dart';
 import '../services/auth/auth_state_notifier.dart';
 import '../services/voice_service.dart';
+import '../services/alarm_service.dart';
 import '../models/models.dart';
 import 'intent_examples_sheet.dart';
 
@@ -27,6 +28,7 @@ class _AssistantScreenState extends State<AssistantScreen>
   bool _voiceInitialized = false;
   bool _voiceAvailable = false;
   bool _pushToTalkActive = false;
+  bool _isFinishingVoice = false;
   String _voiceTranscript = '';
 
   @override
@@ -133,8 +135,24 @@ class _AssistantScreenState extends State<AssistantScreen>
         );
       }
 
+      var replyText = response.reply;
+      final alarmRequest = response.data['alarm_request'];
+      if (alarmRequest is Map<String, dynamic>) {
+        try {
+          await AlarmService().setAlarm(
+            hour: (alarmRequest['hour'] as num?)?.toInt(),
+            minute: (alarmRequest['minute'] as num?)?.toInt(),
+            durationMinutes: (alarmRequest['duration_minutes'] as num?)
+                ?.toInt(),
+            label: alarmRequest['label']?.toString() ?? 'Báo thức Onis',
+          );
+          replyText = replyText.replaceFirst('Đang cài', 'Đã cài');
+        } on Exception catch (error) {
+          replyText = 'Không cài được báo thức trên điện thoại: $error';
+        }
+      }
       final botMsg = ChatMessage(
-        text: response.reply,
+        text: replyText,
         isUser: false,
         time: DateTime.now(),
         pathBadge: response.path,
@@ -148,7 +166,7 @@ class _AssistantScreenState extends State<AssistantScreen>
       dataService.addChatMessage(botMsg);
       if (responseMode == 'voice') {
         try {
-          await _voiceService.speak(response.reply);
+          await _voiceService.speak(replyText);
         } on Exception catch (error) {
           _showVoiceError('Không thể phát giọng đọc: $error');
         }
@@ -282,7 +300,7 @@ class _AssistantScreenState extends State<AssistantScreen>
   }
 
   Future<void> _startVoiceCapture({bool pushToTalk = false}) async {
-    if (_isListeningVoice) return;
+    if (_isListeningVoice || _isFinishingVoice) return;
     try {
       if (!_voiceInitialized) {
         _voiceAvailable = await _voiceService.initialize(
@@ -301,7 +319,9 @@ class _AssistantScreenState extends State<AssistantScreen>
       setState(() {
         _isListeningVoice = true;
         _pushToTalkActive = pushToTalk;
+        _isFinishingVoice = false;
         _voiceTranscript = '';
+        _controller.clear();
       });
       await _voiceService.startListening((transcript) {
         _voiceTranscript = transcript;
@@ -317,7 +337,8 @@ class _AssistantScreenState extends State<AssistantScreen>
   }
 
   Future<void> _finishVoiceCapture() async {
-    if (!_isListeningVoice) return;
+    if (!_isListeningVoice || _isFinishingVoice) return;
+    _isFinishingVoice = true;
     setState(() {
       _isListeningVoice = false;
       _pushToTalkActive = false;
@@ -325,20 +346,28 @@ class _AssistantScreenState extends State<AssistantScreen>
     try {
       await _voiceService.stopListening();
     } on Exception catch (error) {
+      _isFinishingVoice = false;
       _showVoiceError('Không thể dừng ghi âm: $error');
       return;
     }
 
     final transcript = _voiceTranscript.trim();
     if (transcript.isEmpty) {
+      _isFinishingVoice = false;
+      if (mounted) setState(() {});
       _showVoiceError('Chưa nhận diện được lời nói. Bạn có thể nhập tin nhắn.');
       return;
     }
+    _controller.clear();
+    if (mounted) setState(() {});
     await _sendMessage(transcript, 'voice');
+    _isFinishingVoice = false;
   }
 
   void _onVoiceStatus(String status) {
-    if (status == 'done' && _isListeningVoice && !_pushToTalkActive) {
+    if ((status == 'done' || status == 'notListening') &&
+        _isListeningVoice &&
+        !_pushToTalkActive) {
       _finishVoiceCapture();
     }
   }

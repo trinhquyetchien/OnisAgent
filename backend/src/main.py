@@ -514,6 +514,11 @@ def create_debt_repayment(
     if result is None:
         raise HTTPException(status_code=409, detail="Khoản nợ đã đóng hoặc không thể ghi nhận trả nợ.")
     if result.get("error"):
+        if result["error"] == "insufficient_funds":
+            raise HTTPException(
+                status_code=409,
+                detail=f"Số dư {format_currency(Decimal(result['balance']))} không đủ để trả khoản này; khoản nợ chưa thay đổi.",
+            )
         raise HTTPException(status_code=409, detail="Số tiền trả vượt dư nợ còn lại.")
     return result
 
@@ -1114,9 +1119,15 @@ def execute_fast_path_action(intent: str, slots: dict[str, Any], user_id: str = 
                 {"implemented": False, "debt": result},
                 [],
             )
+        if result.get("error") == "insufficient_funds":
+            return (
+                f"Số dư hiện có {format_currency(Decimal(result['balance']))} không đủ để trả khoản này; chưa ghi nhận và dư nợ chưa thay đổi.",
+                {"implemented": False, "insufficient_funds": True, "balance": result["balance"]},
+                ["Xem giao dịch", "Ghi số dư/các khoản thu"],
+            )
         return (
-            f"✅ Đã ghi nhận trả {format_currency(amount)}; dư nợ còn {format_currency(Decimal(result['debt']['amount']))}.",
-            {"debt_repayment": result["repayment"], "debt": result["debt"]},
+            f"✅ Đã ghi nhận {('trả' if debt_type == 'borrow' else 'thu hồi')} {format_currency(amount)}; dư nợ còn {format_currency(Decimal(result['debt']['amount']))}. Số dư mới: {format_currency(Decimal(result['balance']))}.",
+            {"debt_repayment": result["repayment"], "debt": result["debt"], "transaction": result["transaction"], "balance": result["balance"]},
             ["Xem sổ nợ", "Ghi khoản trả khác"],
         )
 
@@ -1443,7 +1454,7 @@ def chat(request: ChatRequest, authorization: str | None = Header(default=None))
         route = "LLM_INTENT_PATH"
         try:
             detected_intent = ollama_client.select_intent(
-                request.text, list(model.classes_), recent_history,
+                request.text, [*model.classes_, "task.set_alarm"], recent_history,
             )
         except httpx.HTTPError as exc:
             raise HTTPException(status_code=503, detail="Không thể suy luận intent.") from exc
@@ -1459,6 +1470,39 @@ def chat(request: ChatRequest, authorization: str | None = Header(default=None))
         except RuntimeError as exc:
             raise HTTPException(status_code=502, detail="Tham số intent không hợp lệ.") from exc
         extracted.update(request.slots or {})
+        if detected_intent == "task.set_alarm":
+            duration = extracted.get("duration_minutes")
+            hour = extracted.get("hour")
+            minute = extracted.get("minute", 0)
+            try:
+                valid_duration = duration is not None and 0 < int(duration) <= 1440
+                valid_clock = hour is not None and 0 <= int(hour) <= 23 and 0 <= int(minute) <= 59
+            except (TypeError, ValueError):
+                valid_duration = valid_clock = False
+            if not (valid_duration or valid_clock):
+                reply = "Bạn muốn báo thức lúc mấy giờ, hoặc sau bao nhiêu phút?"
+                return _record_chat_response(ChatResponse(
+                    session_id=request.session_id, intent=detected_intent,
+                    confidence=round(confidence, 4), route=route,
+                    status="NEED_CLARIFICATION", message=reply, reply=reply,
+                    slots=extracted,
+                    latency_ms=round((time.perf_counter() - start) * 1000, 2),
+                ), request.session_id, user_id)
+            alarm_request = {"label": str(extracted.get("label") or "Báo thức Onis")}
+            if valid_duration:
+                alarm_request["duration_minutes"] = int(duration)
+                description = f"sau {duration} phút"
+            else:
+                alarm_request.update(hour=int(hour), minute=int(minute))
+                description = f"lúc {int(hour):02d}:{int(minute):02d}"
+            reply = f"Đang cài báo thức {description} trên điện thoại."
+            return _record_chat_response(ChatResponse(
+                session_id=request.session_id, intent=detected_intent,
+                confidence=round(confidence, 4), route=route,
+                status="READY", message=reply, reply=reply,
+                slots=extracted, data={"alarm_request": alarm_request},
+                latency_ms=round((time.perf_counter() - start) * 1000, 2),
+            ), request.session_id, user_id)
         action = SlotValidator.validate(detected_intent, extracted)
         action_slots = action.slots or extracted
         if detected_intent in {"finance.record_debt", "finance.debt_repay"} and action_slots.get("debt_type") not in {"lend", "borrow"}:
