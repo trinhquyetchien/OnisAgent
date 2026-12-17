@@ -417,8 +417,8 @@ class _TasksScreenState extends State<TasksScreen> {
       children: [
         _buildMatrixQuadrant(
           context: context,
-          title: '🔥 Khẩn cấp & Quan trọng (Làm ngay)',
-          subtitle: 'Nhiệm vụ quyết định, áp lực hạn chót',
+          title: 'Khẩn cấp, quan trọng',
+          subtitle: 'Ưu tiên thực hiện',
           tasks: q1,
           badgeColor: AppColors.expense,
           service: service,
@@ -426,8 +426,8 @@ class _TasksScreenState extends State<TasksScreen> {
         const SizedBox(height: 12),
         _buildMatrixQuadrant(
           context: context,
-          title: '🎯 Quan trọng & Không khẩn cấp (Lập kế hoạch)',
-          subtitle: 'Mục tiêu chiến lược, phát triển bản thân',
+          title: 'Quan trọng, chưa khẩn cấp',
+          subtitle: 'Lên lịch thực hiện',
           tasks: q2,
           badgeColor: AppColors.info,
           service: service,
@@ -435,8 +435,8 @@ class _TasksScreenState extends State<TasksScreen> {
         const SizedBox(height: 12),
         _buildMatrixQuadrant(
           context: context,
-          title: '⚡ Khẩn cấp & Ít quan trọng (Ủy quyền / Tối ưu)',
-          subtitle: 'Việc gián đoạn, thao tác nhanh',
+          title: 'Khẩn cấp, ít quan trọng',
+          subtitle: 'Xử lý hoặc phân công',
           tasks: q3,
           badgeColor: AppColors.warning,
           service: service,
@@ -444,8 +444,8 @@ class _TasksScreenState extends State<TasksScreen> {
         const SizedBox(height: 12),
         _buildMatrixQuadrant(
           context: context,
-          title: '💤 Không khẩn cấp & Không quan trọng (Hạn chế)',
-          subtitle: 'Việc gây xao nhãng, có thể dời lại',
+          title: 'Chưa khẩn cấp, ít quan trọng',
+          subtitle: 'Xem xét lại',
           tasks: q4,
           badgeColor: const Color(0xFF64748B),
           service: service,

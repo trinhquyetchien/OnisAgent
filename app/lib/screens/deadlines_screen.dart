@@ -133,7 +133,7 @@ class DeadlinesScreen extends StatelessWidget {
             children: [
               // Header
               Text(
-                'Quản Lý Deadline & Mốc Thời Gian',
+                'Deadline',
                 style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
@@ -142,7 +142,7 @@ class DeadlinesScreen extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               Text(
-                'Theo dõi thời gian thực, đếm ngược và kiểm soát hạn chót',
+                'Các việc có hạn hoàn thành',
                 style: TextStyle(
                   color: isDark
                       ? const Color(0xFF94A3B8)
@@ -178,15 +178,9 @@ class DeadlinesScreen extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Icon(
-                            Icons.track_changes_rounded,
-                            color: AppColors.primary,
-                            size: 20,
-                          ),
-                          const SizedBox(width: 8),
                           Expanded(
                             child: Text(
-                              'Tiến độ giải quyết hạn chót',
+                              'Tiến độ',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
@@ -199,7 +193,7 @@ class DeadlinesScreen extends StatelessWidget {
                           Text(
                             '${(completionRate * 100).toInt()}%',
                             style: const TextStyle(
-                              color: AppColors.accent,
+                              color: AppColors.primary,
                               fontWeight: FontWeight.bold,
                               fontSize: 16,
                             ),
@@ -216,7 +210,7 @@ class DeadlinesScreen extends StatelessWidget {
                               ? const Color(0xFF334155)
                               : const Color(0xFFE2E8F0),
                           valueColor: const AlwaysStoppedAnimation<Color>(
-                            AppColors.accent,
+                            AppColors.primary,
                           ),
                         ),
                       ),
@@ -227,7 +221,7 @@ class DeadlinesScreen extends StatelessWidget {
                         alignment: WrapAlignment.spaceBetween,
                         children: [
                           Text(
-                            '${completed.length}/$totalTracked mốc đã hoàn tất',
+                            '${completed.length}/$totalTracked hoàn thành',
                             style: TextStyle(
                               color: isDark
                                   ? const Color(0xFF94A3B8)
@@ -237,12 +231,10 @@ class DeadlinesScreen extends StatelessWidget {
                           ),
                           Text(
                             dueWithin24h.isNotEmpty
-                                ? '🔥 ${dueWithin24h.length} hạn chót trong 24h'
-                                : 'Không có việc khẩn',
+                                ? '${dueWithin24h.length} việc trong 24 giờ'
+                                : 'Không có việc sắp hạn',
                             style: TextStyle(
-                              color: dueWithin24h.isNotEmpty
-                                  ? AppColors.expense
-                                  : AppColors.accent,
+                              color: theme.colorScheme.onSurfaceVariant,
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
                             ),
@@ -257,11 +249,7 @@ class DeadlinesScreen extends StatelessWidget {
 
               // 1. Overdue Section (if any)
               if (overdue.isNotEmpty) ...[
-                _buildSectionHeader(
-                  '🚨 Đã quá hạn',
-                  overdue.length,
-                  AppColors.expense,
-                ),
+                _buildSectionHeader('Quá hạn', overdue.length),
                 const SizedBox(height: 8),
                 ...overdue.map(
                   (t) => _buildDeadlineItem(
@@ -277,31 +265,17 @@ class DeadlinesScreen extends StatelessWidget {
 
               // 2. Due within 24 hours (Urgent)
               if (dueWithin24h.isNotEmpty) ...[
-                _buildSectionHeader(
-                  '🔥 Cần xong gấp (< 24 giờ)',
-                  dueWithin24h.length,
-                  AppColors.expense,
-                ),
+                _buildSectionHeader('Trong 24 giờ', dueWithin24h.length),
                 const SizedBox(height: 8),
                 ...dueWithin24h.map(
-                  (t) => _buildDeadlineItem(
-                    context,
-                    t,
-                    dataService,
-                    now,
-                    isUrgent: true,
-                  ),
+                  (t) => _buildDeadlineItem(context, t, dataService, now),
                 ),
                 const SizedBox(height: 24),
               ],
 
               // 3. Due this week
               if (dueThisWeek.isNotEmpty) ...[
-                _buildSectionHeader(
-                  '📅 Trong tuần này',
-                  dueThisWeek.length,
-                  AppColors.warning,
-                ),
+                _buildSectionHeader('Trong tuần', dueThisWeek.length),
                 const SizedBox(height: 8),
                 ...dueThisWeek.map(
                   (t) => _buildDeadlineItem(context, t, dataService, now),
@@ -311,11 +285,7 @@ class DeadlinesScreen extends StatelessWidget {
 
               // 4. Due later
               if (dueLater.isNotEmpty) ...[
-                _buildSectionHeader(
-                  '🗓️ Các tuần tiếp theo',
-                  dueLater.length,
-                  AppColors.info,
-                ),
+                _buildSectionHeader('Sau tuần này', dueLater.length),
                 const SizedBox(height: 8),
                 ...dueLater.map(
                   (t) => _buildDeadlineItem(context, t, dataService, now),
@@ -325,11 +295,7 @@ class DeadlinesScreen extends StatelessWidget {
 
               // 5. Completed Deadlines
               if (completed.isNotEmpty) ...[
-                _buildSectionHeader(
-                  '✅ Đã hoàn thành',
-                  completed.length,
-                  AppColors.accent,
-                ),
+                _buildSectionHeader('Hoàn thành', completed.length),
                 const SizedBox(height: 8),
                 ...completed.map(
                   (t) => _buildDeadlineItem(
@@ -348,33 +314,15 @@ class DeadlinesScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildSectionHeader(String title, int count, Color color) {
+  Widget _buildSectionHeader(String title, int count) {
     return Row(
       children: [
         Text(
           title,
-          style: TextStyle(
-            fontSize: 15,
-            fontWeight: FontWeight.bold,
-            color: color,
-          ),
+          style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
         ),
         const SizedBox(width: 8),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-          decoration: BoxDecoration(
-            color: color.withAlpha(25),
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Text(
-            '$count',
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.bold,
-              color: color,
-            ),
-          ),
-        ),
+        Text('$count', style: const TextStyle(fontSize: 13)),
       ],
     );
   }
@@ -384,7 +332,6 @@ class DeadlinesScreen extends StatelessWidget {
     TaskItem task,
     AppDataService service,
     DateTime now, {
-    bool isUrgent = false,
     bool isOverdue = false,
     bool isCompleted = false,
   }) {
@@ -393,38 +340,27 @@ class DeadlinesScreen extends StatelessWidget {
 
     final diff = task.deadline!.difference(now);
     String countdownText;
-    Color countdownColor;
 
     if (isCompleted) {
       countdownText = 'Đã xong';
-      countdownColor = AppColors.accent;
     } else if (isOverdue) {
       final hoursAgo = (-diff.inHours);
       countdownText = hoursAgo < 24
           ? 'Quá hạn ${hoursAgo}h'
           : 'Quá hạn ${(-diff.inDays)} ngày';
-      countdownColor = AppColors.expense;
     } else if (diff.inHours <= 1) {
       countdownText = 'Còn ${diff.inMinutes} phút';
-      countdownColor = AppColors.expense;
     } else if (diff.inHours <= 24) {
       countdownText = 'Còn ${diff.inHours} giờ';
-      countdownColor = AppColors.expense;
     } else {
       countdownText = 'Còn ${diff.inDays} ngày';
-      countdownColor = isUrgent ? AppColors.expense : AppColors.warning;
     }
 
     return Card(
       margin: const EdgeInsets.only(bottom: 10),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(14),
-        side: BorderSide(
-          color: isUrgent
-              ? AppColors.expense.withAlpha(isDark ? 80 : 60)
-              : theme.colorScheme.outline,
-          width: isUrgent ? 1.2 : 1,
-        ),
+        side: BorderSide(color: theme.colorScheme.outline),
       ),
       child: Padding(
         padding: const EdgeInsets.all(14),
@@ -502,22 +438,12 @@ class DeadlinesScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-              decoration: BoxDecoration(
-                color: countdownColor.withAlpha(isDark ? 25 : 20),
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(
-                  color: countdownColor.withAlpha(isDark ? 70 : 50),
-                ),
-              ),
-              child: Text(
-                countdownText,
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.bold,
-                  color: countdownColor,
-                ),
+            Text(
+              countdownText,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
           ],

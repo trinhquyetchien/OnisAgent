@@ -108,7 +108,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 ),
                 const SizedBox(height: 18),
                 Text(
-                  'Quên mật khẩu? 🔑',
+                  'Quên mật khẩu',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 22,

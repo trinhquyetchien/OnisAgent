@@ -143,7 +143,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 ),
                 const SizedBox(height: 18),
                 Text(
-                  'Đặt lại mật khẩu 🔐',
+                  'Đặt lại mật khẩu',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 22,

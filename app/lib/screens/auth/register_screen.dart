@@ -66,9 +66,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
       // Điều hướng đến màn hình xác thực OTP
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(
-          builder: (_) => EmailVerificationScreen(
-            email: _emailController.text.trim(),
-          ),
+          builder: (_) =>
+              EmailVerificationScreen(email: _emailController.text.trim()),
         ),
       );
     }
@@ -126,7 +125,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'Tạo tài khoản mới 🚀',
+                  'Tạo tài khoản',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 22,
@@ -176,8 +175,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     if (val == null || val.trim().isEmpty) {
                       return 'Vui lòng nhập email';
                     }
-                    if (!RegExp(r'^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$')
-                        .hasMatch(val.trim())) {
+                    if (!RegExp(
+                      r'^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$',
+                    ).hasMatch(val.trim())) {
                       return 'Email không hợp lệ';
                     }
                     return null;

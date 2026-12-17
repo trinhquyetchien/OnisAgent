@@ -81,7 +81,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     ? user.fullName
                                     : 'Bạn';
                                 return Text(
-                                  'Xin chào, $displayName! 👋',
+                                  'Xin chào, $displayName',
                                   style: TextStyle(
                                     fontSize: 22,
                                     fontWeight: FontWeight.bold,

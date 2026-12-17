@@ -77,9 +77,7 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
     } else if (success) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text(
-            'Kích hoạt tài khoản thành công! Chào mừng bạn đến OnisAgent 🎉',
-          ),
+          content: Text('Tài khoản đã được kích hoạt.'),
           backgroundColor: AppColors.accent,
           behavior: SnackBarBehavior.floating,
         ),
@@ -161,7 +159,7 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
               ),
               const SizedBox(height: 20),
               Text(
-                'Xác thực Email ✉️',
+                'Xác thực email',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 22,

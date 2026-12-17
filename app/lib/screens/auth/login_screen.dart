@@ -163,7 +163,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'Chào mừng trở lại! 👋',
+                  'Đăng nhập',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 22,
@@ -446,5 +446,4 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
     );
   }
-
 }
