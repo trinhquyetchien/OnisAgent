@@ -16,4 +16,8 @@ class AlarmService {
       'label': label,
     });
   }
+
+  Future<void> showAlarms() async {
+    await _channel.invokeMethod<bool>('showAlarms');
+  }
 }

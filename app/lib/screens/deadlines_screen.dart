@@ -35,30 +35,37 @@ class DeadlinesScreen extends StatelessWidget {
   }
 
   Future<void> _setTimer(BuildContext context) async {
-    final controller = TextEditingController();
+    var enteredMinutes = '';
     final minutes = await showDialog<int>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Báo thức sau bao lâu?'),
-        content: TextField(
-          controller: controller,
-          keyboardType: TextInputType.number,
-          decoration: const InputDecoration(labelText: 'Số phút'),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Hủy'),
-          ),
-          FilledButton(
-            onPressed: () =>
-                Navigator.pop(dialogContext, int.tryParse(controller.text)),
-            child: const Text('Cài'),
-          ),
-        ],
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, setDialogState) {
+          final value = int.tryParse(enteredMinutes);
+          return AlertDialog(
+            title: const Text('Hẹn giờ'),
+            content: TextField(
+              autofocus: true,
+              keyboardType: TextInputType.number,
+              onChanged: (value) =>
+                  setDialogState(() => enteredMinutes = value),
+              decoration: const InputDecoration(labelText: 'Số phút (1–1440)'),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext),
+                child: const Text('Hủy'),
+              ),
+              FilledButton(
+                onPressed: (value != null && value > 0 && value <= 1440)
+                    ? () => Navigator.pop(dialogContext, value)
+                    : null,
+                child: const Text('Cài'),
+              ),
+            ],
+          );
+        },
       ),
     );
-    controller.dispose();
     if (minutes == null || minutes <= 0 || minutes > 1440 || !context.mounted) {
       return;
     }
@@ -73,6 +80,18 @@ class DeadlinesScreen extends StatelessWidget {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Không cài được hẹn giờ: $error')),
+        );
+      }
+    }
+  }
+
+  Future<void> _showAlarms(BuildContext context) async {
+    try {
+      await AlarmService().showAlarms();
+    } on Exception catch (error) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Không mở được Đồng hồ: $error')),
         );
       }
     }
@@ -163,6 +182,11 @@ class DeadlinesScreen extends StatelessWidget {
                     onPressed: () => _setTimer(context),
                     icon: const Icon(Icons.timer_outlined),
                     label: const Text('Hẹn giờ sau…'),
+                  ),
+                  TextButton.icon(
+                    onPressed: () => _showAlarms(context),
+                    icon: const Icon(Icons.alarm_rounded),
+                    label: const Text('Xem báo thức'),
                   ),
                 ],
               ),

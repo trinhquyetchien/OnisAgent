@@ -12,6 +12,15 @@ class MainActivity : FlutterActivity() {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "onis/alarm")
             .setMethodCallHandler { call, result ->
+                if (call.method == "showAlarms") {
+                    try {
+                        startActivity(Intent(AlarmClock.ACTION_SHOW_ALARMS))
+                        result.success(true)
+                    } catch (error: ActivityNotFoundException) {
+                        result.error("clock_unavailable", "Không tìm thấy ứng dụng Đồng hồ.", null)
+                    }
+                    return@setMethodCallHandler
+                }
                 if (call.method != "setAlarm") {
                     result.notImplemented()
                     return@setMethodCallHandler
