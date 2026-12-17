@@ -64,18 +64,30 @@ class OllamaClient:
         self, prompt: str, intent: str, history: list[dict[str, str]] | None = None,
     ) -> dict[str, Any]:
         """Extract parameters for a fixed Kev intent without reclassifying it."""
+        slot_keys = {
+            "finance.query_expense": (),
+            "finance.query_income": (),
+            "finance.query_transactions": ("category", "keyword", "time_range"),
+            "finance.query_debt": ("person", "debt_type"),
+            "finance.budget_plan": ("limit_amount", "amount", "category", "period"),
+        }.get(intent)
+        if slot_keys == ():
+            return {}
+        allowed_keys = slot_keys or (
+            "amount", "category", "note", "source", "person", "debt_type",
+            "title", "deadline", "keyword", "transaction_id", "task_id",
+            "goal_name", "target_amount", "principal", "annual_rate",
+            "term_months", "from_account", "to_account", "limit_amount",
+        )
         messages = [{
             "role": "system",
             "content": (
-                "Trích tham số từ câu tiếng Việt cho intent đã cố định. "
-                "Chỉ trả JSON object chứa key slots (object). Không chọn intent khác. "
-                "Số tiền là VND; 35k = 35000. Không đoán dữ liệu thiếu. "
-                "Diễn giải ngày tương đối theo current_datetime trong dữ liệu đầu vào. "
-                "debt_type: borrow khi người dùng nợ người khác, lend khi người khác nợ người dùng; "
-                "nếu không rõ thì bỏ trống. Các trường có thể dùng: amount, category, note, "
-                "source, person, debt_type, title, deadline, keyword, transaction_id, "
-                "task_id, goal_name, target_amount, principal, annual_rate, term_months, "
-                "from_account, to_account, limit_amount."
+                'Trích tham số cho intent đã cố định. Chỉ trả JSON dạng {"slots":{}}. '
+                "Chỉ thêm trường được nêu rõ; không tự tạo bộ lọc hay chép câu hỏi vào keyword. "
+                "Bỏ qua trường không có giá trị. Số tiền là VND; 35k = 35000. "
+                "Diễn giải ngày tương đối theo current_datetime. "
+                "debt_type: borrow khi người dùng nợ người khác, lend khi người khác nợ người dùng. "
+                f"Các trường được phép: {', '.join(allowed_keys)}."
             ),
         }]
         messages.extend(self._recent_history(history))
@@ -93,10 +105,23 @@ class OllamaClient:
             parsed = json.loads(response.json()["message"]["content"])
         except (KeyError, TypeError, ValueError) as exc:
             raise RuntimeError("Invalid structured slot extraction") from exc
-        slots = parsed.get("slots") if isinstance(parsed, dict) else None
+        slots = parsed.get("slots", parsed) if isinstance(parsed, dict) else None
         if not isinstance(slots, dict):
             raise RuntimeError("Invalid structured slot extraction")
-        return {key: value for key, value in slots.items() if value is not None}
+        cleaned = {
+            key: value for key, value in slots.items()
+            if key in allowed_keys and value not in (None, "")
+        }
+        if intent == "finance.query_transactions":
+            # Optional filters must be grounded in the user's words. Dropping a
+            # doubtful filter returns the full history instead of a false zero.
+            for key in ("category", "keyword"):
+                value = cleaned.get(key)
+                if not isinstance(value, str) or value.casefold() not in prompt.casefold():
+                    cleaned.pop(key, None)
+            if cleaned.get("time_range") not in {"today", "yesterday", "week"}:
+                cleaned.pop("time_range", None)
+        return cleaned
 
     def select_intent(
         self, prompt: str, allowed_intents: list[str],
@@ -109,6 +134,14 @@ class OllamaClient:
                 "Chọn đúng một intent để xử lý yêu cầu tiếng Việt. Chỉ trả JSON "
                 '{"intent":"<tên intent>"}. Không tạo tên ngoài danh sách. '
                 "Nếu người dùng hỏi, chọn intent đọc; nếu yêu cầu ghi, chọn intent ghi. "
+                "finance.query_expense = các khoản chi đã ghi (ví dụ 'tôi đã chi gì'); "
+                "finance.query_transactions = lịch sử mọi giao dịch thu, chi, chuyển tiền; "
+                "finance.query_income = các khoản thu đã ghi; "
+                "finance.query_debt_repayments = chỉ lịch sử trả nợ; "
+                "finance.query_savings_contributions = chỉ lịch sử góp quỹ. "
+                "Không chọn intent tiết kiệm hoặc nợ nếu chỉ hỏi lịch sử giao dịch. "
+                "finance.budget_plan = lập kế hoạch chi tiêu từ số dư hiện có hoặc đặt hạn mức mới; "
+                "nếu người dùng muốn lên kế hoạch, không chọn finance.get_balance chỉ vì có từ số dư. "
                 f"Danh sách: {json.dumps(allowed_intents, ensure_ascii=False)}"
             ),
         }]

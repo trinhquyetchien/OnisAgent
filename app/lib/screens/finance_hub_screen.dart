@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'domain_records_screen.dart';
 import 'finance_screen.dart';
+import 'finance_plan_screen.dart';
 import 'ledger_activity_screen.dart';
 
 class FinanceHubScreen extends StatelessWidget {
@@ -11,7 +12,7 @@ class FinanceHubScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return DefaultTabController(
-      length: 7,
+      length: 8,
       child: Column(
         children: [
           Material(
@@ -21,6 +22,7 @@ class FinanceHubScreen extends StatelessWidget {
               tabs: [
                 Tab(text: 'Giao dịch'),
                 Tab(text: 'Ngân sách'),
+                Tab(text: 'Kế hoạch'),
                 Tab(text: 'Nợ'),
                 Tab(text: 'Tiết kiệm'),
                 Tab(text: 'Góp quỹ'),
@@ -53,6 +55,7 @@ class FinanceHubScreen extends StatelessWidget {
                     DomainRecordField(key: 'status', label: 'Trạng thái'),
                   ],
                 ),
+                FinancePlanScreen(),
                 DomainRecordsScreen(
                   collection: 'debts',
                   title: 'Sổ nợ',

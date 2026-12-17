@@ -1151,6 +1151,58 @@ def execute_fast_path_action(intent: str, slots: dict[str, Any], user_id: str = 
     if intent in {"finance.budget_plan", "finance.update_budget"}:
         limit_amount = slots.get("limit_amount", slots.get("amount"))
         if limit_amount is None:
+            if intent == "finance.budget_plan":
+                summary = storage.summary(user_id)
+                balance = summary["balance"]
+                if balance <= 0:
+                    return (
+                        "Số dư đã ghi không còn dương. Bạn hãy kiểm tra giao dịch trước khi lập kế hoạch chi tiêu.",
+                        {"plan_proposal": {"available_balance": str(balance), "period": "tháng này"}},
+                        ["Xem giao dịch", "Cập nhật số dư"],
+                    )
+                expenses_by_category: dict[str, Decimal] = {}
+                for transaction in storage.list_transactions(user_id):
+                    if transaction["type"] == "expense":
+                        category_name = str(transaction.get("category") or "Khác")
+                        expenses_by_category[category_name] = (
+                            expenses_by_category.get(category_name, Decimal(0))
+                            + Decimal(str(transaction["amount"]))
+                        )
+                plan_context = {
+                    "available_balance_vnd": str(balance),
+                    "period": "tháng này",
+                    "recorded_expenses_by_category_vnd": {
+                        category_name: str(amount)
+                        for category_name, amount in expenses_by_category.items()
+                    },
+                }
+                if len(expenses_by_category) < 2 and not storage.list_records("budgets", user_id):
+                    return (
+                        f"Số dư đã ghi: {format_currency(balance)}. "
+                        "Mình chưa có đủ khoản chi cố định và ưu tiên để phân bổ đáng tin cậy. "
+                        "Tháng này bạn cần dành tiền cho những khoản nào, và muốn để dành bao nhiêu?",
+                        {
+                            "plan_proposal": plan_context,
+                            "saved": False,
+                            "needs_clarification": True,
+                            "missing_slot": "spending_priorities",
+                        },
+                        ["Mở Kế hoạch tài chính", "Xem giao dịch"],
+                    )
+                proposal = ollama_client.generate_reasoning_response(
+                    prompt=(
+                        "Hãy đề xuất kế hoạch chi tiêu tháng này từ số dư đã ghi. "
+                        "Nêu rõ đây là bản nháp để người dùng chỉnh sửa; "
+                        "tổng khoản phân bổ không vượt available_balance_vnd. "
+                        "Nếu thiếu mục tiêu hoặc khoản cố định, nêu giả định và hỏi người dùng."
+                    ),
+                    context=plan_context,
+                )
+                return (
+                    f"Số dư đã ghi: {format_currency(balance)}. {proposal}",
+                    {"plan_proposal": plan_context, "saved": False},
+                    ["Mở Kế hoạch tài chính", "Xem giao dịch"],
+                )
             return (
                 "Bạn muốn đặt hạn mức ngân sách là bao nhiêu?",
                 {"needs_clarification": True, "missing_slot": "limit_amount"},
