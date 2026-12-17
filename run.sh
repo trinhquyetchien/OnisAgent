@@ -10,6 +10,7 @@ BACKEND_ENV="$BACKEND_DIR/.env"
 APP_ENV="$APP_DIR/.env"
 API_BASE_URL="http://127.0.0.1:8000"
 WEB_PORT="${WEB_PORT:-7357}"
+APK_PORT="${APK_PORT:-7358}"
 MODE="${1:-start}"
 BACKEND_BIND_HOST="127.0.0.1"
 
@@ -31,11 +32,11 @@ command -v flutter >/dev/null 2>&1 || fail "Flutter is required."
 command -v curl >/dev/null 2>&1 || fail "curl is required."
 
 case "$MODE" in
-  start|--check|--backend-only|--phone) ;;
-  *) fail "Usage: ./run.sh [--check|--backend-only|--phone]" ;;
+  start|--check|--backend-only|--phone|--android-apk) ;;
+  *) fail "Usage: ./run.sh [--check|--backend-only|--phone|--android-apk]" ;;
 esac
 
-if [ "$MODE" = "--phone" ]; then
+if [ "$MODE" = "--phone" ] || [ "$MODE" = "--android-apk" ]; then
   phone_ip="${LAN_IP:-}"
   if [ -z "$phone_ip" ]; then
     phone_ip="$(hostname -I 2>/dev/null | awk '{print $1}')"
@@ -114,9 +115,9 @@ if [ "$MODE" = "--backend-only" ]; then
   exit 0
 fi
 
-if [ "$MODE" = "--phone" ]; then
-  phone_url="http://$phone_ip:$WEB_PORT"
-  echo "[run] Open this URL on a phone connected to the same Wi-Fi: $phone_url"
+print_phone_link() {
+  local phone_url="$1"
+  echo "[run] Open this URL on the phone providing the hotspot: $phone_url"
   if command -v qrencode >/dev/null 2>&1; then
     qrencode -t ANSIUTF8 "$phone_url"
   elif [ -x "$BACKEND_DIR/.venv/bin/python" ] && "$BACKEND_DIR/.venv/bin/python" -c 'import qrcode' >/dev/null 2>&1; then
@@ -132,6 +133,21 @@ PY
   else
     echo "[run] Install qrencode to print the QR: sudo apt install qrencode"
   fi
+}
+
+if [ "$MODE" = "--android-apk" ]; then
+  cd "$APP_DIR"
+  flutter pub get
+  flutter build apk --debug "--dart-define=API_BASE_URL=$API_BASE_URL"
+  apk_url="http://$phone_ip:$APK_PORT/app-debug.apk"
+  print_phone_link "$apk_url"
+  echo "[run] Serving Android APK on port $APK_PORT. Keep this terminal open while installing."
+  exec python3 -m http.server "$APK_PORT" --bind 0.0.0.0 --directory "$APP_DIR/build/app/outputs/flutter-apk"
+fi
+
+if [ "$MODE" = "--phone" ]; then
+  phone_url="http://$phone_ip:$WEB_PORT"
+  print_phone_link "$phone_url"
   echo "[run] Starting Flutter Web for phone access..."
 else
   echo "[run] Starting Flutter Web at http://localhost:$WEB_PORT"

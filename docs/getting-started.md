@@ -22,6 +22,8 @@ Sửa `backend/.env`: thay `POSTGRES_PASSWORD` và `AUTH_SECRET` bằng giá tr�
 
 Để mở app trên điện thoại cùng mạng Wi-Fi, chạy `./run.sh --phone` rồi quét QR hiện trên terminal. Script tự lấy IPv4 của máy; nếu lấy sai, chỉ định `LAN_IP`, ví dụ `LAN_IP=192.168.1.10 ./run.sh --phone`. Chế độ này mở API ở cổng 8000 và Flutter Web ở cổng 7357 trên mạng nội bộ. Cho phép hai cổng này qua firewall nếu điện thoại không kết nối được. Đây là Flutter Web trong trình duyệt điện thoại; quyền micro trên HTTP LAN có thể bị trình duyệt giới hạn.
 
+Để cài bản **app Android native** bằng QR, chạy `LAN_IP=192.168.1.10 ./run.sh --android-apk` (thay IP bằng IPv4 Wi-Fi của laptop). Script build APK debug và phát file trên cổng 7358; quét QR, tải `app-debug.apk`, rồi cho phép trình duyệt cài ứng dụng từ nguồn này nếu Android yêu cầu. Giữ terminal mở trong lúc tải. App dùng API `http://<LAN_IP>:8000`. Đây là bản debug phục vụ thử nghiệm, không phải gói phát hành lên Play Store. Nếu điện thoại đã bật USB/Wi-Fi debugging và xuất hiện trong `flutter devices`, có thể chạy trực tiếp từ `app/` bằng `flutter run -d <device-id> --dart-define=API_BASE_URL=http://<LAN_IP>:8000`.
+
 `run.sh` xác minh cấu hình, khởi động `db`, `redis`, `ollama`, `mailpit`, build backend, chạy `alembic upgrade head`, kiểm tra `/health`, tải Ollama model nếu thiếu rồi chạy Flutter Web. Lần tải model đầu tiên có thể lâu. Dùng `./run.sh --backend-only` khi chỉ cần API.
 
 | Dịch vụ | URL cục bộ |
