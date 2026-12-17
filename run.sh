@@ -12,7 +12,7 @@ API_BASE_URL="http://127.0.0.1:8000"
 WEB_PORT="${WEB_PORT:-7357}"
 APK_PORT="${APK_PORT:-7358}"
 MODE="${1:-start}"
-BACKEND_BIND_HOST="127.0.0.1"
+BACKEND_BIND_HOST="${BACKEND_BIND_HOST:-127.0.0.1}"
 
 read_env_value() {
   local file="$1"
