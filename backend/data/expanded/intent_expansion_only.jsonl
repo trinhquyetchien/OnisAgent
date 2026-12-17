@@ -1,0 +1,832 @@
+{"input": "Tổng thu nhập của tôi là bao nhiêu", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tổng thu nhập của tôi là bao nhiêu", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tổng thu nhập của tôi là bao nhiêu", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tổng thu nhập của tôi là bao nhiêu", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi đã nhận được bao nhiêu tiền", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi đã nhận được bao nhiêu tiền", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi đã nhận được bao nhiêu tiền", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi đã nhận được bao nhiêu tiền", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xem các khoản tiền vào tài khoản", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xem các khoản tiền vào tài khoản", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xem các khoản tiền vào tài khoản", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xem các khoản tiền vào tài khoản", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Cho biết tiền lương và tiền thưởng đã ghi", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, cho biết tiền lương và tiền thưởng đã ghi", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: cho biết tiền lương và tiền thưởng đã ghi", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: cho biết tiền lương và tiền thưởng đã ghi", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tháng này tôi thu được mấy đồng", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tháng này tôi thu được mấy đồng", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tháng này tôi thu được mấy đồng", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tháng này tôi thu được mấy đồng", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Liệt kê nguồn thu của tôi", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, liệt kê nguồn thu của tôi", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: liệt kê nguồn thu của tôi", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: liệt kê nguồn thu của tôi", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tổng chi tiêu của tôi là bao nhiêu", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tổng chi tiêu của tôi là bao nhiêu", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tổng chi tiêu của tôi là bao nhiêu", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tổng chi tiêu của tôi là bao nhiêu", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi đã tiêu hết bao nhiêu tiền", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi đã tiêu hết bao nhiêu tiền", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi đã tiêu hết bao nhiêu tiền", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi đã tiêu hết bao nhiêu tiền", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xem các khoản tiền đã chi", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xem các khoản tiền đã chi", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xem các khoản tiền đã chi", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xem các khoản tiền đã chi", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Cho biết tổng tiền ra khỏi ví", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, cho biết tổng tiền ra khỏi ví", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: cho biết tổng tiền ra khỏi ví", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: cho biết tổng tiền ra khỏi ví", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tháng này tôi chi hết mấy đồng", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tháng này tôi chi hết mấy đồng", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tháng này tôi chi hết mấy đồng", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tháng này tôi chi hết mấy đồng", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Liệt kê những khoản chi gần đây", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, liệt kê những khoản chi gần đây", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: liệt kê những khoản chi gần đây", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: liệt kê những khoản chi gần đây", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tổng chi cho ăn uống là bao nhiêu", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tổng chi cho ăn uống là bao nhiêu", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tổng chi cho ăn uống là bao nhiêu", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tổng chi cho ăn uống là bao nhiêu", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi tiêu bao nhiêu cho đi lại", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi tiêu bao nhiêu cho đi lại", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi tiêu bao nhiêu cho đi lại", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi tiêu bao nhiêu cho đi lại", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Danh mục mua sắm đã tốn mấy đồng", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, danh mục mua sắm đã tốn mấy đồng", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: danh mục mua sắm đã tốn mấy đồng", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: danh mục mua sắm đã tốn mấy đồng", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Cho xem tổng tiền chi ở nhóm hóa đơn", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, cho xem tổng tiền chi ở nhóm hóa đơn", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: cho xem tổng tiền chi ở nhóm hóa đơn", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: cho xem tổng tiền chi ở nhóm hóa đơn", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tiền dành cho giáo dục đã chi bao nhiêu", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tiền dành cho giáo dục đã chi bao nhiêu", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tiền dành cho giáo dục đã chi bao nhiêu", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tiền dành cho giáo dục đã chi bao nhiêu", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Cộng các khoản chi cà phê giúp tôi", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, cộng các khoản chi cà phê giúp tôi", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: cộng các khoản chi cà phê giúp tôi", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: cộng các khoản chi cà phê giúp tôi", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Ngân sách ăn uống hiện đặt bao nhiêu", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, ngân sách ăn uống hiện đặt bao nhiêu", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: ngân sách ăn uống hiện đặt bao nhiêu", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: ngân sách ăn uống hiện đặt bao nhiêu", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Cho xem hạn mức chi tiêu của tôi", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, cho xem hạn mức chi tiêu của tôi", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: cho xem hạn mức chi tiêu của tôi", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: cho xem hạn mức chi tiêu của tôi", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi còn ngân sách mua sắm không", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi còn ngân sách mua sắm không", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi còn ngân sách mua sắm không", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi còn ngân sách mua sắm không", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Các ngân sách đang có là gì", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, các ngân sách đang có là gì", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: các ngân sách đang có là gì", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: các ngân sách đang có là gì", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xem mức trần chi tiêu tháng này", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xem mức trần chi tiêu tháng này", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xem mức trần chi tiêu tháng này", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xem mức trần chi tiêu tháng này", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Hạn mức cho danh mục đi lại là bao nhiêu", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, hạn mức cho danh mục đi lại là bao nhiêu", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: hạn mức cho danh mục đi lại là bao nhiêu", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: hạn mức cho danh mục đi lại là bao nhiêu", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Quỹ tiết kiệm mua laptop đã đạt bao nhiêu", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, quỹ tiết kiệm mua laptop đã đạt bao nhiêu", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: quỹ tiết kiệm mua laptop đã đạt bao nhiêu", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: quỹ tiết kiệm mua laptop đã đạt bao nhiêu", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tiến độ mục tiêu tiết kiệm của tôi thế nào", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tiến độ mục tiêu tiết kiệm của tôi thế nào", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tiến độ mục tiêu tiết kiệm của tôi thế nào", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tiến độ mục tiêu tiết kiệm của tôi thế nào", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xem số tiền đã tích lũy cho chuyến đi", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xem số tiền đã tích lũy cho chuyến đi", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xem số tiền đã tích lũy cho chuyến đi", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xem số tiền đã tích lũy cho chuyến đi", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi còn thiếu bao nhiêu để đạt mục tiêu quỹ", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi còn thiếu bao nhiêu để đạt mục tiêu quỹ", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi còn thiếu bao nhiêu để đạt mục tiêu quỹ", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi còn thiếu bao nhiêu để đạt mục tiêu quỹ", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Các mục tiêu tiết kiệm hiện tại ra sao", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, các mục tiêu tiết kiệm hiện tại ra sao", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: các mục tiêu tiết kiệm hiện tại ra sao", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: các mục tiêu tiết kiệm hiện tại ra sao", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Cho xem phần trăm hoàn thành quỹ dự phòng", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, cho xem phần trăm hoàn thành quỹ dự phòng", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: cho xem phần trăm hoàn thành quỹ dự phòng", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: cho xem phần trăm hoàn thành quỹ dự phòng", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "So sánh chi tiêu tháng này với tháng trước", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, so sánh chi tiêu tháng này với tháng trước", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: so sánh chi tiêu tháng này với tháng trước", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: so sánh chi tiêu tháng này với tháng trước", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Thu nhập quý này khác quý trước ra sao", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, thu nhập quý này khác quý trước ra sao", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: thu nhập quý này khác quý trước ra sao", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: thu nhập quý này khác quý trước ra sao", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Đối chiếu dòng tiền hai tháng gần nhất", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, đối chiếu dòng tiền hai tháng gần nhất", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: đối chiếu dòng tiền hai tháng gần nhất", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: đối chiếu dòng tiền hai tháng gần nhất", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Chi phí tuần này tăng hay giảm so với tuần trước", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, chi phí tuần này tăng hay giảm so với tuần trước", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: chi phí tuần này tăng hay giảm so với tuần trước", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: chi phí tuần này tăng hay giảm so với tuần trước", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Cho xem chênh lệch thu chi giữa hai kỳ", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, cho xem chênh lệch thu chi giữa hai kỳ", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: cho xem chênh lệch thu chi giữa hai kỳ", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: cho xem chênh lệch thu chi giữa hai kỳ", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "So sánh mức chi của tháng một và tháng hai", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, so sánh mức chi của tháng một và tháng hai", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: so sánh mức chi của tháng một và tháng hai", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: so sánh mức chi của tháng một và tháng hai", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Khoản chi nào lớn nhất của tôi", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, khoản chi nào lớn nhất của tôi", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: khoản chi nào lớn nhất của tôi", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: khoản chi nào lớn nhất của tôi", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Liệt kê năm giao dịch tốn tiền nhất", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, liệt kê năm giao dịch tốn tiền nhất", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: liệt kê năm giao dịch tốn tiền nhất", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: liệt kê năm giao dịch tốn tiền nhất", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi tiêu nhiều nhất vào khoản nào", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi tiêu nhiều nhất vào khoản nào", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi tiêu nhiều nhất vào khoản nào", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi tiêu nhiều nhất vào khoản nào", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xem ba khoản mua sắm có số tiền cao nhất", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xem ba khoản mua sắm có số tiền cao nhất", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xem ba khoản mua sắm có số tiền cao nhất", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xem ba khoản mua sắm có số tiền cao nhất", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Giao dịch chi đắt nhất tháng này là gì", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, giao dịch chi đắt nhất tháng này là gì", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: giao dịch chi đắt nhất tháng này là gì", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: giao dịch chi đắt nhất tháng này là gì", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Top các khoản tiền ra lớn nhất", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, top các khoản tiền ra lớn nhất", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: top các khoản tiền ra lớn nhất", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: top các khoản tiền ra lớn nhất", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Các hóa đơn định kỳ của tôi là gì", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, các hóa đơn định kỳ của tôi là gì", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: các hóa đơn định kỳ của tôi là gì", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: các hóa đơn định kỳ của tôi là gì", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tháng này có khoản thanh toán lặp lại nào", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tháng này có khoản thanh toán lặp lại nào", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tháng này có khoản thanh toán lặp lại nào", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tháng này có khoản thanh toán lặp lại nào", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xem tiền điện tiền mạng đóng hàng tháng", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xem tiền điện tiền mạng đóng hàng tháng", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xem tiền điện tiền mạng đóng hàng tháng", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xem tiền điện tiền mạng đóng hàng tháng", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Liệt kê phí dịch vụ tự động mỗi kỳ", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, liệt kê phí dịch vụ tự động mỗi kỳ", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: liệt kê phí dịch vụ tự động mỗi kỳ", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: liệt kê phí dịch vụ tự động mỗi kỳ", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi còn hóa đơn thường xuyên nào chưa đóng", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi còn hóa đơn thường xuyên nào chưa đóng", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi còn hóa đơn thường xuyên nào chưa đóng", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi còn hóa đơn thường xuyên nào chưa đóng", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Các khoản phải trả cố định theo tháng", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, các khoản phải trả cố định theo tháng", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: các khoản phải trả cố định theo tháng", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: các khoản phải trả cố định theo tháng", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi có đủ tiền mua điện thoại 8 triệu không", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi có đủ tiền mua điện thoại 8 triệu không", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi có đủ tiền mua điện thoại 8 triệu không", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi có đủ tiền mua điện thoại 8 triệu không", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Số dư hiện tại có kham nổi khoản 2 triệu không", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, số dư hiện tại có kham nổi khoản 2 triệu không", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: số dư hiện tại có kham nổi khoản 2 triệu không", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: số dư hiện tại có kham nổi khoản 2 triệu không", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Nếu mua laptop 15 triệu thì còn đủ tiền chứ", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, nếu mua laptop 15 triệu thì còn đủ tiền chứ", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: nếu mua laptop 15 triệu thì còn đủ tiền chứ", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: nếu mua laptop 15 triệu thì còn đủ tiền chứ", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Kiểm tra khả năng chi trả 500 nghìn", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, kiểm tra khả năng chi trả 500 nghìn", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: kiểm tra khả năng chi trả 500 nghìn", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: kiểm tra khả năng chi trả 500 nghìn", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Ví của tôi đủ thanh toán 3 triệu không", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, ví của tôi đủ thanh toán 3 triệu không", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: ví của tôi đủ thanh toán 3 triệu không", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: ví của tôi đủ thanh toán 3 triệu không", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi mua xe 20 triệu bây giờ có vượt số dư không", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi mua xe 20 triệu bây giờ có vượt số dư không", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi mua xe 20 triệu bây giờ có vượt số dư không", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi mua xe 20 triệu bây giờ có vượt số dư không", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Nếu để dành 2 triệu mỗi tháng thì khi nào đủ 20 triệu", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, nếu để dành 2 triệu mỗi tháng thì khi nào đủ 20 triệu", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: nếu để dành 2 triệu mỗi tháng thì khi nào đủ 20 triệu", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: nếu để dành 2 triệu mỗi tháng thì khi nào đủ 20 triệu", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Dự tính thời gian tiết kiệm để mua laptop", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, dự tính thời gian tiết kiệm để mua laptop", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: dự tính thời gian tiết kiệm để mua laptop", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: dự tính thời gian tiết kiệm để mua laptop", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Mỗi tháng góp 500 nghìn bao lâu có 5 triệu", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, mỗi tháng góp 500 nghìn bao lâu có 5 triệu", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: mỗi tháng góp 500 nghìn bao lâu có 5 triệu", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: mỗi tháng góp 500 nghìn bao lâu có 5 triệu", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Lập dự phóng tích lũy quỹ trong 12 tháng", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, lập dự phóng tích lũy quỹ trong 12 tháng", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: lập dự phóng tích lũy quỹ trong 12 tháng", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: lập dự phóng tích lũy quỹ trong 12 tháng", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Cần dành dụm mỗi tháng bao nhiêu để đạt mục tiêu", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, cần dành dụm mỗi tháng bao nhiêu để đạt mục tiêu", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: cần dành dụm mỗi tháng bao nhiêu để đạt mục tiêu", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: cần dành dụm mỗi tháng bao nhiêu để đạt mục tiêu", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Ước tính tiến độ tiết kiệm nếu góp đều hàng tháng", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, ước tính tiến độ tiết kiệm nếu góp đều hàng tháng", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: ước tính tiến độ tiết kiệm nếu góp đều hàng tháng", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: ước tính tiến độ tiết kiệm nếu góp đều hàng tháng", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Thuế thu nhập cá nhân hiện tính thế nào", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, thuế thu nhập cá nhân hiện tính thế nào", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: thuế thu nhập cá nhân hiện tính thế nào", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: thuế thu nhập cá nhân hiện tính thế nào", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Giải thích mức giảm trừ gia cảnh cho tôi", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, giải thích mức giảm trừ gia cảnh cho tôi", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: giải thích mức giảm trừ gia cảnh cho tôi", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: giải thích mức giảm trừ gia cảnh cho tôi", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Khoản thu này có phải nộp thuế không", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, khoản thu này có phải nộp thuế không", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: khoản thu này có phải nộp thuế không", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: khoản thu này có phải nộp thuế không", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Cách tính thuế khi nhận lương và thưởng", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, cách tính thuế khi nhận lương và thưởng", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: cách tính thuế khi nhận lương và thưởng", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: cách tính thuế khi nhận lương và thưởng", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Quy định thuế cho freelancer là gì", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, quy định thuế cho freelancer là gì", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: quy định thuế cho freelancer là gì", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: quy định thuế cho freelancer là gì", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi cần kê khai thuế thu nhập ra sao", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi cần kê khai thuế thu nhập ra sao", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi cần kê khai thuế thu nhập ra sao", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi cần kê khai thuế thu nhập ra sao", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Giá vàng SJC hôm nay bao nhiêu", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, giá vàng SJC hôm nay bao nhiêu", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: giá vàng SJC hôm nay bao nhiêu", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: giá vàng SJC hôm nay bao nhiêu", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Giá Bitcoin hiện tại là bao nhiêu", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, giá Bitcoin hiện tại là bao nhiêu", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: giá Bitcoin hiện tại là bao nhiêu", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: giá Bitcoin hiện tại là bao nhiêu", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Cho xem giá cổ phiếu FPT mới nhất", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, cho xem giá cổ phiếu FPT mới nhất", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: cho xem giá cổ phiếu FPT mới nhất", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: cho xem giá cổ phiếu FPT mới nhất", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Thị giá vàng nhẫn lúc này thế nào", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, thị giá vàng nhẫn lúc này thế nào", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: thị giá vàng nhẫn lúc này thế nào", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: thị giá vàng nhẫn lúc này thế nào", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Giá chứng chỉ quỹ hôm nay ra sao", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, giá chứng chỉ quỹ hôm nay ra sao", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: giá chứng chỉ quỹ hôm nay ra sao", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: giá chứng chỉ quỹ hôm nay ra sao", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Cập nhật giá cổ phiếu VNM cho tôi", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, cập nhật giá cổ phiếu VNM cho tôi", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: cập nhật giá cổ phiếu VNM cho tôi", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: cập nhật giá cổ phiếu VNM cho tôi", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tỷ giá USD VND hôm nay bao nhiêu", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tỷ giá USD VND hôm nay bao nhiêu", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tỷ giá USD VND hôm nay bao nhiêu", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tỷ giá USD VND hôm nay bao nhiêu", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Một đô la Mỹ đổi được mấy đồng Việt", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, một đô la Mỹ đổi được mấy đồng Việt", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: một đô la Mỹ đổi được mấy đồng Việt", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: một đô la Mỹ đổi được mấy đồng Việt", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Giá euro so với tiền đồng hiện tại", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, giá euro so với tiền đồng hiện tại", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: giá euro so với tiền đồng hiện tại", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: giá euro so với tiền đồng hiện tại", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Cho xem tỷ giá JPY sang VND mới nhất", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, cho xem tỷ giá JPY sang VND mới nhất", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: cho xem tỷ giá JPY sang VND mới nhất", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: cho xem tỷ giá JPY sang VND mới nhất", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Đổi 100 USD theo tỷ giá hôm nay được bao nhiêu", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, đổi 100 USD theo tỷ giá hôm nay được bao nhiêu", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: đổi 100 USD theo tỷ giá hôm nay được bao nhiêu", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: đổi 100 USD theo tỷ giá hôm nay được bao nhiêu", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tỷ giá ngân hàng cho đô la là gì", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tỷ giá ngân hàng cho đô la là gì", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tỷ giá ngân hàng cho đô la là gì", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tỷ giá ngân hàng cho đô la là gì", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi có nên mua cổ phiếu FPT không", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi có nên mua cổ phiếu FPT không", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi có nên mua cổ phiếu FPT không", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi có nên mua cổ phiếu FPT không", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Nên đầu tư vào vàng hay gửi tiết kiệm", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, nên đầu tư vào vàng hay gửi tiết kiệm", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: nên đầu tư vào vàng hay gửi tiết kiệm", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: nên đầu tư vào vàng hay gửi tiết kiệm", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Rủi ro khi mua quỹ ETF là gì", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, rủi ro khi mua quỹ ETF là gì", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: rủi ro khi mua quỹ ETF là gì", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: rủi ro khi mua quỹ ETF là gì", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Có nên bán Bitcoin lúc này không", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, có nên bán Bitcoin lúc này không", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: có nên bán Bitcoin lúc này không", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: có nên bán Bitcoin lúc này không", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Danh mục đầu tư nào phù hợp với tôi", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, danh mục đầu tư nào phù hợp với tôi", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: danh mục đầu tư nào phù hợp với tôi", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: danh mục đầu tư nào phù hợp với tôi", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Giải thích rủi ro đầu tư trái phiếu", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, giải thích rủi ro đầu tư trái phiếu", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: giải thích rủi ro đầu tư trái phiếu", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: giải thích rủi ro đầu tư trái phiếu", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Việc nào đã quá hạn chót", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, việc nào đã quá hạn chót", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: việc nào đã quá hạn chót", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: việc nào đã quá hạn chót", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Cho xem công việc trễ deadline", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, cho xem công việc trễ deadline", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: cho xem công việc trễ deadline", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: cho xem công việc trễ deadline", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi có task nào bị quá hạn không", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi có task nào bị quá hạn không", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi có task nào bị quá hạn không", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi có task nào bị quá hạn không", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Liệt kê những việc chưa làm mà đã hết hạn", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, liệt kê những việc chưa làm mà đã hết hạn", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: liệt kê những việc chưa làm mà đã hết hạn", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: liệt kê những việc chưa làm mà đã hết hạn", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Những đầu việc nào đang trễ tiến độ", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, những đầu việc nào đang trễ tiến độ", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: những đầu việc nào đang trễ tiến độ", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: những đầu việc nào đang trễ tiến độ", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tìm các công việc lẽ ra phải xong hôm qua", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tìm các công việc lẽ ra phải xong hôm qua", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tìm các công việc lẽ ra phải xong hôm qua", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tìm các công việc lẽ ra phải xong hôm qua", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Việc nào sắp đến hạn trong tuần", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, việc nào sắp đến hạn trong tuần", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: việc nào sắp đến hạn trong tuần", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: việc nào sắp đến hạn trong tuần", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Cho xem deadline bảy ngày tới", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, cho xem deadline bảy ngày tới", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: cho xem deadline bảy ngày tới", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: cho xem deadline bảy ngày tới", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Các công việc sắp phải hoàn thành là gì", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, các công việc sắp phải hoàn thành là gì", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: các công việc sắp phải hoàn thành là gì", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: các công việc sắp phải hoàn thành là gì", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi có việc gì đến hạn ngày mai", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi có việc gì đến hạn ngày mai", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi có việc gì đến hạn ngày mai", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi có việc gì đến hạn ngày mai", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Liệt kê các task sắp tới hạn", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, liệt kê các task sắp tới hạn", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: liệt kê các task sắp tới hạn", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: liệt kê các task sắp tới hạn", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Những đầu việc cần nộp trong vài ngày tới", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, những đầu việc cần nộp trong vài ngày tới", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: những đầu việc cần nộp trong vài ngày tới", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: những đầu việc cần nộp trong vài ngày tới", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Các việc ưu tiên cao của tôi là gì", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, các việc ưu tiên cao của tôi là gì", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: các việc ưu tiên cao của tôi là gì", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: các việc ưu tiên cao của tôi là gì", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Cho xem task quan trọng nhất", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, cho xem task quan trọng nhất", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: cho xem task quan trọng nhất", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: cho xem task quan trọng nhất", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Liệt kê công việc mức độ khẩn cấp", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, liệt kê công việc mức độ khẩn cấp", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: liệt kê công việc mức độ khẩn cấp", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: liệt kê công việc mức độ khẩn cấp", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi có việc nào được đánh dấu ưu tiên cao", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi có việc nào được đánh dấu ưu tiên cao", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi có việc nào được đánh dấu ưu tiên cao", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi có việc nào được đánh dấu ưu tiên cao", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xem đầu việc quan trọng đang chờ", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xem đầu việc quan trọng đang chờ", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xem đầu việc quan trọng đang chờ", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xem đầu việc quan trọng đang chờ", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Những task ưu tiên thấp gồm gì", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, những task ưu tiên thấp gồm gì", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: những task ưu tiên thấp gồm gì", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: những task ưu tiên thấp gồm gì", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi có công việc lặp lại nào", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi có công việc lặp lại nào", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi có công việc lặp lại nào", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi có công việc lặp lại nào", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xem danh sách thói quen hàng ngày", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xem danh sách thói quen hàng ngày", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xem danh sách thói quen hàng ngày", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xem danh sách thói quen hàng ngày", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Các task định kỳ đang hoạt động là gì", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, các task định kỳ đang hoạt động là gì", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: các task định kỳ đang hoạt động là gì", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: các task định kỳ đang hoạt động là gì", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Liệt kê việc lặp mỗi tuần", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, liệt kê việc lặp mỗi tuần", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: liệt kê việc lặp mỗi tuần", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: liệt kê việc lặp mỗi tuần", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Nhắc việc thường xuyên của tôi gồm gì", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, nhắc việc thường xuyên của tôi gồm gì", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: nhắc việc thường xuyên của tôi gồm gì", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: nhắc việc thường xuyên của tôi gồm gì", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Cho xem các lịch lặp lại đã tạo", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, cho xem các lịch lặp lại đã tạo", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: cho xem các lịch lặp lại đã tạo", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: cho xem các lịch lặp lại đã tạo", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Các việc thuộc dự án Onis là gì", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, các việc thuộc dự án Onis là gì", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: các việc thuộc dự án Onis là gì", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: các việc thuộc dự án Onis là gì", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Cho xem task trong dự án website", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, cho xem task trong dự án website", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: cho xem task trong dự án website", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: cho xem task trong dự án website", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Liệt kê đầu việc của nhóm marketing", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, liệt kê đầu việc của nhóm marketing", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: liệt kê đầu việc của nhóm marketing", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: liệt kê đầu việc của nhóm marketing", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Công việc trong project AI4Life còn gì", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, công việc trong project AI4Life còn gì", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: công việc trong project AI4Life còn gì", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: công việc trong project AI4Life còn gì", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Lọc việc theo dự án nghiên cứu", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, lọc việc theo dự án nghiên cứu", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: lọc việc theo dự án nghiên cứu", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: lọc việc theo dự án nghiên cứu", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi có bao nhiêu task thuộc dự án A", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi có bao nhiêu task thuộc dự án A", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi có bao nhiêu task thuộc dự án A", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi có bao nhiêu task thuộc dự án A", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tóm tắt tiến độ công việc của tôi", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tóm tắt tiến độ công việc của tôi", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tóm tắt tiến độ công việc của tôi", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tóm tắt tiến độ công việc của tôi", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tổng quan số việc đang làm và đã xong", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tổng quan số việc đang làm và đã xong", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tổng quan số việc đang làm và đã xong", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tổng quan số việc đang làm và đã xong", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Cho báo cáo công việc tuần này", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, cho báo cáo công việc tuần này", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: cho báo cáo công việc tuần này", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: cho báo cáo công việc tuần này", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi hoàn thành được bao nhiêu task", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi hoàn thành được bao nhiêu task", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi hoàn thành được bao nhiêu task", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi hoàn thành được bao nhiêu task", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Thống kê trạng thái các đầu việc", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, thống kê trạng thái các đầu việc", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: thống kê trạng thái các đầu việc", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: thống kê trạng thái các đầu việc", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Hiệu suất làm việc hiện tại thế nào", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, hiệu suất làm việc hiện tại thế nào", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: hiệu suất làm việc hiện tại thế nào", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: hiệu suất làm việc hiện tại thế nào", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Sắp xếp thứ tự ưu tiên cho các việc của tôi", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, sắp xếp thứ tự ưu tiên cho các việc của tôi", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: sắp xếp thứ tự ưu tiên cho các việc của tôi", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: sắp xếp thứ tự ưu tiên cho các việc của tôi", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi nên làm công việc nào trước", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi nên làm công việc nào trước", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi nên làm công việc nào trước", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi nên làm công việc nào trước", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Giúp tôi chọn việc quan trọng nhất để bắt đầu", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, giúp tôi chọn việc quan trọng nhất để bắt đầu", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: giúp tôi chọn việc quan trọng nhất để bắt đầu", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: giúp tôi chọn việc quan trọng nhất để bắt đầu", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Ưu tiên task theo hạn chót và mức độ gấp", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, ưu tiên task theo hạn chót và mức độ gấp", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: ưu tiên task theo hạn chót và mức độ gấp", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: ưu tiên task theo hạn chót và mức độ gấp", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xếp lịch xử lý việc theo độ quan trọng", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xếp lịch xử lý việc theo độ quan trọng", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xếp lịch xử lý việc theo độ quan trọng", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xếp lịch xử lý việc theo độ quan trọng", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Đề xuất thứ tự làm các đầu việc hôm nay", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, đề xuất thứ tự làm các đầu việc hôm nay", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: đề xuất thứ tự làm các đầu việc hôm nay", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: đề xuất thứ tự làm các đầu việc hôm nay", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tổng khối lượng công việc tuần này là bao nhiêu", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tổng khối lượng công việc tuần này là bao nhiêu", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tổng khối lượng công việc tuần này là bao nhiêu", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tổng khối lượng công việc tuần này là bao nhiêu", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi cần bao nhiêu giờ để xong các task", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi cần bao nhiêu giờ để xong các task", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi cần bao nhiêu giờ để xong các task", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi cần bao nhiêu giờ để xong các task", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Ước lượng thời gian hoàn thành dự án", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, ước lượng thời gian hoàn thành dự án", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: ước lượng thời gian hoàn thành dự án", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: ước lượng thời gian hoàn thành dự án", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Các việc còn lại tốn bao nhiêu công sức", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, các việc còn lại tốn bao nhiêu công sức", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: các việc còn lại tốn bao nhiêu công sức", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: các việc còn lại tốn bao nhiêu công sức", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Dự tính số giờ làm việc ngày mai", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, dự tính số giờ làm việc ngày mai", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: dự tính số giờ làm việc ngày mai", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: dự tính số giờ làm việc ngày mai", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Khối lượng đầu việc đang chờ có nhiều không", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, khối lượng đầu việc đang chờ có nhiều không", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: khối lượng đầu việc đang chờ có nhiều không", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: khối lượng đầu việc đang chờ có nhiều không", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi còn khoảng trống nào trong lịch hôm nay", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi còn khoảng trống nào trong lịch hôm nay", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi còn khoảng trống nào trong lịch hôm nay", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi còn khoảng trống nào trong lịch hôm nay", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tìm giờ rảnh để họp nhóm", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tìm giờ rảnh để họp nhóm", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tìm giờ rảnh để họp nhóm", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tìm giờ rảnh để họp nhóm", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Có khung giờ trống chiều mai không", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, có khung giờ trống chiều mai không", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: có khung giờ trống chiều mai không", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: có khung giờ trống chiều mai không", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Lịch của tôi khi nào không có việc", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, lịch của tôi khi nào không có việc", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: lịch của tôi khi nào không có việc", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: lịch của tôi khi nào không có việc", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Gợi ý thời điểm rảnh để học bài", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, gợi ý thời điểm rảnh để học bài", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: gợi ý thời điểm rảnh để học bài", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: gợi ý thời điểm rảnh để học bài", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi có thể đặt cuộc hẹn lúc nào", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi có thể đặt cuộc hẹn lúc nào", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi có thể đặt cuộc hẹn lúc nào", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi có thể đặt cuộc hẹn lúc nào", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Đồng bộ việc này với Google Calendar", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, đồng bộ việc này với Google Calendar", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: đồng bộ việc này với Google Calendar", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: đồng bộ việc này với Google Calendar", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Thêm cuộc họp vào lịch Google của tôi", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, thêm cuộc họp vào lịch Google của tôi", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: thêm cuộc họp vào lịch Google của tôi", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: thêm cuộc họp vào lịch Google của tôi", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Lấy các sự kiện từ Outlook Calendar", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, lấy các sự kiện từ Outlook Calendar", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: lấy các sự kiện từ Outlook Calendar", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: lấy các sự kiện từ Outlook Calendar", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tạo sự kiện trên lịch ngoài ứng dụng", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tạo sự kiện trên lịch ngoài ứng dụng", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tạo sự kiện trên lịch ngoài ứng dụng", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tạo sự kiện trên lịch ngoài ứng dụng", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Kết nối tài khoản lịch để xem cuộc hẹn", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, kết nối tài khoản lịch để xem cuộc hẹn", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: kết nối tài khoản lịch để xem cuộc hẹn", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: kết nối tài khoản lịch để xem cuộc hẹn", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xóa sự kiện trên Google Calendar giúp tôi", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xóa sự kiện trên Google Calendar giúp tôi", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xóa sự kiện trên Google Calendar giúp tôi", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xóa sự kiện trên Google Calendar giúp tôi", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Gửi email nhắc sếp nộp báo cáo", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, gửi email nhắc sếp nộp báo cáo", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: gửi email nhắc sếp nộp báo cáo", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: gửi email nhắc sếp nộp báo cáo", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Soạn và gửi thư cho khách hàng", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, soạn và gửi thư cho khách hàng", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: soạn và gửi thư cho khách hàng", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: soạn và gửi thư cho khách hàng", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Gửi mail thông báo deadline cho cả nhóm", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, gửi mail thông báo deadline cho cả nhóm", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: gửi mail thông báo deadline cho cả nhóm", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: gửi mail thông báo deadline cho cả nhóm", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Nhắn email cho Lan về cuộc họp", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, nhắn email cho Lan về cuộc họp", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: nhắn email cho Lan về cuộc họp", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: nhắn email cho Lan về cuộc họp", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Hãy gửi thư điện tử theo lịch này", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, hãy gửi thư điện tử theo lịch này", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: hãy gửi thư điện tử theo lịch này", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: hãy gửi thư điện tử theo lịch này", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Gửi báo cáo qua email tới quản lý", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, gửi báo cáo qua email tới quản lý", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: gửi báo cáo qua email tới quản lý", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: gửi báo cáo qua email tới quản lý", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Kể cho tôi một câu chuyện vui", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Onis ơi, kể cho tôi một câu chuyện vui", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: kể cho tôi một câu chuyện vui", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: kể cho tôi một câu chuyện vui", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Thời tiết Đà Nẵng hôm nay thế nào", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Onis ơi, thời tiết Đà Nẵng hôm nay thế nào", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: thời tiết Đà Nẵng hôm nay thế nào", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: thời tiết Đà Nẵng hôm nay thế nào", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Dịch câu chào buổi sáng sang tiếng Anh", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Onis ơi, dịch câu chào buổi sáng sang tiếng Anh", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: dịch câu chào buổi sáng sang tiếng Anh", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: dịch câu chào buổi sáng sang tiếng Anh", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Kết quả trận bóng tối qua là gì", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Onis ơi, kết quả trận bóng tối qua là gì", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: kết quả trận bóng tối qua là gì", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: kết quả trận bóng tối qua là gì", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Gợi ý món ăn cho bữa tối", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Onis ơi, gợi ý món ăn cho bữa tối", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: gợi ý món ăn cho bữa tối", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: gợi ý món ăn cho bữa tối", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Bạn nghĩ gì về một cuốn sách hay", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Onis ơi, bạn nghĩ gì về một cuốn sách hay", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: bạn nghĩ gì về một cuốn sách hay", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: bạn nghĩ gì về một cuốn sách hay", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Tôi kiếm được bao nhiêu trong kỳ này", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi kiếm được bao nhiêu trong kỳ này", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi kiếm được bao nhiêu trong kỳ này", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi kiếm được bao nhiêu trong kỳ này", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi tốn bao nhiêu tiền trong kỳ này", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi tốn bao nhiêu tiền trong kỳ này", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi tốn bao nhiêu tiền trong kỳ này", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi tốn bao nhiêu tiền trong kỳ này", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tháng này nhóm nhà ở hết bao nhiêu", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tháng này nhóm nhà ở hết bao nhiêu", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tháng này nhóm nhà ở hết bao nhiêu", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tháng này nhóm nhà ở hết bao nhiêu", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Ngân sách đã thiết lập gồm những khoản nào", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, ngân sách đã thiết lập gồm những khoản nào", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: ngân sách đã thiết lập gồm những khoản nào", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: ngân sách đã thiết lập gồm những khoản nào", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Mục tiêu mua xe đã góp được bao nhiêu", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, mục tiêu mua xe đã góp được bao nhiêu", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: mục tiêu mua xe đã góp được bao nhiêu", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: mục tiêu mua xe đã góp được bao nhiêu", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tháng trước tiêu nhiều hơn tháng này không", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tháng trước tiêu nhiều hơn tháng này không", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tháng trước tiêu nhiều hơn tháng này không", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tháng trước tiêu nhiều hơn tháng này không", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Khoản nào ngốn ngân sách nhiều nhất", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, khoản nào ngốn ngân sách nhiều nhất", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: khoản nào ngốn ngân sách nhiều nhất", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: khoản nào ngốn ngân sách nhiều nhất", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Ngày đến hạn của hóa đơn định kỳ là khi nào", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, ngày đến hạn của hóa đơn định kỳ là khi nào", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: ngày đến hạn của hóa đơn định kỳ là khi nào", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: ngày đến hạn của hóa đơn định kỳ là khi nào", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Có đủ tiền để trả khoản 1 triệu hôm nay không", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, có đủ tiền để trả khoản 1 triệu hôm nay không", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: có đủ tiền để trả khoản 1 triệu hôm nay không", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: có đủ tiền để trả khoản 1 triệu hôm nay không", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Với tốc độ tiết kiệm hiện tại bao giờ đủ tiền mua xe", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, với tốc độ tiết kiệm hiện tại bao giờ đủ tiền mua xe", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: với tốc độ tiết kiệm hiện tại bao giờ đủ tiền mua xe", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: với tốc độ tiết kiệm hiện tại bao giờ đủ tiền mua xe", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Thu nhập nào được miễn thuế cá nhân", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, thu nhập nào được miễn thuế cá nhân", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: thu nhập nào được miễn thuế cá nhân", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: thu nhập nào được miễn thuế cá nhân", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Một lượng vàng hiện có giá mấy đồng", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, một lượng vàng hiện có giá mấy đồng", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: một lượng vàng hiện có giá mấy đồng", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: một lượng vàng hiện có giá mấy đồng", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Đồng won Hàn Quốc quy đổi ra VND thế nào", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, đồng won Hàn Quốc quy đổi ra VND thế nào", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: đồng won Hàn Quốc quy đổi ra VND thế nào", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: đồng won Hàn Quốc quy đổi ra VND thế nào", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Cổ phiếu ngân hàng có đáng mua không", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, cổ phiếu ngân hàng có đáng mua không", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: cổ phiếu ngân hàng có đáng mua không", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: cổ phiếu ngân hàng có đáng mua không", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Có bao nhiêu việc đã quá hạn", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, có bao nhiêu việc đã quá hạn", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: có bao nhiêu việc đã quá hạn", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: có bao nhiêu việc đã quá hạn", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Có bao nhiêu hạn chót sắp tới", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, có bao nhiêu hạn chót sắp tới", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: có bao nhiêu hạn chót sắp tới", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: có bao nhiêu hạn chót sắp tới", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Lọc việc theo mức độ ưu tiên", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, lọc việc theo mức độ ưu tiên", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: lọc việc theo mức độ ưu tiên", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: lọc việc theo mức độ ưu tiên", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi đặt những việc lặp mỗi tháng nào", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi đặt những việc lặp mỗi tháng nào", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi đặt những việc lặp mỗi tháng nào", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi đặt những việc lặp mỗi tháng nào", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xem danh sách việc của dự án mới", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xem danh sách việc của dự án mới", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xem danh sách việc của dự án mới", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xem danh sách việc của dự án mới", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xem bảng tổng hợp việc chưa xong", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xem bảng tổng hợp việc chưa xong", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xem bảng tổng hợp việc chưa xong", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xem bảng tổng hợp việc chưa xong", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Việc nào cần giải quyết trước tiên", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, việc nào cần giải quyết trước tiên", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: việc nào cần giải quyết trước tiên", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: việc nào cần giải quyết trước tiên", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Ước tính effort cho danh sách task", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, ước tính effort cho danh sách task", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: ước tính effort cho danh sách task", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: ước tính effort cho danh sách task", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xem các khoảng thời gian chưa có lịch", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xem các khoảng thời gian chưa có lịch", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xem các khoảng thời gian chưa có lịch", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xem các khoảng thời gian chưa có lịch", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Liệt kê cuộc họp trong lịch Google tuần tới", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, liệt kê cuộc họp trong lịch Google tuần tới", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: liệt kê cuộc họp trong lịch Google tuần tới", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: liệt kê cuộc họp trong lịch Google tuần tới", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Viết mail nhắc đối tác thanh toán", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, viết mail nhắc đối tác thanh toán", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: viết mail nhắc đối tác thanh toán", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: viết mail nhắc đối tác thanh toán", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tin tức công nghệ mới nhất có gì", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Onis ơi, tin tức công nghệ mới nhất có gì", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tin tức công nghệ mới nhất có gì", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tin tức công nghệ mới nhất có gì", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Các khoản thu gần đây gồm những gì", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, các khoản thu gần đây gồm những gì", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: các khoản thu gần đây gồm những gì", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: các khoản thu gần đây gồm những gì", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Chi phí đã ghi nhận là bao nhiêu", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, chi phí đã ghi nhận là bao nhiêu", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: chi phí đã ghi nhận là bao nhiêu", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: chi phí đã ghi nhận là bao nhiêu", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Chi phí theo danh mục sức khỏe là bao nhiêu", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, chi phí theo danh mục sức khỏe là bao nhiêu", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: chi phí theo danh mục sức khỏe là bao nhiêu", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: chi phí theo danh mục sức khỏe là bao nhiêu", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi đã đặt giới hạn chi tiêu bao nhiêu", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi đã đặt giới hạn chi tiêu bao nhiêu", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi đã đặt giới hạn chi tiêu bao nhiêu", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi đã đặt giới hạn chi tiêu bao nhiêu", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tổng tiến độ các quỹ tiết kiệm là gì", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tổng tiến độ các quỹ tiết kiệm là gì", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tổng tiến độ các quỹ tiết kiệm là gì", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tổng tiến độ các quỹ tiết kiệm là gì", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Biến động tiền vào tiền ra qua các kỳ thế nào", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, biến động tiền vào tiền ra qua các kỳ thế nào", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: biến động tiền vào tiền ra qua các kỳ thế nào", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: biến động tiền vào tiền ra qua các kỳ thế nào", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xếp hạng chi phí từ cao xuống thấp", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xếp hạng chi phí từ cao xuống thấp", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xếp hạng chi phí từ cao xuống thấp", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xếp hạng chi phí từ cao xuống thấp", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Cho xem các bill lặp lại của tôi", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, cho xem các bill lặp lại của tôi", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: cho xem các bill lặp lại của tôi", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: cho xem các bill lặp lại của tôi", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Thử xem tôi có thể chi 750 nghìn không", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, thử xem tôi có thể chi 750 nghìn không", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: thử xem tôi có thể chi 750 nghìn không", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: thử xem tôi có thể chi 750 nghìn không", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Dự báo quỹ dự phòng sau một năm là bao nhiêu", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, dự báo quỹ dự phòng sau một năm là bao nhiêu", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: dự báo quỹ dự phòng sau một năm là bao nhiêu", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: dự báo quỹ dự phòng sau một năm là bao nhiêu", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Biểu thuế lũy tiến áp dụng thế nào", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, biểu thuế lũy tiến áp dụng thế nào", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: biểu thuế lũy tiến áp dụng thế nào", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: biểu thuế lũy tiến áp dụng thế nào", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Giá Ethereum trên thị trường bây giờ là gì", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, giá Ethereum trên thị trường bây giờ là gì", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: giá Ethereum trên thị trường bây giờ là gì", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: giá Ethereum trên thị trường bây giờ là gì", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tỷ giá ngoại tệ cập nhật lúc này ra sao", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tỷ giá ngoại tệ cập nhật lúc này ra sao", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tỷ giá ngoại tệ cập nhật lúc này ra sao", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tỷ giá ngoại tệ cập nhật lúc này ra sao", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi nên phân bổ tiền đầu tư như thế nào", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi nên phân bổ tiền đầu tư như thế nào", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi nên phân bổ tiền đầu tư như thế nào", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi nên phân bổ tiền đầu tư như thế nào", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xem danh sách deadline bị lỡ", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xem danh sách deadline bị lỡ", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xem danh sách deadline bị lỡ", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xem danh sách deadline bị lỡ", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xem việc đến hạn cuối tuần này", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xem việc đến hạn cuối tuần này", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xem việc đến hạn cuối tuần này", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xem việc đến hạn cuối tuần này", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Có bao nhiêu việc gấp cần xử lý", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, có bao nhiêu việc gấp cần xử lý", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: có bao nhiêu việc gấp cần xử lý", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: có bao nhiêu việc gấp cần xử lý", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Công việc tái diễn hiện có ra sao", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, công việc tái diễn hiện có ra sao", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: công việc tái diễn hiện có ra sao", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: công việc tái diễn hiện có ra sao", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Những đầu việc gắn với project nào", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, những đầu việc gắn với project nào", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: những đầu việc gắn với project nào", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: những đầu việc gắn với project nào", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tóm lược tình hình nhiệm vụ gần đây", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tóm lược tình hình nhiệm vụ gần đây", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tóm lược tình hình nhiệm vụ gần đây", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tóm lược tình hình nhiệm vụ gần đây", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Phân loại công việc theo mức ưu tiên giúp tôi", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, phân loại công việc theo mức ưu tiên giúp tôi", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: phân loại công việc theo mức ưu tiên giúp tôi", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: phân loại công việc theo mức ưu tiên giúp tôi", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Mất bao lâu để hoàn tất tất cả công việc", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, mất bao lâu để hoàn tất tất cả công việc", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: mất bao lâu để hoàn tất tất cả công việc", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: mất bao lâu để hoàn tất tất cả công việc", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tìm slot rảnh trong tuần này", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tìm slot rảnh trong tuần này", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tìm slot rảnh trong tuần này", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tìm slot rảnh trong tuần này", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Đẩy deadline sang ứng dụng lịch bên ngoài", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, đẩy deadline sang ứng dụng lịch bên ngoài", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: đẩy deadline sang ứng dụng lịch bên ngoài", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: đẩy deadline sang ứng dụng lịch bên ngoài", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Chuyển nội dung task thành email rồi gửi", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, chuyển nội dung task thành email rồi gửi", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: chuyển nội dung task thành email rồi gửi", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: chuyển nội dung task thành email rồi gửi", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Giải thích vì sao bầu trời có màu xanh", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Onis ơi, giải thích vì sao bầu trời có màu xanh", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: giải thích vì sao bầu trời có màu xanh", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: giải thích vì sao bầu trời có màu xanh", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}

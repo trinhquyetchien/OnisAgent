@@ -1,0 +1,1824 @@
+{
+  "labels": 59,
+  "old_labels": 33,
+  "new_labels": 26,
+  "train_count": 2860,
+  "new_repeat": 1,
+  "old_cap": 0,
+  "synthetic_count": 421,
+  "counts_per_class_train": {
+    "task.schedule_event": 44,
+    "finance.update_budget": 41,
+    "finance.savings_goal": 108,
+    "task.reschedule": 45,
+    "task.plan_schedule": 33,
+    "finance.financial_report": 92,
+    "finance.add_expense": 220,
+    "cross.bill_due_reminder": 52,
+    "finance.pay_bill": 64,
+    "finance.get_balance": 99,
+    "finance.loan_installment_plan": 111,
+    "finance.record_debt": 60,
+    "task.delete": 37,
+    "system.greeting_summary": 33,
+    "task.create": 161,
+    "task.query_completed": 36,
+    "task.query_deadline": 42,
+    "task.cancel": 34,
+    "finance.add_income": 156,
+    "finance.budget_plan": 43,
+    "cross.plan_expense_task": 103,
+    "finance.query_transactions": 54,
+    "finance.debt_repay": 52,
+    "task.create_recurring": 53,
+    "task.query_today": 62,
+    "system.undo": 27,
+    "task.query_by_tag": 38,
+    "task.complete": 82,
+    "finance.transfer": 60,
+    "task.search": 36,
+    "finance.split_bill": 61,
+    "system.help": 30,
+    "finance.query_debt": 67,
+    "finance.query_income": 24,
+    "finance.query_expense": 24,
+    "finance.query_category_total": 24,
+    "finance.query_budget": 24,
+    "finance.query_savings_progress": 24,
+    "finance.compare_periods": 24,
+    "finance.top_expenses": 24,
+    "finance.query_recurring_bills": 24,
+    "finance.affordability_check": 24,
+    "finance.savings_projection": 24,
+    "finance.tax_question": 24,
+    "finance.market_price": 24,
+    "finance.exchange_rate": 24,
+    "finance.investment_question": 24,
+    "task.query_overdue": 24,
+    "task.query_upcoming": 24,
+    "task.query_priority": 24,
+    "task.query_recurring": 24,
+    "task.query_project": 24,
+    "task.summary": 24,
+    "task.prioritize": 24,
+    "task.estimate_workload": 24,
+    "task.find_free_time": 24,
+    "task.external_calendar": 24,
+    "task.external_email": 24,
+    "system.general_chat": 24
+  },
+  "validation": {
+    "count": 386,
+    "accuracy": 0.8860103626943006,
+    "macro_f1": 0.8113085959433125,
+    "classification_report": {
+      "cross.bill_due_reminder": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 6.0
+      },
+      "cross.plan_expense_task": {
+        "precision": 0.8125,
+        "recall": 1.0,
+        "f1-score": 0.896551724137931,
+        "support": 13.0
+      },
+      "finance.add_expense": {
+        "precision": 0.8928571428571429,
+        "recall": 0.8928571428571429,
+        "f1-score": 0.8928571428571429,
+        "support": 28.0
+      },
+      "finance.add_income": {
+        "precision": 0.9,
+        "recall": 0.9,
+        "f1-score": 0.9,
+        "support": 20.0
+      },
+      "finance.affordability_check": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1-score": 0.6666666666666666,
+        "support": 4.0
+      },
+      "finance.budget_plan": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 5.0
+      },
+      "finance.compare_periods": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "finance.debt_repay": {
+        "precision": 0.875,
+        "recall": 1.0,
+        "f1-score": 0.9333333333333333,
+        "support": 7.0
+      },
+      "finance.exchange_rate": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "finance.financial_report": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 11.0
+      },
+      "finance.get_balance": {
+        "precision": 0.9230769230769231,
+        "recall": 1.0,
+        "f1-score": 0.96,
+        "support": 12.0
+      },
+      "finance.investment_question": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 4.0
+      },
+      "finance.loan_installment_plan": {
+        "precision": 0.9333333333333333,
+        "recall": 1.0,
+        "f1-score": 0.9655172413793104,
+        "support": 14.0
+      },
+      "finance.market_price": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1-score": 0.6666666666666666,
+        "support": 4.0
+      },
+      "finance.pay_bill": {
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1-score": 0.8888888888888888,
+        "support": 8.0
+      },
+      "finance.query_budget": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1-score": 0.8571428571428571,
+        "support": 4.0
+      },
+      "finance.query_category_total": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1-score": 0.6666666666666666,
+        "support": 4.0
+      },
+      "finance.query_debt": {
+        "precision": 1.0,
+        "recall": 0.875,
+        "f1-score": 0.9333333333333333,
+        "support": 8.0
+      },
+      "finance.query_expense": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 4.0
+      },
+      "finance.query_income": {
+        "precision": 0.2857142857142857,
+        "recall": 0.5,
+        "f1-score": 0.36363636363636365,
+        "support": 4.0
+      },
+      "finance.query_recurring_bills": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "finance.query_savings_progress": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "finance.query_transactions": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 7.0
+      },
+      "finance.record_debt": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 8.0
+      },
+      "finance.savings_goal": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 13.0
+      },
+      "finance.savings_projection": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 4.0
+      },
+      "finance.split_bill": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 8.0
+      },
+      "finance.tax_question": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "finance.top_expenses": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1-score": 0.6666666666666666,
+        "support": 4.0
+      },
+      "finance.transfer": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 8.0
+      },
+      "finance.update_budget": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 5.0
+      },
+      "system.general_chat": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 4.0
+      },
+      "system.greeting_summary": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "system.help": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1-score": 0.8571428571428571,
+        "support": 4.0
+      },
+      "system.undo": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "task.cancel": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "task.complete": {
+        "precision": 0.9090909090909091,
+        "recall": 1.0,
+        "f1-score": 0.9523809523809523,
+        "support": 10.0
+      },
+      "task.create": {
+        "precision": 1.0,
+        "recall": 0.95,
+        "f1-score": 0.9743589743589743,
+        "support": 20.0
+      },
+      "task.create_recurring": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 7.0
+      },
+      "task.delete": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 5.0
+      },
+      "task.estimate_workload": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 4.0
+      },
+      "task.external_calendar": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "task.external_email": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "task.find_free_time": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "task.plan_schedule": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "task.prioritize": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1-score": 0.6666666666666666,
+        "support": 4.0
+      },
+      "task.query_by_tag": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1-score": 0.8888888888888888,
+        "support": 5.0
+      },
+      "task.query_completed": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1-score": 0.6666666666666666,
+        "support": 4.0
+      },
+      "task.query_deadline": {
+        "precision": 0.5555555555555556,
+        "recall": 1.0,
+        "f1-score": 0.7142857142857143,
+        "support": 5.0
+      },
+      "task.query_overdue": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "task.query_priority": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 4.0
+      },
+      "task.query_project": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "task.query_recurring": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "task.query_today": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 8.0
+      },
+      "task.query_upcoming": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 4.0
+      },
+      "task.reschedule": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 6.0
+      },
+      "task.schedule_event": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 6.0
+      },
+      "task.search": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 5.0
+      },
+      "task.summary": {
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1-score": 0.8888888888888888,
+        "support": 4.0
+      },
+      "accuracy": 0.8860103626943006,
+      "macro avg": {
+        "precision": 0.8082564093157314,
+        "recall": 0.837590799031477,
+        "f1-score": 0.8113085959433125,
+        "support": 386.0
+      },
+      "weighted avg": {
+        "precision": 0.858659672940761,
+        "recall": 0.8860103626943006,
+        "f1-score": 0.86450163419254,
+        "support": 386.0
+      }
+    },
+    "old_count": 282,
+    "old_accuracy": 0.9609929078014184,
+    "new_count": 104,
+    "new_accuracy": 0.6826923076923077,
+    "errors": [
+      {
+        "text": "ông nội mừng tuổi 500 nghìn",
+        "expected": "finance.add_income",
+        "predicted": "finance.add_expense"
+      },
+      {
+        "text": "Những công việc nào đã được đánh dấu hoàn tất hôm nay?",
+        "expected": "task.query_completed",
+        "predicted": "task.complete"
+      },
+      {
+        "text": "Thống kê số lượng công việc đã hoàn thành tháng này",
+        "expected": "task.query_completed",
+        "predicted": "task.estimate_workload"
+      },
+      {
+        "text": "Lọc các đầu việc của kỳ thi học kỳ 1",
+        "expected": "task.query_by_tag",
+        "predicted": "task.summary"
+      },
+      {
+        "text": "đóng tiền rác với vệ sinh tháng này 70 nghìn",
+        "expected": "finance.add_expense",
+        "predicted": "finance.pay_bill"
+      },
+      {
+        "text": "anh Tuấn trả nợ 1tr5",
+        "expected": "finance.add_income",
+        "predicted": "finance.debt_repay"
+      },
+      {
+        "text": "nhắc tui nạp tiền điện thoại vào ngày 1 hàng tháng",
+        "expected": "task.create",
+        "predicted": "finance.add_expense"
+      },
+      {
+        "text": "đăng ký gói Netflix tháng này 260k",
+        "expected": "finance.add_expense",
+        "predicted": "finance.query_income"
+      },
+      {
+        "text": "Trợ lý có tính được tiền lãi vay ngân hàng và lịch trả nợ không?",
+        "expected": "system.help",
+        "predicted": "finance.loan_installment_plan"
+      },
+      {
+        "text": "đóng tiền điện tháng này 850k",
+        "expected": "finance.add_expense",
+        "predicted": "finance.pay_bill"
+      },
+      {
+        "text": "tổng dư nợ hiện tại của tôi",
+        "expected": "finance.query_debt",
+        "predicted": "finance.get_balance"
+      },
+      {
+        "text": "Tôi kiếm được bao nhiêu trong kỳ này",
+        "expected": "finance.query_income",
+        "predicted": "finance.add_income"
+      },
+      {
+        "text": "Onis ơi, tôi kiếm được bao nhiêu trong kỳ này",
+        "expected": "finance.query_income",
+        "predicted": "finance.add_income"
+      },
+      {
+        "text": "Tôi tốn bao nhiêu tiền trong kỳ này",
+        "expected": "finance.query_expense",
+        "predicted": "finance.query_income"
+      },
+      {
+        "text": "Onis ơi, tôi tốn bao nhiêu tiền trong kỳ này",
+        "expected": "finance.query_expense",
+        "predicted": "finance.query_income"
+      },
+      {
+        "text": "Bạn giúp mình: tôi tốn bao nhiêu tiền trong kỳ này",
+        "expected": "finance.query_expense",
+        "predicted": "finance.query_income"
+      },
+      {
+        "text": "Làm ơn cho biết: tôi tốn bao nhiêu tiền trong kỳ này",
+        "expected": "finance.query_expense",
+        "predicted": "finance.query_income"
+      },
+      {
+        "text": "Tháng này nhóm nhà ở hết bao nhiêu",
+        "expected": "finance.query_category_total",
+        "predicted": "finance.add_expense"
+      },
+      {
+        "text": "Onis ơi, tháng này nhóm nhà ở hết bao nhiêu",
+        "expected": "finance.query_category_total",
+        "predicted": "finance.query_expense"
+      },
+      {
+        "text": "Ngân sách đã thiết lập gồm những khoản nào",
+        "expected": "finance.query_budget",
+        "predicted": "finance.query_expense"
+      },
+      {
+        "text": "Với tốc độ tiết kiệm hiện tại bao giờ đủ tiền mua xe",
+        "expected": "finance.savings_projection",
+        "predicted": "finance.affordability_check"
+      },
+      {
+        "text": "Onis ơi, với tốc độ tiết kiệm hiện tại bao giờ đủ tiền mua xe",
+        "expected": "finance.savings_projection",
+        "predicted": "finance.affordability_check"
+      },
+      {
+        "text": "Bạn giúp mình: với tốc độ tiết kiệm hiện tại bao giờ đủ tiền mua xe",
+        "expected": "finance.savings_projection",
+        "predicted": "finance.affordability_check"
+      },
+      {
+        "text": "Làm ơn cho biết: với tốc độ tiết kiệm hiện tại bao giờ đủ tiền mua xe",
+        "expected": "finance.savings_projection",
+        "predicted": "finance.affordability_check"
+      },
+      {
+        "text": "Cổ phiếu ngân hàng có đáng mua không",
+        "expected": "finance.investment_question",
+        "predicted": "finance.market_price"
+      },
+      {
+        "text": "Onis ơi, cổ phiếu ngân hàng có đáng mua không",
+        "expected": "finance.investment_question",
+        "predicted": "finance.market_price"
+      },
+      {
+        "text": "Bạn giúp mình: cổ phiếu ngân hàng có đáng mua không",
+        "expected": "finance.investment_question",
+        "predicted": "finance.market_price"
+      },
+      {
+        "text": "Làm ơn cho biết: cổ phiếu ngân hàng có đáng mua không",
+        "expected": "finance.investment_question",
+        "predicted": "finance.market_price"
+      },
+      {
+        "text": "Có bao nhiêu hạn chót sắp tới",
+        "expected": "task.query_upcoming",
+        "predicted": "task.query_deadline"
+      },
+      {
+        "text": "Onis ơi, có bao nhiêu hạn chót sắp tới",
+        "expected": "task.query_upcoming",
+        "predicted": "task.query_deadline"
+      },
+      {
+        "text": "Bạn giúp mình: có bao nhiêu hạn chót sắp tới",
+        "expected": "task.query_upcoming",
+        "predicted": "task.query_deadline"
+      },
+      {
+        "text": "Làm ơn cho biết: có bao nhiêu hạn chót sắp tới",
+        "expected": "task.query_upcoming",
+        "predicted": "task.query_deadline"
+      },
+      {
+        "text": "Lọc việc theo mức độ ưu tiên",
+        "expected": "task.query_priority",
+        "predicted": "task.prioritize"
+      },
+      {
+        "text": "Onis ơi, lọc việc theo mức độ ưu tiên",
+        "expected": "task.query_priority",
+        "predicted": "task.prioritize"
+      },
+      {
+        "text": "Bạn giúp mình: lọc việc theo mức độ ưu tiên",
+        "expected": "task.query_priority",
+        "predicted": "task.prioritize"
+      },
+      {
+        "text": "Làm ơn cho biết: lọc việc theo mức độ ưu tiên",
+        "expected": "task.query_priority",
+        "predicted": "task.prioritize"
+      },
+      {
+        "text": "Ước tính effort cho danh sách task",
+        "expected": "task.estimate_workload",
+        "predicted": "cross.plan_expense_task"
+      },
+      {
+        "text": "Onis ơi, ước tính effort cho danh sách task",
+        "expected": "task.estimate_workload",
+        "predicted": "cross.plan_expense_task"
+      },
+      {
+        "text": "Bạn giúp mình: ước tính effort cho danh sách task",
+        "expected": "task.estimate_workload",
+        "predicted": "finance.savings_projection"
+      },
+      {
+        "text": "Làm ơn cho biết: ước tính effort cho danh sách task",
+        "expected": "task.estimate_workload",
+        "predicted": "cross.plan_expense_task"
+      },
+      {
+        "text": "Tin tức công nghệ mới nhất có gì",
+        "expected": "system.general_chat",
+        "predicted": "finance.top_expenses"
+      },
+      {
+        "text": "Onis ơi, tin tức công nghệ mới nhất có gì",
+        "expected": "system.general_chat",
+        "predicted": "finance.top_expenses"
+      },
+      {
+        "text": "Bạn giúp mình: tin tức công nghệ mới nhất có gì",
+        "expected": "system.general_chat",
+        "predicted": "finance.top_expenses"
+      },
+      {
+        "text": "Làm ơn cho biết: tin tức công nghệ mới nhất có gì",
+        "expected": "system.general_chat",
+        "predicted": "finance.top_expenses"
+      }
+    ]
+  },
+  "test": {
+    "count": 386,
+    "accuracy": 0.8212435233160622,
+    "macro_f1": 0.7027546848592953,
+    "classification_report": {
+      "cross.bill_due_reminder": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 6.0
+      },
+      "cross.plan_expense_task": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 13.0
+      },
+      "finance.add_expense": {
+        "precision": 0.9642857142857143,
+        "recall": 0.9642857142857143,
+        "f1-score": 0.9642857142857143,
+        "support": 28.0
+      },
+      "finance.add_income": {
+        "precision": 0.9523809523809523,
+        "recall": 1.0,
+        "f1-score": 0.975609756097561,
+        "support": 20.0
+      },
+      "finance.affordability_check": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 4.0
+      },
+      "finance.budget_plan": {
+        "precision": 0.5555555555555556,
+        "recall": 1.0,
+        "f1-score": 0.7142857142857143,
+        "support": 5.0
+      },
+      "finance.compare_periods": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 4.0
+      },
+      "finance.debt_repay": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 7.0
+      },
+      "finance.exchange_rate": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1-score": 0.8571428571428571,
+        "support": 4.0
+      },
+      "finance.financial_report": {
+        "precision": 0.6666666666666666,
+        "recall": 0.9090909090909091,
+        "f1-score": 0.7692307692307693,
+        "support": 11.0
+      },
+      "finance.get_balance": {
+        "precision": 0.9230769230769231,
+        "recall": 1.0,
+        "f1-score": 0.96,
+        "support": 12.0
+      },
+      "finance.investment_question": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 4.0
+      },
+      "finance.loan_installment_plan": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 14.0
+      },
+      "finance.market_price": {
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1-score": 0.8888888888888888,
+        "support": 4.0
+      },
+      "finance.pay_bill": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 8.0
+      },
+      "finance.query_budget": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 4.0
+      },
+      "finance.query_category_total": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1-score": 0.8571428571428571,
+        "support": 4.0
+      },
+      "finance.query_debt": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 8.0
+      },
+      "finance.query_expense": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 4.0
+      },
+      "finance.query_income": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 4.0
+      },
+      "finance.query_recurring_bills": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 4.0
+      },
+      "finance.query_savings_progress": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "f1-score": 0.5,
+        "support": 4.0
+      },
+      "finance.query_transactions": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 7.0
+      },
+      "finance.record_debt": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 8.0
+      },
+      "finance.savings_goal": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 13.0
+      },
+      "finance.savings_projection": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 4.0
+      },
+      "finance.split_bill": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 8.0
+      },
+      "finance.tax_question": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 4.0
+      },
+      "finance.top_expenses": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 4.0
+      },
+      "finance.transfer": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 8.0
+      },
+      "finance.update_budget": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 5.0
+      },
+      "system.general_chat": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1-score": 0.6666666666666666,
+        "support": 4.0
+      },
+      "system.greeting_summary": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "system.help": {
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1-score": 0.8888888888888888,
+        "support": 4.0
+      },
+      "system.undo": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1-score": 0.8571428571428571,
+        "support": 4.0
+      },
+      "task.cancel": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "task.complete": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 10.0
+      },
+      "task.create": {
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1-score": 0.9473684210526315,
+        "support": 20.0
+      },
+      "task.create_recurring": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 7.0
+      },
+      "task.delete": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 5.0
+      },
+      "task.estimate_workload": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 4.0
+      },
+      "task.external_calendar": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "task.external_email": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "task.find_free_time": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1-score": 0.8,
+        "support": 4.0
+      },
+      "task.plan_schedule": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "task.prioritize": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "task.query_by_tag": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1-score": 0.8888888888888888,
+        "support": 5.0
+      },
+      "task.query_completed": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1-score": 0.8571428571428571,
+        "support": 4.0
+      },
+      "task.query_deadline": {
+        "precision": 0.5555555555555556,
+        "recall": 1.0,
+        "f1-score": 0.7142857142857143,
+        "support": 5.0
+      },
+      "task.query_overdue": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 4.0
+      },
+      "task.query_priority": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 4.0
+      },
+      "task.query_project": {
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1-score": 0.8888888888888888,
+        "support": 4.0
+      },
+      "task.query_recurring": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 4.0
+      },
+      "task.query_today": {
+        "precision": 0.8571428571428571,
+        "recall": 0.75,
+        "f1-score": 0.8,
+        "support": 8.0
+      },
+      "task.query_upcoming": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "task.reschedule": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 6.0
+      },
+      "task.schedule_event": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 6.0
+      },
+      "task.search": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 5.0
+      },
+      "task.summary": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1-score": 0.6666666666666666,
+        "support": 4.0
+      },
+      "accuracy": 0.8212435233160622,
+      "macro avg": {
+        "precision": 0.7012654953332919,
+        "recall": 0.7258199427690954,
+        "f1-score": 0.7027546848592953,
+        "support": 386.0
+      },
+      "weighted avg": {
+        "precision": 0.801737238006668,
+        "recall": 0.8212435233160622,
+        "f1-score": 0.8039966044200249,
+        "support": 386.0
+      }
+    },
+    "old_count": 282,
+    "old_accuracy": 0.9680851063829787,
+    "new_count": 104,
+    "new_accuracy": 0.4230769230769231,
+    "errors": [
+      {
+        "text": "ngày 20 tháng này phải nộp thuế thu nhập cá nhân, tạo nhắc nhở giúp mình",
+        "expected": "task.create",
+        "predicted": "finance.tax_question"
+      },
+      {
+        "text": "chi 3.2 triệu đóng bảo hiểm nhân thọ",
+        "expected": "finance.add_expense",
+        "predicted": "finance.add_income"
+      },
+      {
+        "text": "Xem toàn bộ việc của dự án tốt nghiệp VKU",
+        "expected": "task.query_by_tag",
+        "predicted": "task.query_project"
+      },
+      {
+        "text": "cuối tuần này tôi có lịch gì không",
+        "expected": "task.query_today",
+        "predicted": "task.query_recurring"
+      },
+      {
+        "text": "Hủy bỏ hành động gần nhất trên hệ thống",
+        "expected": "system.undo",
+        "predicted": "system.help"
+      },
+      {
+        "text": "ghi task đăng ký thi bằng lái, hạn ngày 28",
+        "expected": "task.create",
+        "predicted": "finance.add_expense"
+      },
+      {
+        "text": "còn task nào trễ hạn không",
+        "expected": "task.query_today",
+        "predicted": "task.query_overdue"
+      },
+      {
+        "text": "So sánh chi tiêu tháng này với tháng trước tăng giảm sao",
+        "expected": "finance.financial_report",
+        "predicted": "finance.compare_periods"
+      },
+      {
+        "text": "Liệt kê các việc đã hoàn tất ngày hôm qua",
+        "expected": "task.query_completed",
+        "predicted": "task.query_today"
+      },
+      {
+        "text": "Các khoản thu gần đây gồm những gì",
+        "expected": "finance.query_income",
+        "predicted": "finance.query_expense"
+      },
+      {
+        "text": "Onis ơi, các khoản thu gần đây gồm những gì",
+        "expected": "finance.query_income",
+        "predicted": "finance.query_expense"
+      },
+      {
+        "text": "Bạn giúp mình: các khoản thu gần đây gồm những gì",
+        "expected": "finance.query_income",
+        "predicted": "finance.query_expense"
+      },
+      {
+        "text": "Làm ơn cho biết: các khoản thu gần đây gồm những gì",
+        "expected": "finance.query_income",
+        "predicted": "finance.query_expense"
+      },
+      {
+        "text": "Chi phí đã ghi nhận là bao nhiêu",
+        "expected": "finance.query_expense",
+        "predicted": "finance.query_income"
+      },
+      {
+        "text": "Onis ơi, chi phí đã ghi nhận là bao nhiêu",
+        "expected": "finance.query_expense",
+        "predicted": "finance.query_income"
+      },
+      {
+        "text": "Bạn giúp mình: chi phí đã ghi nhận là bao nhiêu",
+        "expected": "finance.query_expense",
+        "predicted": "finance.query_income"
+      },
+      {
+        "text": "Làm ơn cho biết: chi phí đã ghi nhận là bao nhiêu",
+        "expected": "finance.query_expense",
+        "predicted": "finance.query_income"
+      },
+      {
+        "text": "Chi phí theo danh mục sức khỏe là bao nhiêu",
+        "expected": "finance.query_category_total",
+        "predicted": "system.general_chat"
+      },
+      {
+        "text": "Tôi đã đặt giới hạn chi tiêu bao nhiêu",
+        "expected": "finance.query_budget",
+        "predicted": "finance.budget_plan"
+      },
+      {
+        "text": "Onis ơi, tôi đã đặt giới hạn chi tiêu bao nhiêu",
+        "expected": "finance.query_budget",
+        "predicted": "finance.budget_plan"
+      },
+      {
+        "text": "Bạn giúp mình: tôi đã đặt giới hạn chi tiêu bao nhiêu",
+        "expected": "finance.query_budget",
+        "predicted": "finance.budget_plan"
+      },
+      {
+        "text": "Làm ơn cho biết: tôi đã đặt giới hạn chi tiêu bao nhiêu",
+        "expected": "finance.query_budget",
+        "predicted": "finance.budget_plan"
+      },
+      {
+        "text": "Biến động tiền vào tiền ra qua các kỳ thế nào",
+        "expected": "finance.compare_periods",
+        "predicted": "finance.query_income"
+      },
+      {
+        "text": "Onis ơi, biến động tiền vào tiền ra qua các kỳ thế nào",
+        "expected": "finance.compare_periods",
+        "predicted": "finance.query_income"
+      },
+      {
+        "text": "Bạn giúp mình: biến động tiền vào tiền ra qua các kỳ thế nào",
+        "expected": "finance.compare_periods",
+        "predicted": "finance.query_income"
+      },
+      {
+        "text": "Làm ơn cho biết: biến động tiền vào tiền ra qua các kỳ thế nào",
+        "expected": "finance.compare_periods",
+        "predicted": "finance.query_income"
+      },
+      {
+        "text": "Xếp hạng chi phí từ cao xuống thấp",
+        "expected": "finance.top_expenses",
+        "predicted": "task.query_priority"
+      },
+      {
+        "text": "Onis ơi, xếp hạng chi phí từ cao xuống thấp",
+        "expected": "finance.top_expenses",
+        "predicted": "task.query_priority"
+      },
+      {
+        "text": "Bạn giúp mình: xếp hạng chi phí từ cao xuống thấp",
+        "expected": "finance.top_expenses",
+        "predicted": "task.query_priority"
+      },
+      {
+        "text": "Làm ơn cho biết: xếp hạng chi phí từ cao xuống thấp",
+        "expected": "finance.top_expenses",
+        "predicted": "task.query_priority"
+      },
+      {
+        "text": "Cho xem các bill lặp lại của tôi",
+        "expected": "finance.query_recurring_bills",
+        "predicted": "task.query_recurring"
+      },
+      {
+        "text": "Onis ơi, cho xem các bill lặp lại của tôi",
+        "expected": "finance.query_recurring_bills",
+        "predicted": "task.query_recurring"
+      },
+      {
+        "text": "Bạn giúp mình: cho xem các bill lặp lại của tôi",
+        "expected": "finance.query_recurring_bills",
+        "predicted": "task.query_recurring"
+      },
+      {
+        "text": "Làm ơn cho biết: cho xem các bill lặp lại của tôi",
+        "expected": "finance.query_recurring_bills",
+        "predicted": "task.query_recurring"
+      },
+      {
+        "text": "Thử xem tôi có thể chi 750 nghìn không",
+        "expected": "finance.affordability_check",
+        "predicted": "task.find_free_time"
+      },
+      {
+        "text": "Onis ơi, thử xem tôi có thể chi 750 nghìn không",
+        "expected": "finance.affordability_check",
+        "predicted": "task.find_free_time"
+      },
+      {
+        "text": "Bạn giúp mình: thử xem tôi có thể chi 750 nghìn không",
+        "expected": "finance.affordability_check",
+        "predicted": "system.general_chat"
+      },
+      {
+        "text": "Làm ơn cho biết: thử xem tôi có thể chi 750 nghìn không",
+        "expected": "finance.affordability_check",
+        "predicted": "system.general_chat"
+      },
+      {
+        "text": "Dự báo quỹ dự phòng sau một năm là bao nhiêu",
+        "expected": "finance.savings_projection",
+        "predicted": "finance.query_savings_progress"
+      },
+      {
+        "text": "Onis ơi, dự báo quỹ dự phòng sau một năm là bao nhiêu",
+        "expected": "finance.savings_projection",
+        "predicted": "finance.query_savings_progress"
+      },
+      {
+        "text": "Bạn giúp mình: dự báo quỹ dự phòng sau một năm là bao nhiêu",
+        "expected": "finance.savings_projection",
+        "predicted": "finance.query_savings_progress"
+      },
+      {
+        "text": "Làm ơn cho biết: dự báo quỹ dự phòng sau một năm là bao nhiêu",
+        "expected": "finance.savings_projection",
+        "predicted": "finance.query_savings_progress"
+      },
+      {
+        "text": "Biểu thuế lũy tiến áp dụng thế nào",
+        "expected": "finance.tax_question",
+        "predicted": "finance.query_savings_progress"
+      },
+      {
+        "text": "Onis ơi, biểu thuế lũy tiến áp dụng thế nào",
+        "expected": "finance.tax_question",
+        "predicted": "finance.query_savings_progress"
+      },
+      {
+        "text": "Bạn giúp mình: biểu thuế lũy tiến áp dụng thế nào",
+        "expected": "finance.tax_question",
+        "predicted": "finance.query_savings_progress"
+      },
+      {
+        "text": "Làm ơn cho biết: biểu thuế lũy tiến áp dụng thế nào",
+        "expected": "finance.tax_question",
+        "predicted": "finance.query_savings_progress"
+      },
+      {
+        "text": "Tỷ giá ngoại tệ cập nhật lúc này ra sao",
+        "expected": "finance.exchange_rate",
+        "predicted": "finance.market_price"
+      },
+      {
+        "text": "Tôi nên phân bổ tiền đầu tư như thế nào",
+        "expected": "finance.investment_question",
+        "predicted": "finance.financial_report"
+      },
+      {
+        "text": "Onis ơi, tôi nên phân bổ tiền đầu tư như thế nào",
+        "expected": "finance.investment_question",
+        "predicted": "finance.financial_report"
+      },
+      {
+        "text": "Bạn giúp mình: tôi nên phân bổ tiền đầu tư như thế nào",
+        "expected": "finance.investment_question",
+        "predicted": "finance.financial_report"
+      },
+      {
+        "text": "Làm ơn cho biết: tôi nên phân bổ tiền đầu tư như thế nào",
+        "expected": "finance.investment_question",
+        "predicted": "finance.financial_report"
+      },
+      {
+        "text": "Xem danh sách deadline bị lỡ",
+        "expected": "task.query_overdue",
+        "predicted": "task.query_deadline"
+      },
+      {
+        "text": "Onis ơi, xem danh sách deadline bị lỡ",
+        "expected": "task.query_overdue",
+        "predicted": "task.query_deadline"
+      },
+      {
+        "text": "Bạn giúp mình: xem danh sách deadline bị lỡ",
+        "expected": "task.query_overdue",
+        "predicted": "task.query_deadline"
+      },
+      {
+        "text": "Làm ơn cho biết: xem danh sách deadline bị lỡ",
+        "expected": "task.query_overdue",
+        "predicted": "task.query_deadline"
+      },
+      {
+        "text": "Có bao nhiêu việc gấp cần xử lý",
+        "expected": "task.query_priority",
+        "predicted": "finance.savings_projection"
+      },
+      {
+        "text": "Onis ơi, có bao nhiêu việc gấp cần xử lý",
+        "expected": "task.query_priority",
+        "predicted": "task.estimate_workload"
+      },
+      {
+        "text": "Bạn giúp mình: có bao nhiêu việc gấp cần xử lý",
+        "expected": "task.query_priority",
+        "predicted": "task.estimate_workload"
+      },
+      {
+        "text": "Làm ơn cho biết: có bao nhiêu việc gấp cần xử lý",
+        "expected": "task.query_priority",
+        "predicted": "task.estimate_workload"
+      },
+      {
+        "text": "Công việc tái diễn hiện có ra sao",
+        "expected": "task.query_recurring",
+        "predicted": "finance.get_balance"
+      },
+      {
+        "text": "Onis ơi, công việc tái diễn hiện có ra sao",
+        "expected": "task.query_recurring",
+        "predicted": "task.query_overdue"
+      },
+      {
+        "text": "Bạn giúp mình: công việc tái diễn hiện có ra sao",
+        "expected": "task.query_recurring",
+        "predicted": "task.query_overdue"
+      },
+      {
+        "text": "Làm ơn cho biết: công việc tái diễn hiện có ra sao",
+        "expected": "task.query_recurring",
+        "predicted": "task.query_overdue"
+      },
+      {
+        "text": "Tóm lược tình hình nhiệm vụ gần đây",
+        "expected": "task.summary",
+        "predicted": "finance.financial_report"
+      },
+      {
+        "text": "Bạn giúp mình: tóm lược tình hình nhiệm vụ gần đây",
+        "expected": "task.summary",
+        "predicted": "system.general_chat"
+      },
+      {
+        "text": "Mất bao lâu để hoàn tất tất cả công việc",
+        "expected": "task.estimate_workload",
+        "predicted": "finance.savings_projection"
+      },
+      {
+        "text": "Onis ơi, mất bao lâu để hoàn tất tất cả công việc",
+        "expected": "task.estimate_workload",
+        "predicted": "finance.savings_projection"
+      },
+      {
+        "text": "Bạn giúp mình: mất bao lâu để hoàn tất tất cả công việc",
+        "expected": "task.estimate_workload",
+        "predicted": "finance.savings_projection"
+      },
+      {
+        "text": "Làm ơn cho biết: mất bao lâu để hoàn tất tất cả công việc",
+        "expected": "task.estimate_workload",
+        "predicted": "finance.savings_projection"
+      }
+    ]
+  },
+  "external_legacy": {
+    "count": 185,
+    "accuracy": 0.8216216216216217,
+    "macro_f1": 0.688940341723536,
+    "classification_report": {
+      "cross.bill_due_reminder": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 3.0
+      },
+      "cross.plan_expense_task": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 3.0
+      },
+      "finance.add_expense": {
+        "precision": 0.6756756756756757,
+        "recall": 1.0,
+        "f1-score": 0.8064516129032258,
+        "support": 25.0
+      },
+      "finance.add_income": {
+        "precision": 0.7894736842105263,
+        "recall": 1.0,
+        "f1-score": 0.8823529411764706,
+        "support": 15.0
+      },
+      "finance.affordability_check": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "finance.budget_plan": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1-score": 0.8888888888888888,
+        "support": 5.0
+      },
+      "finance.debt_repay": {
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1-score": 0.4,
+        "support": 8.0
+      },
+      "finance.financial_report": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1-score": 0.8,
+        "support": 4.0
+      },
+      "finance.get_balance": {
+        "precision": 0.8888888888888888,
+        "recall": 0.8,
+        "f1-score": 0.8421052631578947,
+        "support": 10.0
+      },
+      "finance.loan_installment_plan": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "finance.pay_bill": {
+        "precision": 1.0,
+        "recall": 0.42857142857142855,
+        "f1-score": 0.6,
+        "support": 7.0
+      },
+      "finance.query_category_total": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "finance.query_debt": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "finance.query_expense": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "finance.query_income": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "finance.query_transactions": {
+        "precision": 1.0,
+        "recall": 0.16666666666666666,
+        "f1-score": 0.2857142857142857,
+        "support": 6.0
+      },
+      "finance.record_debt": {
+        "precision": 0.8,
+        "recall": 0.5,
+        "f1-score": 0.6153846153846154,
+        "support": 8.0
+      },
+      "finance.savings_goal": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "finance.split_bill": {
+        "precision": 1.0,
+        "recall": 0.8571428571428571,
+        "f1-score": 0.9230769230769231,
+        "support": 7.0
+      },
+      "finance.transfer": {
+        "precision": 1.0,
+        "recall": 0.625,
+        "f1-score": 0.7692307692307693,
+        "support": 8.0
+      },
+      "finance.update_budget": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 3.0
+      },
+      "system.greeting_summary": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 3.0
+      },
+      "system.help": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 3.0
+      },
+      "system.undo": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 3.0
+      },
+      "task.cancel": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 3.0
+      },
+      "task.complete": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "task.create": {
+        "precision": 0.7777777777777778,
+        "recall": 1.0,
+        "f1-score": 0.875,
+        "support": 7.0
+      },
+      "task.create_recurring": {
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1-score": 0.75,
+        "support": 5.0
+      },
+      "task.delete": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 3.0
+      },
+      "task.plan_schedule": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1-score": 0.8571428571428571,
+        "support": 4.0
+      },
+      "task.prioritize": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "task.query_by_tag": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1-score": 0.8888888888888888,
+        "support": 5.0
+      },
+      "task.query_completed": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1-score": 0.8571428571428571,
+        "support": 4.0
+      },
+      "task.query_deadline": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 5.0
+      },
+      "task.query_project": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "task.query_today": {
+        "precision": 0.8333333333333334,
+        "recall": 1.0,
+        "f1-score": 0.9090909090909091,
+        "support": 5.0
+      },
+      "task.reschedule": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1-score": 0.8571428571428571,
+        "support": 4.0
+      },
+      "task.schedule_event": {
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1-score": 0.75,
+        "support": 4.0
+      },
+      "task.search": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 3.0
+      },
+      "task.summary": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "accuracy": 0.8216216216216217,
+      "macro avg": {
+        "precision": 0.7545454006638217,
+        "recall": 0.6706845238095238,
+        "f1-score": 0.688940341723536,
+        "support": 185.0
+      },
+      "weighted avg": {
+        "precision": 0.8989225071444132,
+        "recall": 0.8216216216216217,
+        "f1-score": 0.8230564434843872,
+        "support": 185.0
+      }
+    },
+    "old_count": 185,
+    "old_accuracy": 0.8216216216216217,
+    "errors": [
+      {
+        "text": "Ví Momo hiện tại có còn đủ tiền mua đồ không?",
+        "expected": "finance.get_balance",
+        "predicted": "finance.affordability_check"
+      },
+      {
+        "text": "Tài chính cá nhân của tôi hôm nay thế nào?",
+        "expected": "finance.get_balance",
+        "predicted": "finance.financial_report"
+      },
+      {
+        "text": "Chuyển 500k từ tài khoản Vietcombank qua ví Momo giúp mình",
+        "expected": "finance.transfer",
+        "predicted": "finance.get_balance"
+      },
+      {
+        "text": "Rút 1 triệu tiền mặt từ cây ATM về bỏ bóp",
+        "expected": "finance.transfer",
+        "predicted": "finance.add_income"
+      },
+      {
+        "text": "Chuyển 3 củ từ tài khoản lương sang tài khoản tiết kiệm",
+        "expected": "finance.transfer",
+        "predicted": "finance.add_income"
+      },
+      {
+        "text": "Ghi nợ con bé Phương 120k tiền mua hộ trà sữa",
+        "expected": "finance.record_debt",
+        "predicted": "finance.add_expense"
+      },
+      {
+        "text": "Vừa vay anh Tuấn đồng nghiệp 1 triệu đóng phạt",
+        "expected": "finance.record_debt",
+        "predicted": "finance.add_income"
+      },
+      {
+        "text": "Vay chị gái 5 triệu mua máy giặt",
+        "expected": "finance.record_debt",
+        "predicted": "finance.add_expense"
+      },
+      {
+        "text": "Ghi sổ nợ anh Hoàng 450k tiền vé máy bay",
+        "expected": "finance.record_debt",
+        "predicted": "finance.query_debt"
+      },
+      {
+        "text": "Thằng Nam vừa chuyển trả 300k tiền nợ ăn trưa",
+        "expected": "finance.debt_repay",
+        "predicted": "finance.record_debt"
+      },
+      {
+        "text": "Đã bắn khoản 120k trả tiền trà sữa cho Phương",
+        "expected": "finance.debt_repay",
+        "predicted": "finance.add_expense"
+      },
+      {
+        "text": "Vừa trả nợ 1 triệu cho anh Tuấn đồng nghiệp",
+        "expected": "finance.debt_repay",
+        "predicted": "finance.add_income"
+      },
+      {
+        "text": "Huy gửi trả 50k tiền xăng xe qua Momo rồi",
+        "expected": "finance.debt_repay",
+        "predicted": "finance.add_expense"
+      },
+      {
+        "text": "Vừa gửi trả nợ chị gái 5 củ qua chuyển khoản",
+        "expected": "finance.debt_repay",
+        "predicted": "finance.add_expense"
+      },
+      {
+        "text": "Thanh toán dứt điểm 450k tiền vé máy bay cho anh Hoàng",
+        "expected": "finance.debt_repay",
+        "predicted": "finance.add_expense"
+      },
+      {
+        "text": "Tiền GrabCar đi chung 120k chia 3",
+        "expected": "finance.split_bill",
+        "predicted": "finance.add_expense"
+      },
+      {
+        "text": "Vừa thanh toán tiền phòng trọ 3 triệu 5 cho chủ nhà",
+        "expected": "finance.pay_bill",
+        "predicted": "finance.add_expense"
+      },
+      {
+        "text": "Đóng tiền nước sinh hoạt 95 nghìn",
+        "expected": "finance.pay_bill",
+        "predicted": "finance.add_expense"
+      },
+      {
+        "text": "Thanh toán tiền rác và dịch vụ chung cư 250k",
+        "expected": "finance.pay_bill",
+        "predicted": "finance.add_expense"
+      },
+      {
+        "text": "Nộp tiền gửi xe máy tháng này 120 ngàn",
+        "expected": "finance.pay_bill",
+        "predicted": "finance.add_expense"
+      },
+      {
+        "text": "Tuần này tôi đã tiêu bao nhiêu tiền cho ăn uống?",
+        "expected": "finance.query_transactions",
+        "predicted": "finance.query_category_total"
+      },
+      {
+        "text": "Hôm qua tôi đã tiêu những khoản nào?",
+        "expected": "finance.query_transactions",
+        "predicted": "finance.query_expense"
+      },
+      {
+        "text": "Thống kê số tiền đổ xăng xe máy trong tháng vừa rồi",
+        "expected": "finance.query_transactions",
+        "predicted": "finance.add_expense"
+      },
+      {
+        "text": "Kiểm tra xem tuần trước có giao dịch nào trên 1 triệu không",
+        "expected": "finance.query_transactions",
+        "predicted": "finance.affordability_check"
+      },
+      {
+        "text": "Liệt kê toàn bộ các khoản thu nhập của tháng này",
+        "expected": "finance.query_transactions",
+        "predicted": "finance.query_income"
+      },
+      {
+        "text": "Cảnh báo khi tiền ăn ngoài vượt quá 70% ngân sách",
+        "expected": "finance.budget_plan",
+        "predicted": "finance.financial_report"
+      },
+      {
+        "text": "Nhắc dọn dẹp nhà cửa vào mỗi sáng Chủ nhật",
+        "expected": "task.create_recurring",
+        "predicted": "task.create"
+      },
+      {
+        "text": "Mỗi thứ 6 nhắc tổng kết công việc tuần",
+        "expected": "task.create_recurring",
+        "predicted": "task.summary"
+      },
+      {
+        "text": "Lọc task theo dự án VKU",
+        "expected": "task.query_by_tag",
+        "predicted": "task.query_project"
+      },
+      {
+        "text": "Xem lại những việc tôi đã hoàn thành trong ngày hôm nay",
+        "expected": "task.query_completed",
+        "predicted": "task.query_today"
+      },
+      {
+        "text": "Thêm lịch đi đá bóng giao hữu lúc 17h chiều thứ Tư",
+        "expected": "task.schedule_event",
+        "predicted": "task.create"
+      },
+      {
+        "text": "Lùi lịch hẹn cà phê lại 1 tiếng giúp mình",
+        "expected": "task.reschedule",
+        "predicted": "task.schedule_event"
+      },
+      {
+        "text": "Sắp xếp thứ tự ưu tiên các việc hôm nay giúp mình không bị rối",
+        "expected": "task.plan_schedule",
+        "predicted": "task.prioritize"
+      }
+    ]
+  }
+}

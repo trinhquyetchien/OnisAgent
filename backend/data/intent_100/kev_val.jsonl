@@ -1,0 +1,550 @@
+{"input": "Lập kế hoạch đi du lịch Đà Nẵng 3 ngày 2 đêm ngân sách 2 xị", "target": {"intent": "cross.plan_expense_task", "confidence": 0.95, "route": "REASONING_PATH", "slots": {"event_name": "đi du lịch Đà Nẵng 3 ngày 2 đêm", "budget": 200000}}}
+{"input": "Hóa đơn bánh mì thịt 5 lít chia đều cho 3 người", "target": {"intent": "finance.split_bill", "confidence": 0.97, "route": "FAST_PATH", "slots": {"total_amount": 500000, "members_count": 3, "description": "bánh mì thịt"}}}
+{"input": "tôi muốn dành được 100 triệu trong một năm, hãy phân tích thu chi hiện tại và đề xuất lộ trình cụ thể", "target": {"intent": "finance.financial_report", "confidence": 0.96, "route": "REASONING_PATH", "slots": {"analysis_type": "savings_roadmap", "period": "1 năm", "target_saving": 100000000, "request_advice": true}}}
+{"input": "Bắn 1 củ từ Techcombank qua tiền mặt", "target": {"intent": "finance.transfer", "confidence": 0.97, "route": "FAST_PATH", "slots": {"amount": 1000000, "from_account": "Techcombank", "to_account": "tiền mặt"}}}
+{"input": "nhắc anh họp nhóm lúc 14h chiều nay", "target": {"intent": "task.create", "confidence": 0.98, "route": "FAST_PATH", "slots": {"title": "họp nhóm", "deadline": "14:00 hôm nay"}}}
+{"input": "Hẹn gặp thầy hướng dẫn lúc 14h chiều thứ 2", "target": {"intent": "task.schedule_event", "confidence": 0.97, "route": "FAST_PATH", "slots": {"title": "gặp thầy hướng dẫn", "start_time": "14h chiều thứ 2", "location": "Highlands"}}}
+{"input": "Các tính năng quản lý tài chính gồm những gì?", "target": {"intent": "system.help", "confidence": 0.98, "route": "FAST_PATH", "slots": {}}}
+{"input": "ông nội mừng tuổi 500 nghìn", "target": {"intent": "finance.add_income", "confidence": 0.94, "route": "FAST_PATH", "slots": {"amount": 500000, "source": "ông nội mừng tuổi"}}}
+{"input": "Làm ơn được ba cho 5 củ mua xe", "target": {"intent": "finance.add_income", "confidence": 0.94, "route": "FAST_PATH", "slots": {"amount": 5000000, "source": "ba cho", "note": "mua xe"}}}
+{"input": "Vừa được chuyển 5 xị tiền thắng kèo game vào Vietcombank", "target": {"intent": "finance.add_income", "confidence": 0.98, "route": "FAST_PATH", "slots": {"amount": 500000, "source": "thắng kèo game", "account": "Vietcombank"}}}
+{"input": "Hẹn họp nhóm lab AI lúc 19h tối mốt", "target": {"intent": "task.schedule_event", "confidence": 0.97, "route": "FAST_PATH", "slots": {"title": "họp nhóm lab AI", "start_time": "19h tối mốt", "location": "sân bóng"}}}
+{"input": "Nhờ bạn Ăn cơm tấm hết 5 lít chia 8 giùm với", "target": {"intent": "finance.split_bill", "confidence": 0.97, "route": "FAST_PATH", "slots": {"total_amount": 500000, "members_count": 8, "description": "cơm tấm"}}}
+{"input": "Những công việc nào đã được đánh dấu hoàn tất hôm nay?", "target": {"intent": "task.query_completed", "confidence": 0.98, "route": "FAST_PATH", "slots": {"time_range": "today"}}}
+{"input": "Ghi giùm: Đặt lịch nhắc thanh toán tiền điện 150k thứ 6 tới nghen", "target": {"intent": "cross.bill_due_reminder", "confidence": 0.97, "route": "FAST_PATH", "slots": {"bill_name": "tiền điện", "amount": 150000, "due_date": "thứ 6 tới"}}}
+{"input": "Note lại: Lọc các đầu việc của kỳ thi học kỳ 1 với nhé", "target": {"intent": "task.query_by_tag", "confidence": 0.98, "route": "FAST_PATH", "slots": {"tag": "Thi cử"}}}
+{"input": "chị Lan gửi lại 60k tiền mượn", "target": {"intent": "finance.debt_repay", "confidence": 0.97, "route": "FAST_PATH", "slots": {"amount": 60000, "person": "chị Lan"}}}
+{"input": "Note lại: Thời hạn cuối cùng nộp bản mềm là mấy giờ?", "target": {"intent": "task.query_deadline", "confidence": 0.98, "route": "FAST_PATH", "slots": {"time_range": "upcoming_24h"}}}
+{"input": "con Hằng mượn 2 xị tiền ăn trưa", "target": {"intent": "finance.record_debt", "confidence": 0.96, "route": "FAST_PATH", "slots": {"amount": 200000, "person": "con Hằng", "debt_type": "lend"}}}
+{"input": "Thống kê số lượng công việc đã hoàn thành tháng này", "target": {"intent": "task.query_completed", "confidence": 0.98, "route": "FAST_PATH", "slots": {"time_range": "this_month"}}}
+{"input": "cộng tác viên viết bài được 900k", "target": {"intent": "finance.add_income", "confidence": 0.96, "route": "FAST_PATH", "slots": {"amount": 900000, "source": "cộng tác viên viết bài"}}}
+{"input": "Lên lịch phỏng vấn thực tập 19h tối mốt tại Google Meet", "target": {"intent": "task.schedule_event", "confidence": 0.97, "route": "FAST_PATH", "slots": {"title": "phỏng vấn thực tập", "start_time": "19h tối mốt", "location": "Google Meet"}}}
+{"input": "Chi 1 xị tiền điện", "target": {"intent": "finance.add_expense", "confidence": 0.98, "route": "FAST_PATH", "slots": {"amount": 100000, "category": "hóa đơn", "note": "tiền điện", "account": "ZaloPay"}}}
+{"input": "Thêm kế hoạch tiết kiệm mua laptop mới 12 triệu", "target": {"intent": "finance.savings_goal", "confidence": 0.97, "route": "FAST_PATH", "slots": {"goal_name": "mua laptop mới", "target_amount": 12000000}}}
+{"input": "Nhắc nè: tip cho shipper 10k với nhé", "target": {"intent": "finance.add_expense", "confidence": 0.93, "route": "FAST_PATH", "slots": {"amount": 10000, "category": "khác", "note": "tip shipper"}}}
+{"input": "Lọc các đầu việc của kỳ thi học kỳ 1", "target": {"intent": "task.query_by_tag", "confidence": 0.98, "route": "FAST_PATH", "slots": {"tag": "Thi cử"}}}
+{"input": "Nộp tiền trọ 1 củ qua banking", "target": {"intent": "finance.pay_bill", "confidence": 0.98, "route": "FAST_PATH", "slots": {"amount": 1000000, "bill_type": "tiền trọ"}}}
+{"input": "Note lại: Còn bao nhiêu ngày nữa là tới hạn nộp slide thuyết trình? giúp mình", "target": {"intent": "task.query_deadline", "confidence": 0.98, "route": "FAST_PATH", "slots": {"time_range": "upcoming_48h"}}}
+{"input": "Lập lịch trình làm việc thứ 7 sao cho hiệu quả", "target": {"intent": "task.plan_schedule", "confidence": 0.96, "route": "REASONING_PATH", "slots": {"time_frame": "thứ 7"}}}
+{"input": "Đặt mục tiêu tích lũy 100 củ cho mua iPhone", "target": {"intent": "finance.savings_goal", "confidence": 0.97, "route": "FAST_PATH", "slots": {"goal_name": "mua iPhone", "target_amount": 100000000}}}
+{"input": "tháng này công ty thưởng dự án 10 củ", "target": {"intent": "finance.add_income", "confidence": 0.97, "route": "FAST_PATH", "slots": {"amount": 10000000, "source": "thưởng dự án"}}}
+{"input": "Giới hạn chi tiêu tổng thể dưới 3 xị", "target": {"intent": "finance.budget_plan", "confidence": 0.95, "route": "REASONING_PATH", "slots": {"limit_amount": 300000, "category": "tổng thể", "period": "this_month"}}}
+{"input": "Onis ơi, Xóa bỏ công việc sửa lỗi responsive trên mobile giùm với", "target": {"intent": "task.delete", "confidence": 0.98, "route": "FAST_PATH", "slots": {"title": "sửa lỗi responsive trên mobile", "requires_hitl": true}}}
+{"input": "Trợ lý ơi, tài khoản techcombank giờ còn nhiêu", "target": {"intent": "finance.get_balance", "confidence": 0.96, "route": "FAST_PATH", "slots": {"scope": "account", "account": "Techcombank"}}}
+{"input": "tôi có thiếu nợ ai đồng nào không", "target": {"intent": "finance.query_debt", "confidence": 0.98, "route": "FAST_PATH", "slots": {"debt_type": "borrow"}}}
+{"input": "Vay bố 35 nghìn đóng tiền nhà", "target": {"intent": "finance.record_debt", "confidence": 0.96, "route": "FAST_PATH", "slots": {"amount": 35000, "person": "bố", "debt_type": "borrow"}}}
+{"input": "vừa nộp portfolio xong", "target": {"intent": "task.complete", "confidence": 0.97, "route": "FAST_PATH", "slots": {"title": "nộp portfolio"}}}
+{"input": "Nhờ bạn Đóng tiền rác tháng này hết 2 lít đi", "target": {"intent": "finance.pay_bill", "confidence": 0.98, "route": "FAST_PATH", "slots": {"amount": 200000, "bill_type": "tiền rác"}}}
+{"input": "Nè bot, Tháng này tôi chi bao nhiêu tiền cho cà phê rồi?", "target": {"intent": "finance.query_transactions", "confidence": 0.96, "route": "FAST_PATH", "slots": {"category": "cà phê", "time_range": "tháng này"}}}
+{"input": "Vay 15 củ trả góp 48 tháng lãi 9%/năm mỗi tháng trả bao nhiêu", "target": {"intent": "finance.loan_installment_plan", "confidence": 0.98, "route": "FAST_PATH", "slots": {"principal": 15000000, "term_months": 48, "annual_rate": 0.09, "method": "reducing_balance", "purpose": "mua xe"}}}
+{"input": "Kiểm tra các task đã xong trong tuần", "target": {"intent": "task.query_completed", "confidence": 0.98, "route": "FAST_PATH", "slots": {"time_range": "this_week"}}}
+{"input": "Nhắc nè: em muốn dành dụm 15 củ mua iphone trước Tết nghen", "target": {"intent": "finance.savings_goal", "confidence": 0.96, "route": "FAST_PATH", "slots": {"goal_name": "mua iPhone", "target_amount": 15000000, "deadline": "trước Tết"}}}
+{"input": "Bỏ task dọn dẹp phòng trọ cuối tuần đi không cần làm nữa", "target": {"intent": "task.cancel", "confidence": 0.96, "route": "FAST_PATH", "slots": {"title": "dọn dẹp phòng trọ cuối tuần"}}}
+{"input": "Nè bot, ê nhắc tao đi đổ xăng trước khi về nhà chiều nay nghen", "target": {"intent": "task.create", "confidence": 0.95, "route": "FAST_PATH", "slots": {"title": "đi đổ xăng", "deadline": "chiều nay"}}}
+{"input": "đóng tiền rác với vệ sinh tháng này 70 nghìn", "target": {"intent": "finance.add_expense", "confidence": 0.95, "route": "FAST_PATH", "slots": {"amount": 70000, "category": "hóa đơn", "note": "tiền rác và vệ sinh", "period": "tháng này"}}}
+{"input": "Làm ơn Chỉnh lại ngân sách mua sắm thành 5 củ giùm với", "target": {"intent": "finance.update_budget", "confidence": 0.96, "route": "FAST_PATH", "slots": {"category": "mua sắm", "new_limit": 5000000}}}
+{"input": "Nhờ bạn Tìm các công việc có chữ vé máy bay giúp mình", "target": {"intent": "task.search", "confidence": 0.96, "route": "FAST_PATH", "slots": {"keyword": "vé máy bay"}}}
+{"input": "Đặt hạn mức chi tiêu tháng này là 20 củ", "target": {"intent": "finance.budget_plan", "confidence": 0.95, "route": "REASONING_PATH", "slots": {"limit_amount": 20000000, "category": "ăn uống", "period": "this_month"}}}
+{"input": "Chuyển thời gian sửa lỗi responsive trên mobile sang Chủ nhật tuần này", "target": {"intent": "task.reschedule", "confidence": 0.96, "route": "FAST_PATH", "slots": {"title": "sửa lỗi responsive trên mobile", "new_deadline": "Chủ nhật tuần này"}}}
+{"input": "Làm ơn lập quỹ mua xe máy 45tr, hạn tháng 12 năm sau nghen", "target": {"intent": "finance.savings_goal", "confidence": 0.97, "route": "FAST_PATH", "slots": {"goal_name": "mua xe máy", "target_amount": 45000000, "deadline": "tháng 12 năm sau"}}}
+{"input": "Tôi muốn để dành 20 triệu để du lịch Nhật", "target": {"intent": "finance.savings_goal", "confidence": 0.97, "route": "FAST_PATH", "slots": {"goal_name": "du lịch Nhật", "target_amount": 20000000}}}
+{"input": "tháng này tao xài tiền đi chơi nhiều hơn mấy tháng trước không", "target": {"intent": "finance.financial_report", "confidence": 0.95, "route": "REASONING_PATH", "slots": {"analysis_type": "spending_comparison", "period": "tháng này vs các tháng trước", "categories": ["giải trí"]}}}
+{"input": "Tìm kiếm task liên quan đến vé máy bay", "target": {"intent": "task.search", "confidence": 0.96, "route": "FAST_PATH", "slots": {"keyword": "vé máy bay"}}}
+{"input": "Tạo lịch nhắc nộp tiền thẻ tín dụng 2tr trước ngày mai", "target": {"intent": "cross.bill_due_reminder", "confidence": 0.97, "route": "FAST_PATH", "slots": {"bill_name": "tiền thẻ tín dụng", "amount": 2000000, "due_date": "ngày mai"}}}
+{"input": "tối nay vừa mua tiền mạng wifi hết 2 xị", "target": {"intent": "finance.add_expense", "confidence": 0.98, "route": "FAST_PATH", "slots": {"amount": 200000, "category": "hóa đơn", "note": "tiền mạng wifi", "account": "tiền mặt"}}}
+{"input": "Chia tiền đi siêu thị Winmart 5 củ cho 2 người thì mỗi người bao nhiêu", "target": {"intent": "finance.split_bill", "confidence": 0.97, "route": "FAST_PATH", "slots": {"total_amount": 5000000, "members_count": 2, "description": "đi siêu thị Winmart"}}}
+{"input": "Nhắc tôi chạy bộ vào mỗi ngày", "target": {"intent": "task.create_recurring", "confidence": 0.97, "route": "FAST_PATH", "slots": {"title": "chạy bộ", "recurrence": "mỗi ngày"}}}
+{"input": "Giúp tôi Báo cáo tổng quan đầu ngày cho tôi đi", "target": {"intent": "system.greeting_summary", "confidence": 0.98, "route": "FAST_PATH", "slots": {}}}
+{"input": "Giới hạn chi tiêu giải trí dưới 5 xị", "target": {"intent": "finance.budget_plan", "confidence": 0.95, "route": "REASONING_PATH", "slots": {"limit_amount": 500000, "category": "giải trí", "period": "this_month"}}}
+{"input": "Đặt hạn mức chi tiêu tháng này là 15 củ", "target": {"intent": "finance.budget_plan", "confidence": 0.95, "route": "REASONING_PATH", "slots": {"limit_amount": 15000000, "category": "ăn uống", "period": "this_month"}}}
+{"input": "Mở to-do list ngày hôm nay", "target": {"intent": "task.query_today", "confidence": 0.98, "route": "FAST_PATH", "slots": {"date_filter": "today", "status": "pending"}}}
+{"input": "Nhắc tôi dọn phòng vào mỗi tối lúc 22h", "target": {"intent": "task.create_recurring", "confidence": 0.97, "route": "FAST_PATH", "slots": {"title": "dọn phòng", "recurrence": "mỗi tối lúc 22h"}}}
+{"input": "Nhắc nè: Hoãn nộp slide đồ án AI4Life sang 20h tối mai nhé", "target": {"intent": "task.reschedule", "confidence": 0.96, "route": "FAST_PATH", "slots": {"title": "nộp slide đồ án AI4Life", "new_deadline": "20h tối mai"}}}
+{"input": "Nộp tiền trọ 1tr5 qua banking", "target": {"intent": "finance.pay_bill", "confidence": 0.98, "route": "FAST_PATH", "slots": {"amount": 1500000, "bill_type": "tiền trọ"}}}
+{"input": "Nhờ bạn Đánh dấu hoàn thành việc đọc 2 chương sách tâm lý giúp mình nhé", "target": {"intent": "task.complete", "confidence": 0.98, "route": "FAST_PATH", "slots": {"title": "đọc 2 chương sách tâm lý"}}}
+{"input": "anh Tuấn trả nợ 1tr5", "target": {"intent": "finance.add_income", "confidence": 0.93, "route": "FAST_PATH", "slots": {"amount": 1500000, "source": "anh Tuấn trả nợ"}}}
+{"input": "Nè bot, Hủy gọi điện hỏi thăm bố mẹ hôm nay nhé giúp mình", "target": {"intent": "task.cancel", "confidence": 0.96, "route": "FAST_PATH", "slots": {"title": "gọi điện hỏi thăm bố mẹ"}}}
+{"input": "Lập kế hoạch đi du lịch Đà Nẵng 3 ngày 2 đêm ngân sách 2tr", "target": {"intent": "cross.plan_expense_task", "confidence": 0.95, "route": "REASONING_PATH", "slots": {"event_name": "đi du lịch Đà Nẵng 3 ngày 2 đêm", "budget": 2000000}}}
+{"input": "Làm ơn Ghi chú việc gửi báo cáo tài chính cho sếp hạn chót chiều nay giùm với", "target": {"intent": "task.create", "confidence": 0.98, "route": "FAST_PATH", "slots": {"title": "gửi báo cáo tài chính cho sếp", "deadline": "chiều nay", "category": "Công ty"}}}
+{"input": "Ghi sổ chi mua áo sơ mi 3 củ", "target": {"intent": "finance.add_expense", "confidence": 0.98, "route": "FAST_PATH", "slots": {"amount": 3000000, "category": "mua sắm", "note": "mua áo sơ mi", "account": "Vietcombank"}}}
+{"input": "Cộng 8 triệu vào ví VPBank do bố mẹ cho", "target": {"intent": "finance.add_income", "confidence": 0.98, "route": "FAST_PATH", "slots": {"amount": 8000000, "source": "bố mẹ cho", "account": "VPBank"}}}
+{"input": "tra cứu sổ nợ chi tiết", "target": {"intent": "finance.query_debt", "confidence": 0.98, "route": "FAST_PATH", "slots": {"debt_type": "all"}}}
+{"input": "Vay chị Lan 25k đóng tiền nhà", "target": {"intent": "finance.record_debt", "confidence": 0.96, "route": "FAST_PATH", "slots": {"amount": 25000, "person": "chị Lan", "debt_type": "borrow"}}}
+{"input": "Vừa cho chị Lan mượn 3 củ", "target": {"intent": "finance.record_debt", "confidence": 0.96, "route": "FAST_PATH", "slots": {"amount": 3000000, "person": "chị Lan", "debt_type": "lend"}}}
+{"input": "Nè bot, Đặt lịch nhắc thanh toán tiền trọ 20 củ ngày 25 giùm với", "target": {"intent": "cross.bill_due_reminder", "confidence": 0.97, "route": "FAST_PATH", "slots": {"bill_name": "tiền trọ", "amount": 20000000, "due_date": "ngày 25"}}}
+{"input": "Nhờ bạn Xem lịch sử chi tiêu cà phê tháng trước nha", "target": {"intent": "finance.query_transactions", "confidence": 0.96, "route": "FAST_PATH", "slots": {"category": "cà phê", "time_range": "tháng trước"}}}
+{"input": "Lên lịch định kỳ chạy bộ mỗi tối lúc 22h", "target": {"intent": "task.create_recurring", "confidence": 0.97, "route": "FAST_PATH", "slots": {"title": "chạy bộ", "recurrence": "mỗi tối lúc 22h"}}}
+{"input": "Làm ơn Cố vấn cách cắt giảm chi tiêu tháng này đi", "target": {"intent": "finance.financial_report", "confidence": 0.96, "route": "REASONING_PATH", "slots": {"period": "tháng này"}}}
+{"input": "Trợ lý ơi, sáng nay mua ổ bánh mì với ly cà phê hết 32k giúp mình", "target": {"intent": "finance.add_expense", "confidence": 0.97, "route": "FAST_PATH", "slots": {"amount": 32000, "category": "ăn uống", "note": "bánh mì và cà phê", "date": "sáng nay"}}}
+{"input": "Số dư hiện tại của all còn bao nhiêu?", "target": {"intent": "finance.get_balance", "confidence": 0.97, "route": "FAST_PATH", "slots": {"account": "all"}}}
+{"input": "nhắc tui nạp tiền điện thoại vào ngày 1 hàng tháng", "target": {"intent": "task.create", "confidence": 0.95, "route": "FAST_PATH", "slots": {"title": "nạp tiền điện thoại", "deadline": "ngày 1", "recurrence": "hàng tháng"}}}
+{"input": "Chi 1 xị bún bò", "target": {"intent": "finance.add_expense", "confidence": 0.98, "route": "FAST_PATH", "slots": {"amount": 100000, "category": "ăn uống", "note": "bún bò", "account": "Momo"}}}
+{"input": "Dời deadline đi khám răng định kỳ sang 15h chiều thứ 4 nhé", "target": {"intent": "task.reschedule", "confidence": 0.96, "route": "FAST_PATH", "slots": {"title": "đi khám răng định kỳ", "new_deadline": "15h chiều thứ 4"}}}
+{"input": "Đánh dấu hoàn thành việc đọc 2 chương sách tâm lý giúp mình", "target": {"intent": "task.complete", "confidence": 0.98, "route": "FAST_PATH", "slots": {"title": "đọc 2 chương sách tâm lý"}}}
+{"input": "xem sổ nợ của tôi", "target": {"intent": "finance.query_debt", "confidence": 0.98, "route": "FAST_PATH", "slots": {"debt_type": "all"}}}
+{"input": "Tuần này tôi đã làm xong được bao nhiêu task?", "target": {"intent": "task.query_completed", "confidence": 0.97, "route": "FAST_PATH", "slots": {"time_range": "tuần này"}}}
+{"input": "Được thưởng 2tr5 tiền cổ tức", "target": {"intent": "finance.add_income", "confidence": 0.98, "route": "FAST_PATH", "slots": {"amount": 2500000, "source": "cổ tức", "account": "VPBank"}}}
+{"input": "Đã làm xong viết tài liệu kỹ thuật backend", "target": {"intent": "task.complete", "confidence": 0.98, "route": "FAST_PATH", "slots": {"title": "viết tài liệu kỹ thuật backend"}}}
+{"input": "vợ chồng mình muốn có quỹ sinh con 100 triệu trong 2 năm", "target": {"intent": "finance.savings_goal", "confidence": 0.95, "route": "FAST_PATH", "slots": {"goal_name": "sinh con", "target_amount": 100000000, "deadline": "2 năm"}}}
+{"input": "Note lại: Nộp tiền học phí 75k qua banking giúp mình", "target": {"intent": "finance.pay_bill", "confidence": 0.98, "route": "FAST_PATH", "slots": {"amount": 75000, "bill_type": "tiền học phí"}}}
+{"input": "Xóa nhiệm vụ sửa lỗi responsive trên mobile giùm nghen", "target": {"intent": "task.delete", "confidence": 0.98, "route": "FAST_PATH", "slots": {"title": "sửa lỗi responsive trên mobile", "requires_hitl": true}}}
+{"input": "Note lại: phân tích xem tôi có đang chi tiêu vượt khả năng so với thu nhập 6 tháng gần đây không nghen", "target": {"intent": "finance.financial_report", "confidence": 0.96, "route": "REASONING_PATH", "slots": {"analysis_type": "income_vs_spending_analysis", "period": "6 tháng gần đây"}}}
+{"input": "check xem còn ai thiếu nợ tôi không bot ơi", "target": {"intent": "finance.query_debt", "confidence": 0.98, "route": "FAST_PATH", "slots": {"debt_type": "lend"}}}
+{"input": "nhắc mình mua quà sinh nhật cho Lan trước 6h tối nay", "target": {"intent": "task.create", "confidence": 0.97, "route": "FAST_PATH", "slots": {"title": "mua quà sinh nhật cho Lan", "deadline": "18:00 hôm nay"}}}
+{"input": "Nhắc nè: Bắn 30k từ ShopeePay qua VPBank nhé", "target": {"intent": "finance.transfer", "confidence": 0.97, "route": "FAST_PATH", "slots": {"amount": 30000, "from_account": "ShopeePay", "to_account": "VPBank"}}}
+{"input": "ê coi thử thu nhập với chi tiêu của tao cân đối chưa", "target": {"intent": "finance.financial_report", "confidence": 0.94, "route": "REASONING_PATH", "slots": {"analysis_type": "income_vs_spending_analysis"}}}
+{"input": "Check xem có việc nào sắp quá hạn không", "target": {"intent": "task.query_deadline", "confidence": 0.97, "route": "FAST_PATH", "slots": {"time_range": "upcoming_48h"}}}
+{"input": "Note lại: Bắn 5 xị từ tiền mặt qua VPBank giúp mình", "target": {"intent": "finance.transfer", "confidence": 0.97, "route": "FAST_PATH", "slots": {"amount": 500000, "from_account": "tiền mặt", "to_account": "VPBank"}}}
+{"input": "Nhắc nè: Nhầm rồi Onis ơi, hủy bản ghi vừa lưu đi nghen", "target": {"intent": "system.undo", "confidence": 0.98, "route": "FAST_PATH", "slots": {}}}
+{"input": "ghi lại việc đi chợ mua đồ nấu ăn chiều mai lúc 5h", "target": {"intent": "task.create", "confidence": 0.95, "route": "FAST_PATH", "slots": {"title": "đi chợ mua đồ nấu ăn", "deadline": "17:00 ngày mai"}}}
+{"input": "Nhờ bạn Tiền bán đồ cũ đã về 3 triệu giúp mình", "target": {"intent": "finance.add_income", "confidence": 0.98, "route": "FAST_PATH", "slots": {"amount": 3000000, "source": "bán đồ cũ", "account": "Momo"}}}
+{"input": "Thay đổi hạn mức chi tiêu tổng thể 3 xị", "target": {"intent": "finance.update_budget", "confidence": 0.96, "route": "FAST_PATH", "slots": {"category": "tổng thể", "new_limit": 300000}}}
+{"input": "Momo còn lại nhiêu tiền thế", "target": {"intent": "finance.get_balance", "confidence": 0.97, "route": "FAST_PATH", "slots": {"account": "Momo"}}}
+{"input": "sáng nay vừa mua mua sách chuyên ngành hết 1 xị", "target": {"intent": "finance.add_expense", "confidence": 0.98, "route": "FAST_PATH", "slots": {"amount": 100000, "category": "giáo dục", "note": "mua sách chuyên ngành", "account": "tiền mặt"}}}
+{"input": "lên kế hoạch đi đà nẵng dự chi 4 củ", "target": {"intent": "cross.plan_expense_task", "confidence": 0.98, "route": "REASONING_PATH", "slots": {"event_name": "đi đà nẵng", "budget": 4000000}}}
+{"input": "Thêm lịch hẹn đá bóng cty vào 15h30 chiều thứ 5", "target": {"intent": "task.schedule_event", "confidence": 0.97, "route": "FAST_PATH", "slots": {"title": "đá bóng cty", "start_time": "15h30 chiều thứ 5", "location": "Lab VKU"}}}
+{"input": "Lập plan đi du lịch Đà Nẵng 3 ngày 2 đêm kinh phí 100 củ", "target": {"intent": "cross.plan_expense_task", "confidence": 0.95, "route": "REASONING_PATH", "slots": {"event_name": "đi du lịch Đà Nẵng 3 ngày 2 đêm", "budget": 100000000}}}
+{"input": "Đóng tiền nước tháng này hết 5 củ", "target": {"intent": "finance.pay_bill", "confidence": 0.98, "route": "FAST_PATH", "slots": {"amount": 5000000, "bill_type": "tiền nước"}}}
+{"input": "Onis ơi, mua hộp sữa chua với bịch trái cây ở cửa hàng tiện lợi 87k đi", "target": {"intent": "finance.add_expense", "confidence": 0.96, "route": "FAST_PATH", "slots": {"amount": 87000, "category": "ăn uống", "note": "sữa chua và trái cây", "merchant": "cửa hàng tiện lợi"}}}
+{"input": "Hủy mua sữa tươi cho gia đình hôm nay nhé", "target": {"intent": "task.cancel", "confidence": 0.96, "route": "FAST_PATH", "slots": {"title": "mua sữa tươi cho gia đình"}}}
+{"input": "em muốn dành 15tr mua iPhone mới trước Tết", "target": {"intent": "finance.savings_goal", "confidence": 0.95, "route": "FAST_PATH", "slots": {"goal_name": "mua iPhone mới", "target_amount": 15000000, "deadline": "trước Tết"}}}
+{"input": "Giúp tôi Hôm nay có việc gì cần xử lý ngay lập tức không? với nhé", "target": {"intent": "task.query_today", "confidence": 0.98, "route": "FAST_PATH", "slots": {"date_filter": "today", "status": "pending"}}}
+{"input": "Vừa được chuyển 5 lít tiền cổ tức vào VPBank", "target": {"intent": "finance.add_income", "confidence": 0.98, "route": "FAST_PATH", "slots": {"amount": 500000, "source": "cổ tức", "account": "VPBank"}}}
+{"input": "Giới hạn chi tiêu giải trí dưới 5 lít", "target": {"intent": "finance.budget_plan", "confidence": 0.95, "route": "REASONING_PATH", "slots": {"limit_amount": 500000, "category": "giải trí", "period": "this_month"}}}
+{"input": "Nè bot, Cho xem tổng tài sản hiện có trong ZaloPay nhé", "target": {"intent": "finance.get_balance", "confidence": 0.97, "route": "FAST_PATH", "slots": {"account": "ZaloPay"}}}
+{"input": "Nhờ bạn Tạo công việc sửa lỗi responsive trên mobile giùm với", "target": {"intent": "task.create", "confidence": 0.98, "route": "FAST_PATH", "slots": {"title": "sửa lỗi responsive trên mobile", "deadline": "tuần sau", "category": "Công việc"}}}
+{"input": "Nhắc nè: Xóa bỏ công việc mua sữa tươi cho gia đình với nhé", "target": {"intent": "task.delete", "confidence": 0.98, "route": "FAST_PATH", "slots": {"title": "mua sữa tươi cho gia đình", "requires_hitl": true}}}
+{"input": "Kiểm tra xem có task nào nhắc nộp hồ sơ không", "target": {"intent": "task.search", "confidence": 0.98, "route": "FAST_PATH", "slots": {"keyword": "hồ sơ"}}}
+{"input": "Mở hũ tiết kiệm mua iPhone mục tiêu 20 triệu", "target": {"intent": "finance.savings_goal", "confidence": 0.97, "route": "FAST_PATH", "slots": {"goal_name": "mua iPhone", "target_amount": 20000000}}}
+{"input": "vay 45 triệu mua laptop, trả 15 tháng, lãi 13% một năm, cho xem bảng trả nợ", "target": {"intent": "finance.loan_installment_plan", "confidence": 0.98, "route": "FAST_PATH", "slots": {"principal": 45000000, "term_months": 15, "annual_rate": 0.13, "method": "dư nợ giảm dần", "purpose": "mua laptop"}}}
+{"input": "lên kế hoạch trả hết khoản nợ 50 triệu trong 10 tháng dựa trên thu nhập của tôi", "target": {"intent": "finance.financial_report", "confidence": 0.96, "route": "REASONING_PATH", "slots": {"analysis_type": "debt_repayment_plan", "period": "10 tháng", "debt_amount": 50000000}}}
+{"input": "Nè bot, nạp 100k tiền điện thoại giúp mình", "target": {"intent": "finance.add_expense", "confidence": 0.96, "route": "FAST_PATH", "slots": {"amount": 100000, "category": "hóa đơn", "note": "nạp tiền điện thoại"}}}
+{"input": "Lập plan chuyển phòng trọ mới kinh phí 1 lít", "target": {"intent": "cross.plan_expense_task", "confidence": 0.95, "route": "REASONING_PATH", "slots": {"event_name": "chuyển phòng trọ mới", "budget": 100000}}}
+{"input": "tạo việc làm bài tập SQL, hạn Chủ nhật", "target": {"intent": "task.create", "confidence": 0.96, "route": "FAST_PATH", "slots": {"title": "làm bài tập SQL", "deadline": "Chủ nhật"}}}
+{"input": "Hết 25k tiền trà sữa rồi", "target": {"intent": "finance.add_expense", "confidence": 0.98, "route": "FAST_PATH", "slots": {"amount": 25000, "category": "đồ uống", "note": "trà sữa", "account": "MB Bank"}}}
+{"input": "Tính kế hoạch trả góp mua xe 12 triệu trong 48 tháng lãi 10%", "target": {"intent": "finance.loan_installment_plan", "confidence": 0.98, "route": "FAST_PATH", "slots": {"principal": 12000000, "term_months": 48, "annual_rate": 0.1, "method": "reducing_balance", "purpose": "mua xe"}}}
+{"input": "Nè bot, Liệt kê các giao dịch ăn uống trong tháng trước nhé", "target": {"intent": "finance.query_transactions", "confidence": 0.96, "route": "FAST_PATH", "slots": {"category": "ăn uống", "time_range": "tháng trước"}}}
+{"input": "Vừa tiêu 1 củ rưỡi cho mua giày sneaker", "target": {"intent": "finance.add_expense", "confidence": 0.98, "route": "FAST_PATH", "slots": {"amount": 1500000, "category": "mua sắm", "note": "mua giày sneaker", "account": "MB Bank"}}}
+{"input": "Thêm lịch hẹn đá bóng cty vào 19h tối mốt", "target": {"intent": "task.schedule_event", "confidence": 0.97, "route": "FAST_PATH", "slots": {"title": "đá bóng cty", "start_time": "19h tối mốt", "location": "Google Meet"}}}
+{"input": "Chi 3 xị tiền phòng trọ", "target": {"intent": "finance.add_expense", "confidence": 0.98, "route": "FAST_PATH", "slots": {"amount": 300000, "category": "nhà ở", "note": "tiền phòng trọ", "account": "ZaloPay"}}}
+{"input": "Ghi sổ cho bác chủ trọ vay 40k", "target": {"intent": "finance.record_debt", "confidence": 0.96, "route": "FAST_PATH", "slots": {"amount": 40000, "person": "bác chủ trọ", "debt_type": "lend"}}}
+{"input": "Trợ lý ơi, Dự toán bảng nợ vay 200 triệu kỳ hạn 12 tháng lãi suất 8% dư nợ giảm dần đi", "target": {"intent": "finance.loan_installment_plan", "confidence": 0.98, "route": "FAST_PATH", "slots": {"principal": 200000000, "term_months": 12, "annual_rate": 0.08, "method": "reducing_balance", "purpose": "sửa nhà"}}}
+{"input": "tạo việc giặt đồ tối nay nha", "target": {"intent": "task.create", "confidence": 0.95, "route": "FAST_PATH", "slots": {"title": "giặt đồ", "deadline": "tối nay"}}}
+{"input": "Đánh giá sức khỏe tài chính và dòng tiền quý này", "target": {"intent": "finance.financial_report", "confidence": 0.96, "route": "REASONING_PATH", "slots": {"period": "quý này"}}}
+{"input": "em hẹn đi xem nhà lúc 3h chiều thứ Bảy, nhớ giùm em", "target": {"intent": "task.create", "confidence": 0.96, "route": "FAST_PATH", "slots": {"title": "đi xem nhà", "deadline": "15:00 thứ Bảy"}}}
+{"input": "Thu nợ 75k từ thằng Huy", "target": {"intent": "finance.debt_repay", "confidence": 0.97, "route": "FAST_PATH", "slots": {"amount": 75000, "person": "thằng Huy"}}}
+{"input": "nhắc em đi đón con lúc 4h30 chiều nay", "target": {"intent": "task.create", "confidence": 0.97, "route": "FAST_PATH", "slots": {"title": "đi đón con", "deadline": "16:30 hôm nay"}}}
+{"input": "Tôi cần trợ giúp về cách sử dụng hệ thống", "target": {"intent": "system.help", "confidence": 0.98, "route": "FAST_PATH", "slots": {}}}
+{"input": "nhắc con gọi cho dì Tư tối nay lúc 8h nha", "target": {"intent": "task.create", "confidence": 0.95, "route": "FAST_PATH", "slots": {"title": "gọi cho dì Tư", "deadline": "20:00 hôm nay"}}}
+{"input": "Lên danh sách việc cần làm và dự trù chi phí đi du lịch Đà Nẵng 3 ngày 2 đêm 50 củ", "target": {"intent": "cross.plan_expense_task", "confidence": 0.95, "route": "REASONING_PATH", "slots": {"event_name": "đi du lịch Đà Nẵng 3 ngày 2 đêm", "budget": 50000000}}}
+{"input": "mua thức ăn cho mèo 230k", "target": {"intent": "finance.add_expense", "confidence": 0.96, "route": "FAST_PATH", "slots": {"amount": 230000, "category": "thú cưng", "note": "thức ăn cho mèo"}}}
+{"input": "Ghi giùm: bạn cùng phòng mượn 1 xị tiền ăn trưa nghen", "target": {"intent": "finance.record_debt", "confidence": 0.96, "route": "FAST_PATH", "slots": {"amount": 100000, "person": "bạn cùng phòng", "debt_type": "lend"}}}
+{"input": "Ghi giùm: Đặt lịch nhắc thanh toán tiền mạng 1 củ rưỡi cuối tháng nghen", "target": {"intent": "cross.bill_due_reminder", "confidence": 0.97, "route": "FAST_PATH", "slots": {"bill_name": "tiền mạng", "amount": 1500000, "due_date": "cuối tháng"}}}
+{"input": "Onis ơi, Lập lịch trình làm việc hôm nay sao cho hiệu quả nhé", "target": {"intent": "task.plan_schedule", "confidence": 0.96, "route": "REASONING_PATH", "slots": {"time_frame": "hôm nay"}}}
+{"input": "Nhờ bạn thằng Nam gửi lại 75k tiền mượn đi", "target": {"intent": "finance.debt_repay", "confidence": 0.97, "route": "FAST_PATH", "slots": {"amount": 75000, "person": "thằng Nam"}}}
+{"input": "tặng quà sinh nhật bạn thân hết 450k", "target": {"intent": "finance.add_expense", "confidence": 0.95, "route": "FAST_PATH", "slots": {"amount": 450000, "category": "quà tặng", "note": "quà sinh nhật bạn thân"}}}
+{"input": "Đặt lịch lặp lại uống thuốc mỗi tối lúc 22h", "target": {"intent": "task.create_recurring", "confidence": 0.97, "route": "FAST_PATH", "slots": {"title": "uống thuốc", "recurrence": "mỗi tối lúc 22h"}}}
+{"input": "Vay bạn cùng phòng 15k đóng tiền nhà", "target": {"intent": "finance.record_debt", "confidence": 0.96, "route": "FAST_PATH", "slots": {"amount": 15000, "person": "bạn cùng phòng", "debt_type": "borrow"}}}
+{"input": "Trợ lý ơi, Kiểm tra số dư tài khoản ShopeePay với nhé", "target": {"intent": "finance.get_balance", "confidence": 0.97, "route": "FAST_PATH", "slots": {"account": "ShopeePay"}}}
+{"input": "Tìm xem tôi có ghi việc AI4Life không", "target": {"intent": "task.search", "confidence": 0.96, "route": "FAST_PATH", "slots": {"keyword": "AI4Life"}}}
+{"input": "Nhận tiền freelance 2 củ rồi nè", "target": {"intent": "finance.add_income", "confidence": 0.98, "route": "FAST_PATH", "slots": {"amount": 2000000, "source": "tiền freelance", "account": "Vietcombank"}}}
+{"input": "Chuyển 50 nghìn từ Techcombank sang Vietcombank giúp mình", "target": {"intent": "finance.transfer", "confidence": 0.97, "route": "FAST_PATH", "slots": {"amount": 50000, "from_account": "Techcombank", "to_account": "Vietcombank"}}}
+{"input": "cắt tóc với gội đầu hết 150 nghìn", "target": {"intent": "finance.add_expense", "confidence": 0.96, "route": "FAST_PATH", "slots": {"amount": 150000, "category": "chăm sóc cá nhân", "note": "cắt tóc, gội đầu"}}}
+{"input": "Đã đóng tiền trọ 1tr2", "target": {"intent": "finance.pay_bill", "confidence": 0.98, "route": "FAST_PATH", "slots": {"amount": 1200000, "bill_type": "tiền trọ"}}}
+{"input": "Kế hoạch tổ chức workshop AI và tính toán chi phí 5 củ", "target": {"intent": "cross.plan_expense_task", "confidence": 0.95, "route": "REASONING_PATH", "slots": {"event_name": "tổ chức workshop AI", "budget": 5000000}}}
+{"input": "Kiểm tra số dư tài khoản tất cả", "target": {"intent": "finance.get_balance", "confidence": 0.97, "route": "FAST_PATH", "slots": {"account": "all"}}}
+{"input": "Deadline bài báo khoa học còn bao lâu nữa", "target": {"intent": "task.query_deadline", "confidence": 0.97, "route": "FAST_PATH", "slots": {"time_range": "upcoming_48h"}}}
+{"input": "Tìm task có ghi chú tiếng Anh", "target": {"intent": "task.search", "confidence": 0.98, "route": "FAST_PATH", "slots": {"keyword": "tiếng Anh"}}}
+{"input": "Liệt kê danh sách việc tag Đồ án", "target": {"intent": "task.query_by_tag", "confidence": 0.97, "route": "FAST_PATH", "slots": {"tag": "Đồ án"}}}
+{"input": "Hủy cuộc họp đi khám răng định kỳ chiều nay do bận", "target": {"intent": "task.cancel", "confidence": 0.96, "route": "FAST_PATH", "slots": {"title": "đi khám răng định kỳ"}}}
+{"input": "Giúp tôi Mở hũ tiết kiệm mua iPhone mục tiêu 3 triệu", "target": {"intent": "finance.savings_goal", "confidence": 0.97, "route": "FAST_PATH", "slots": {"goal_name": "mua iPhone", "target_amount": 3000000}}}
+{"input": "Nhắc nè: Hải vừa trả 20k tiền nợ hôm bữa nghen", "target": {"intent": "finance.debt_repay", "confidence": 0.97, "route": "FAST_PATH", "slots": {"amount": 20000, "person": "Hải"}}}
+{"input": "Thanh toán nợ 35 nghìn cho thằng Huy xong rồi", "target": {"intent": "finance.debt_repay", "confidence": 0.97, "route": "FAST_PATH", "slots": {"amount": 35000, "person": "thằng Huy"}}}
+{"input": "đăng ký gói Netflix tháng này 260k", "target": {"intent": "finance.add_expense", "confidence": 0.96, "route": "FAST_PATH", "slots": {"amount": 260000, "category": "giải trí", "note": "gói Netflix", "period": "tháng này"}}}
+{"input": "check dư nợ với bạn bè", "target": {"intent": "finance.query_debt", "confidence": 0.98, "route": "FAST_PATH", "slots": {"debt_type": "all"}}}
+{"input": "Onis ơi, Kiểm tra số dư tài khoản Techcombank nghen", "target": {"intent": "finance.get_balance", "confidence": 0.97, "route": "FAST_PATH", "slots": {"account": "Techcombank"}}}
+{"input": "Trợ lý có tính được tiền lãi vay ngân hàng và lịch trả nợ không?", "target": {"intent": "system.help", "confidence": 0.98, "route": "FAST_PATH", "slots": {}}}
+{"input": "Nè bot, tuần này còn deadline nào chưa làm không giúp mình", "target": {"intent": "task.query_today", "confidence": 0.96, "route": "FAST_PATH", "slots": {"date": "tuần này", "status": "pending"}}}
+{"input": "Nhờ bạn tạo mục tiêu tiết kiệm đi Nhật 60 triệu nhé", "target": {"intent": "finance.savings_goal", "confidence": 0.97, "route": "FAST_PATH", "slots": {"goal_name": "đi Nhật", "target_amount": 60000000}}}
+{"input": "Nè bot, Thêm nhiệm vụ mới: tập gym ngực vai nha", "target": {"intent": "task.create", "confidence": 0.98, "route": "FAST_PATH", "slots": {"title": "tập gym ngực vai", "deadline": "thứ Hai tới", "category": "Cá nhân"}}}
+{"input": "Tôi muốn để dành 4 triệu rưỡi để cưới vợ", "target": {"intent": "finance.savings_goal", "confidence": 0.97, "route": "FAST_PATH", "slots": {"goal_name": "cưới vợ", "target_amount": 4500000}}}
+{"input": "Liệt kê các hạn chót chưa hoàn thành nhé", "target": {"intent": "task.query_deadline", "confidence": 0.97, "route": "FAST_PATH", "slots": {"time_range": "upcoming_48h"}}}
+{"input": "Ghi giùm: thêm việc đi lấy kết quả xét nghiệm lúc 8h sáng thứ Bảy nhé", "target": {"intent": "task.create", "confidence": 0.96, "route": "FAST_PATH", "slots": {"title": "đi lấy kết quả xét nghiệm", "deadline": "08:00 thứ Bảy"}}}
+{"input": "Tạo công việc sửa lỗi responsive trên mobile", "target": {"intent": "task.create", "confidence": 0.98, "route": "FAST_PATH", "slots": {"title": "sửa lỗi responsive trên mobile", "deadline": "tuần sau", "category": "Công việc"}}}
+{"input": "mới sắm đôi giày hết 1 củ rưỡi", "target": {"intent": "finance.add_expense", "confidence": 0.96, "route": "FAST_PATH", "slots": {"amount": 1500000, "category": "mua sắm", "note": "mua giày"}}}
+{"input": "Nhắc nè: Nạp 100k vào MB Bank từ ZaloPay đi", "target": {"intent": "finance.transfer", "confidence": 0.97, "route": "FAST_PATH", "slots": {"amount": 100000, "from_account": "ZaloPay", "to_account": "MB Bank"}}}
+{"input": "Chào buổi sáng, tóm lược công việc và ví tiền giùm tôi", "target": {"intent": "system.greeting_summary", "confidence": 0.98, "route": "FAST_PATH", "slots": {}}}
+{"input": "tuần sau tôi có những deadline nào", "target": {"intent": "task.query_today", "confidence": 0.97, "route": "FAST_PATH", "slots": {"date": "tuần sau", "status": "upcoming"}}}
+{"input": "Nhắc nè: dạo này tui hay xài lố, chỉ cách kiềm lại dựa trên dữ liệu của tui đi với nhé", "target": {"intent": "finance.financial_report", "confidence": 0.95, "route": "REASONING_PATH", "slots": {"analysis_type": "spending_reduction_plan", "request_advice": true}}}
+{"input": "Bảng trả góp sửa nhà 5 củ chia 6 tháng", "target": {"intent": "finance.loan_installment_plan", "confidence": 0.98, "route": "FAST_PATH", "slots": {"principal": 5000000, "term_months": 6, "annual_rate": 0.11, "method": "reducing_balance", "purpose": "sửa nhà"}}}
+{"input": "tính khoản vay 50 triệu 12 tháng lãi 10%/năm", "target": {"intent": "finance.loan_installment_plan", "confidence": 0.98, "route": "FAST_PATH", "slots": {"principal": 50000000, "term_months": 12, "annual_rate": 0.1, "method": "dư nợ giảm dần"}}}
+{"input": "Ghi chú việc mua sữa tươi cho gia đình hạn chót ngày mốt nha", "target": {"intent": "task.create", "confidence": 0.98, "route": "FAST_PATH", "slots": {"title": "mua sữa tươi cho gia đình", "deadline": "ngày mốt", "category": "Gia đình"}}}
+{"input": "Tính kế hoạch trả góp mua điện thoại 4 triệu rưỡi trong 24 tháng lãi 11%", "target": {"intent": "finance.loan_installment_plan", "confidence": 0.98, "route": "FAST_PATH", "slots": {"principal": 4500000, "term_months": 24, "annual_rate": 0.11, "method": "reducing_balance", "purpose": "mua điện thoại"}}}
+{"input": "Ghi giùm: kiểm tra giúp tôi số dư ví momo nha", "target": {"intent": "finance.get_balance", "confidence": 0.98, "route": "FAST_PATH", "slots": {"scope": "wallet", "account": "momo"}}}
+{"input": "vay 700 triệu trong 10 năm lãi 8,3%/năm thì tổng tiền lãi là bao nhiêu", "target": {"intent": "finance.loan_installment_plan", "confidence": 0.96, "route": "FAST_PATH", "slots": {"principal": 700000000, "term_months": 120, "annual_rate": 0.083, "method": "dư nợ giảm dần", "query_focus": "total_interest"}}}
+{"input": "Hôm nay kiếm được 2tr bán đồ cũ", "target": {"intent": "finance.add_income", "confidence": 0.98, "route": "FAST_PATH", "slots": {"amount": 2000000, "source": "bán đồ cũ", "account": "VPBank"}}}
+{"input": "Trợ lý ơi, liệt kê các việc quá hạn của tôi", "target": {"intent": "task.query_today", "confidence": 0.96, "route": "FAST_PATH", "slots": {"date": "all", "status": "overdue"}}}
+{"input": "tạo quỹ tiết kiệm mua laptop 20tr", "target": {"intent": "finance.savings_goal", "confidence": 0.98, "route": "FAST_PATH", "slots": {"goal_name": "mua laptop", "target_amount": 20000000, "currency": "VND"}}}
+{"input": "Nè bot, Nhầm số tiền rồi, hủy lệnh vừa tạo giùm với", "target": {"intent": "system.undo", "confidence": 0.98, "route": "FAST_PATH", "slots": {}}}
+{"input": "Vừa cho Hải mượn 50 nghìn", "target": {"intent": "finance.record_debt", "confidence": 0.96, "route": "FAST_PATH", "slots": {"amount": 50000, "person": "Hải", "debt_type": "lend"}}}
+{"input": "Hôm nay kiếm được 20 củ bán đồ cũ", "target": {"intent": "finance.add_income", "confidence": 0.98, "route": "FAST_PATH", "slots": {"amount": 20000000, "source": "bán đồ cũ", "account": "Momo"}}}
+{"input": "vừa chuyển khoản 1tr5 tiền nhà cho chủ trọ", "target": {"intent": "finance.add_expense", "confidence": 0.96, "route": "FAST_PATH", "slots": {"amount": 1500000, "currency": "VND", "category": "nhà ở", "note": "tiền nhà", "payment_method": "chuyển khoản"}}}
+{"input": "tính đi an giang mùa nước nổi dự toán 2 triệu", "target": {"intent": "cross.plan_expense_task", "confidence": 0.98, "route": "REASONING_PATH", "slots": {"event_name": "đi an giang mùa nước nổi", "budget": 2000000}}}
+{"input": "Đã làm xong nộp slide đồ án AI4Life", "target": {"intent": "task.complete", "confidence": 0.98, "route": "FAST_PATH", "slots": {"title": "nộp slide đồ án AI4Life"}}}
+{"input": "Mới quẹt thẻ 25k mua áo sơ mi", "target": {"intent": "finance.add_expense", "confidence": 0.98, "route": "FAST_PATH", "slots": {"amount": 25000, "category": "mua sắm", "note": "mua áo sơ mi", "account": "ShopeePay"}}}
+{"input": "dự định đi du lịch sapa tuần sau tính tiêu 5 củ", "target": {"intent": "cross.plan_expense_task", "confidence": 0.98, "route": "REASONING_PATH", "slots": {"event_name": "du lịch sapa tuần sau", "budget": 5000000}}}
+{"input": "dựa trên lịch sử thu chi, dự đoán giúp tôi cuối năm này còn dư được bao nhiêu và nên phân bổ vào đâu", "target": {"intent": "finance.financial_report", "confidence": 0.95, "route": "REASONING_PATH", "slots": {"analysis_type": "forecast_and_allocation", "period": "cuối năm", "request_advice": true}}}
+{"input": "Giúp tôi Tóm tắt nhanh số dư và task hôm nay giùm với", "target": {"intent": "system.greeting_summary", "confidence": 0.98, "route": "FAST_PATH", "slots": {}}}
+{"input": "Nộp tiền trọ 40k qua banking", "target": {"intent": "finance.pay_bill", "confidence": 0.98, "route": "FAST_PATH", "slots": {"amount": 40000, "bill_type": "tiền trọ"}}}
+{"input": "Onis ơi, Lọc các task có tag Quan trọng nha", "target": {"intent": "task.query_by_tag", "confidence": 0.98, "route": "FAST_PATH", "slots": {"tag": "Quan trọng"}}}
+{"input": "Mới quẹt thẻ 1 củ rưỡi bún bò", "target": {"intent": "finance.add_expense", "confidence": 0.98, "route": "FAST_PATH", "slots": {"amount": 1500000, "category": "ăn uống", "note": "bún bò", "account": "tiền mặt"}}}
+{"input": "Đặt lịch hẹn phỏng vấn thực tập lúc 9h sáng mai", "target": {"intent": "task.schedule_event", "confidence": 0.97, "route": "FAST_PATH", "slots": {"title": "phỏng vấn thực tập", "start_time": "9h sáng mai", "location": "quán ăn"}}}
+{"input": "Lệnh vừa rồi bị nhầm, hủy bỏ ngay nhé", "target": {"intent": "system.undo", "confidence": 0.98, "route": "FAST_PATH", "slots": {}}}
+{"input": "Kế hoạch chuyển phòng trọ mới và tính toán chi phí 10 củ", "target": {"intent": "cross.plan_expense_task", "confidence": 0.95, "route": "REASONING_PATH", "slots": {"event_name": "chuyển phòng trọ mới", "budget": 10000000}}}
+{"input": "Tiền mua giày sneaker hết 2 lít share cho 7 đứa", "target": {"intent": "finance.split_bill", "confidence": 0.97, "route": "FAST_PATH", "slots": {"total_amount": 200000, "members_count": 7, "description": "mua giày sneaker"}}}
+{"input": "Hôm nay có lịch họp hay làm việc gì không?", "target": {"intent": "task.query_today", "confidence": 0.98, "route": "FAST_PATH", "slots": {"date_filter": "today", "status": "all"}}}
+{"input": "Nhắc tôi gửi báo cáo tài chính cho sếp vào tuần này", "target": {"intent": "task.create", "confidence": 0.98, "route": "FAST_PATH", "slots": {"title": "gửi báo cáo tài chính cho sếp", "deadline": "tuần này", "category": "Công ty"}}}
+{"input": "Trợ lý ơi, Hủy giao dịch vừa ghi nhận tức thì giúp mình", "target": {"intent": "system.undo", "confidence": 0.98, "route": "FAST_PATH", "slots": {}}}
+{"input": "Chỉnh lại ngân sách ăn uống thành 100 củ", "target": {"intent": "finance.update_budget", "confidence": 0.96, "route": "FAST_PATH", "slots": {"category": "ăn uống", "new_limit": 100000000}}}
+{"input": "Tạo task sửa lỗi responsive trên mobile mức độ quan trọng", "target": {"intent": "task.create", "confidence": 0.98, "route": "FAST_PATH", "slots": {"title": "sửa lỗi responsive trên mobile", "deadline": "trưa nay", "category": "Công việc"}}}
+{"input": "bán coin lời 3tr", "target": {"intent": "finance.add_income", "confidence": 0.94, "route": "FAST_PATH", "slots": {"amount": 3000000, "source": "đầu tư coin"}}}
+{"input": "Đã trả 3 củ tiền bún bò qua Momo", "target": {"intent": "finance.add_expense", "confidence": 0.98, "route": "FAST_PATH", "slots": {"amount": 3000000, "category": "ăn uống", "note": "bún bò", "account": "Momo"}}}
+{"input": "Nè bot, Dự toán bảng nợ vay 3 triệu kỳ hạn 12 tháng lãi suất 10% dư nợ giảm dần", "target": {"intent": "finance.loan_installment_plan", "confidence": 0.98, "route": "FAST_PATH", "slots": {"principal": 3000000, "term_months": 12, "annual_rate": 0.1, "method": "reducing_balance", "purpose": "mua xe"}}}
+{"input": "Rút 3 xị từ Techcombank về MB Bank", "target": {"intent": "finance.transfer", "confidence": 0.97, "route": "FAST_PATH", "slots": {"amount": 300000, "from_account": "Techcombank", "to_account": "MB Bank"}}}
+{"input": "Được thưởng 50 củ tiền tiền tip nhé", "target": {"intent": "finance.add_income", "confidence": 0.98, "route": "FAST_PATH", "slots": {"amount": 50000000, "source": "tiền tip", "account": "tiền mặt"}}}
+{"input": "Đã làm xong sửa lỗi responsive trên mobile", "target": {"intent": "task.complete", "confidence": 0.98, "route": "FAST_PATH", "slots": {"title": "sửa lỗi responsive trên mobile"}}}
+{"input": "Ghi giùm: Tiền trà sữa hết 20 củ share cho 2 đứa", "target": {"intent": "finance.split_bill", "confidence": 0.97, "route": "FAST_PATH", "slots": {"total_amount": 20000000, "members_count": 2, "description": "trà sữa"}}}
+{"input": "Bắn 20k từ VPBank qua Techcombank", "target": {"intent": "finance.transfer", "confidence": 0.97, "route": "FAST_PATH", "slots": {"amount": 20000, "from_account": "VPBank", "to_account": "Techcombank"}}}
+{"input": "bà ngoại cho 800 nghìn", "target": {"intent": "finance.add_income", "confidence": 0.94, "route": "FAST_PATH", "slots": {"amount": 800000, "source": "bà ngoại cho"}}}
+{"input": "tính học thêm khóa lập trình flutter dự chi 3 củ", "target": {"intent": "cross.plan_expense_task", "confidence": 0.98, "route": "REASONING_PATH", "slots": {"event_name": "học khóa lập trình flutter", "budget": 3000000}}}
+{"input": "Hóa đơn cơm tấm 5 xị chia đều cho 3 người", "target": {"intent": "finance.split_bill", "confidence": 0.97, "route": "FAST_PATH", "slots": {"total_amount": 500000, "members_count": 3, "description": "cơm tấm"}}}
+{"input": "Nhắc chuyển khoản tiền trọ 1 củ rưỡi ngày mai giùm với", "target": {"intent": "cross.bill_due_reminder", "confidence": 0.97, "route": "FAST_PATH", "slots": {"bill_name": "tiền trọ", "amount": 1500000, "due_date": "ngày mai"}}}
+{"input": "Xem lịch sử chi tiêu mua sắm tuần này", "target": {"intent": "finance.query_transactions", "confidence": 0.96, "route": "FAST_PATH", "slots": {"category": "mua sắm", "time_range": "tuần này"}}}
+{"input": "Làm ơn Liệt kê các giao dịch mua sắm trong tuần trước", "target": {"intent": "finance.query_transactions", "confidence": 0.96, "route": "FAST_PATH", "slots": {"category": "mua sắm", "time_range": "tuần trước"}}}
+{"input": "Nè bot, Tối ưu hóa thời gian biểu tuần tới để kịp deadline với nhé", "target": {"intent": "task.plan_schedule", "confidence": 0.96, "route": "REASONING_PATH", "slots": {"time_frame": "tuần tới"}}}
+{"input": "Giúp tôi gửi xe hôm nay hết 5k với nhé", "target": {"intent": "finance.add_expense", "confidence": 0.95, "route": "FAST_PATH", "slots": {"amount": 5000, "category": "di chuyển", "note": "gửi xe", "date": "hôm nay"}}}
+{"input": "chiều nay vừa mua trà sữa hết 2 củ", "target": {"intent": "finance.add_expense", "confidence": 0.98, "route": "FAST_PATH", "slots": {"amount": 2000000, "category": "đồ uống", "note": "trà sữa", "account": "MB Bank"}}}
+{"input": "mới đi đám cưới bạn mừng 500k", "target": {"intent": "finance.add_expense", "confidence": 0.95, "route": "FAST_PATH", "slots": {"amount": 500000, "category": "quà tặng", "note": "mừng đám cưới bạn"}}}
+{"input": "Xóa bỏ công việc đóng học phí kỳ 1 nghen", "target": {"intent": "task.delete", "confidence": 0.98, "route": "FAST_PATH", "slots": {"title": "đóng học phí kỳ 1", "requires_hitl": true}}}
+{"input": "Phân tích tỷ trọng chi tiêu tháng vừa rồi giúp mình", "target": {"intent": "finance.financial_report", "confidence": 0.96, "route": "REASONING_PATH", "slots": {"period": "tháng vừa rồi"}}}
+{"input": "Onis ơi, bán đồ cũ trên chợ tốt được 3 xị nghen", "target": {"intent": "finance.add_income", "confidence": 0.96, "route": "FAST_PATH", "slots": {"amount": 300000, "source": "bán đồ cũ"}}}
+{"input": "Chia tiền cơm tấm 120k cho 6 người thì mỗi người bao nhiêu", "target": {"intent": "finance.split_bill", "confidence": 0.97, "route": "FAST_PATH", "slots": {"total_amount": 120000, "members_count": 6, "description": "cơm tấm"}}}
+{"input": "Lên lịch định kỳ chạy bộ mỗi sáng 7h", "target": {"intent": "task.create_recurring", "confidence": 0.97, "route": "FAST_PATH", "slots": {"title": "chạy bộ", "recurrence": "mỗi sáng 7h"}}}
+{"input": "Thanh toán nợ 1 củ cho chị Lan xong rồi", "target": {"intent": "finance.debt_repay", "confidence": 0.97, "route": "FAST_PATH", "slots": {"amount": 1000000, "person": "chị Lan"}}}
+{"input": "Lập kế hoạch tổ chức workshop AI ngân sách 5 lít", "target": {"intent": "cross.plan_expense_task", "confidence": 0.95, "route": "REASONING_PATH", "slots": {"event_name": "tổ chức workshop AI", "budget": 500000}}}
+{"input": "Giúp tôi Check task ngày hôm nay giúp mình với nhé", "target": {"intent": "task.query_today", "confidence": 0.98, "route": "FAST_PATH", "slots": {"date_filter": "today", "status": "pending"}}}
+{"input": "Bảng trả góp mua điện thoại 15 củ chia 36 tháng", "target": {"intent": "finance.loan_installment_plan", "confidence": 0.98, "route": "FAST_PATH", "slots": {"principal": 15000000, "term_months": 36, "annual_rate": 0.14, "method": "reducing_balance", "purpose": "mua điện thoại"}}}
+{"input": "tôi có nợ ai không", "target": {"intent": "finance.query_debt", "confidence": 0.98, "route": "FAST_PATH", "slots": {"debt_type": "borrow"}}}
+{"input": "Trợ lý ơi, đã làm xong việc đăng ký môn học rồi giúp mình", "target": {"intent": "task.complete", "confidence": 0.97, "route": "FAST_PATH", "slots": {"title": "đăng ký môn học"}}}
+{"input": "kiểm tra xem tôi có đang vay tiền ai không", "target": {"intent": "finance.query_debt", "confidence": 0.98, "route": "FAST_PATH", "slots": {"debt_type": "borrow"}}}
+{"input": "Số dư hiện tại của ZaloPay còn bao nhiêu?", "target": {"intent": "finance.get_balance", "confidence": 0.97, "route": "FAST_PATH", "slots": {"account": "ZaloPay"}}}
+{"input": "Nhắc nè: đã gửi mail cho sếp xong nghen", "target": {"intent": "task.complete", "confidence": 0.95, "route": "FAST_PATH", "slots": {"title": "gửi mail cho sếp"}}}
+{"input": "nhắc tôi gọi điện cho bác sĩ lúc 10h sáng mai", "target": {"intent": "task.create", "confidence": 0.97, "route": "FAST_PATH", "slots": {"title": "gọi điện cho bác sĩ", "deadline": "10:00 ngày mai"}}}
+{"input": "Kiểm tra các khoản tiêu cho ăn uống tháng này", "target": {"intent": "finance.query_transactions", "confidence": 0.96, "route": "FAST_PATH", "slots": {"category": "ăn uống", "time_range": "tháng này"}}}
+{"input": "Giúp tôi Nhắc tôi đọc sách 30 phút vào mỗi ngày nha", "target": {"intent": "task.create_recurring", "confidence": 0.97, "route": "FAST_PATH", "slots": {"title": "đọc sách 30 phút", "recurrence": "mỗi ngày"}}}
+{"input": "Làm ơn lên kế hoạch đi phượt bằng xe ga kinh phí 1tr5 nha", "target": {"intent": "cross.plan_expense_task", "confidence": 0.98, "route": "REASONING_PATH", "slots": {"event_name": "đi phượt bằng xe ga", "budget": 1500000}}}
+{"input": "Đã trả 35 nghìn cho thằng Nam", "target": {"intent": "finance.debt_repay", "confidence": 0.97, "route": "FAST_PATH", "slots": {"amount": 35000, "person": "thằng Nam"}}}
+{"input": "Note lại: Làm thế nào để tạo công việc lặp lại hàng ngày? nhé", "target": {"intent": "system.help", "confidence": 0.98, "route": "FAST_PATH", "slots": {}}}
+{"input": "Trợ lý ơi, Kiểm tra các khoản tiêu cho mua sắm tháng trước nhé", "target": {"intent": "finance.query_transactions", "confidence": 0.96, "route": "FAST_PATH", "slots": {"category": "mua sắm", "time_range": "tháng trước"}}}
+{"input": "làm part-time tuần này được 1tr6 nghen", "target": {"intent": "finance.add_income", "confidence": 0.96, "route": "FAST_PATH", "slots": {"amount": 1600000, "source": "part-time", "period": "tuần này"}}}
+{"input": "Làm ơn Check số dư khả dụng Vietcombank đi", "target": {"intent": "finance.get_balance", "confidence": 0.97, "route": "FAST_PATH", "slots": {"account": "Vietcombank"}}}
+{"input": "đóng tiền điện tháng này 850k", "target": {"intent": "finance.add_expense", "confidence": 0.97, "route": "FAST_PATH", "slots": {"amount": 850000, "category": "hóa đơn", "note": "tiền điện"}}}
+{"input": "Note lại: Sắp xếp thứ tự ưu tiên các việc thứ 7 theo ma trận Eisenhower đi", "target": {"intent": "task.plan_schedule", "confidence": 0.96, "route": "REASONING_PATH", "slots": {"time_frame": "thứ 7"}}}
+{"input": "đánh dấu hoàn thành việc đặt vé máy bay giúp tôi", "target": {"intent": "task.complete", "confidence": 0.96, "route": "FAST_PATH", "slots": {"title": "đặt vé máy bay"}}}
+{"input": "Xóa bỏ công việc họp nhóm dự án OnisAgent", "target": {"intent": "task.delete", "confidence": 0.98, "route": "FAST_PATH", "slots": {"title": "họp nhóm dự án OnisAgent", "requires_hitl": true}}}
+{"input": "Ghi giùm: Cho xem tổng tài sản hiện có trong all giùm với", "target": {"intent": "finance.get_balance", "confidence": 0.97, "route": "FAST_PATH", "slots": {"account": "all"}}}
+{"input": "Ăn gọi GrabCar hết 2 xị chia 8", "target": {"intent": "finance.split_bill", "confidence": 0.97, "route": "FAST_PATH", "slots": {"total_amount": 200000, "members_count": 8, "description": "gọi GrabCar"}}}
+{"input": "trưa nay ăn cơm tấm hết 35 nghìn", "target": {"intent": "finance.add_expense", "confidence": 0.97, "route": "FAST_PATH", "slots": {"amount": 35000, "currency": "VND", "category": "ăn uống", "note": "cơm tấm trưa"}}}
+{"input": "tổng dư nợ hiện tại của tôi", "target": {"intent": "finance.query_debt", "confidence": 0.98, "route": "FAST_PATH", "slots": {"debt_type": "borrow"}}}
+{"input": "Nhắc nè: Đã đóng tiền internet 50 củ nhé", "target": {"intent": "finance.pay_bill", "confidence": 0.98, "route": "FAST_PATH", "slots": {"amount": 50000000, "bill_type": "tiền internet"}}}
+{"input": "Lên lịch định kỳ đọc sách 30 phút mỗi sáng 7h", "target": {"intent": "task.create_recurring", "confidence": 0.97, "route": "FAST_PATH", "slots": {"title": "đọc sách 30 phút", "recurrence": "mỗi sáng 7h"}}}
+{"input": "Tăng ngân sách mua sắm lên 3 xị", "target": {"intent": "finance.update_budget", "confidence": 0.96, "route": "FAST_PATH", "slots": {"category": "mua sắm", "new_limit": 300000}}}
+{"input": "Được thưởng 3 củ rưỡi tiền bố mẹ cho", "target": {"intent": "finance.add_income", "confidence": 0.98, "route": "FAST_PATH", "slots": {"amount": 3500000, "source": "bố mẹ cho", "account": "Momo"}}}
+{"input": "Nhắc tôi đóng học phí 80 ngàn vào ngày 25", "target": {"intent": "cross.bill_due_reminder", "confidence": 0.97, "route": "FAST_PATH", "slots": {"bill_name": "học phí", "amount": 80000, "due_date": "ngày 25"}}}
+{"input": "Có những task nào gắn nhãn Đồ án nhé", "target": {"intent": "task.query_by_tag", "confidence": 0.97, "route": "FAST_PATH", "slots": {"tag": "Đồ án"}}}
+{"input": "vay tiêu dùng 35 triệu, 9 tháng, lãi 18%/năm, tính tiền góp từng kỳ", "target": {"intent": "finance.loan_installment_plan", "confidence": 0.98, "route": "FAST_PATH", "slots": {"principal": 35000000, "term_months": 9, "annual_rate": 0.18, "method": "dư nợ giảm dần", "purpose": "tiêu dùng"}}}
+{"input": "lập quỹ học phí cho con 60 triệu, hạn tháng 8", "target": {"intent": "finance.savings_goal", "confidence": 0.96, "route": "FAST_PATH", "slots": {"goal_name": "học phí cho con", "target_amount": 60000000, "deadline": "tháng 8"}}}
+{"input": "Trợ lý ơi, Báo cáo đầu ngày cho tôi nhé", "target": {"intent": "system.greeting_summary", "confidence": 0.98, "route": "FAST_PATH", "slots": {}}}
+{"input": "Hoãn đóng học phí kỳ 1 sang 20h tối mai", "target": {"intent": "task.reschedule", "confidence": 0.96, "route": "FAST_PATH", "slots": {"title": "đóng học phí kỳ 1", "new_deadline": "20h tối mai"}}}
+{"input": "Trợ lý ơi, Bắn 1 củ từ Techcombank qua ZaloPay", "target": {"intent": "finance.transfer", "confidence": 0.97, "route": "FAST_PATH", "slots": {"amount": 1000000, "from_account": "Techcombank", "to_account": "ZaloPay"}}}
+{"input": "vay 30 triệu trả trong 6 tháng lãi 8%/năm, tính giúp tôi", "target": {"intent": "finance.loan_installment_plan", "confidence": 0.98, "route": "FAST_PATH", "slots": {"principal": 30000000, "term_months": 6, "annual_rate": 0.08, "method": "dư nợ giảm dần"}}}
+{"input": "Tính kế hoạch trả góp mua điện thoại 50 củ trong 18 tháng lãi 12%", "target": {"intent": "finance.loan_installment_plan", "confidence": 0.98, "route": "FAST_PATH", "slots": {"principal": 50000000, "term_months": 18, "annual_rate": 0.12, "method": "reducing_balance", "purpose": "mua điện thoại"}}}
+{"input": "Làm ơn Giảm hạn mức mua sắm xuống còn 3 củ rưỡi giúp mình", "target": {"intent": "finance.update_budget", "confidence": 0.96, "route": "FAST_PATH", "slots": {"category": "mua sắm", "new_limit": 3500000}}}
+{"input": "Note lại: Hôm nay kiếm được 20 củ bán đồ cũ với nhé", "target": {"intent": "finance.add_income", "confidence": 0.98, "route": "FAST_PATH", "slots": {"amount": 20000000, "source": "bán đồ cũ", "account": "Momo"}}}
+{"input": "Hoàn tất sửa lỗi responsive trên mobile rồi nè", "target": {"intent": "task.complete", "confidence": 0.98, "route": "FAST_PATH", "slots": {"title": "sửa lỗi responsive trên mobile"}}}
+{"input": "ê nhắc tao đi đổ xăng trước khi về nhà chiều nay", "target": {"intent": "task.create", "confidence": 0.95, "route": "FAST_PATH", "slots": {"title": "đi đổ xăng", "deadline": "chiều nay"}}}
+{"input": "Onis ơi, tôi nên cắt giảm khoản nào để cuối năm dư được 20 triệu nha", "target": {"intent": "finance.financial_report", "confidence": 0.96, "route": "REASONING_PATH", "slots": {"analysis_type": "saving_planning", "period": "đến cuối năm", "target_saving": 20000000}}}
+{"input": "Ghi giùm: Lên danh sách việc hôm nay với nhé", "target": {"intent": "task.query_today", "confidence": 0.98, "route": "FAST_PATH", "slots": {"date_filter": "today", "status": "pending"}}}
+{"input": "Vừa tiêu 40k cho đi siêu thị Winmart", "target": {"intent": "finance.add_expense", "confidence": 0.98, "route": "FAST_PATH", "slots": {"amount": 40000, "category": "ăn uống", "note": "đi siêu thị Winmart", "account": "VPBank"}}}
+{"input": "Hoãn đọc 2 chương sách tâm lý sang Chủ nhật tuần này", "target": {"intent": "task.reschedule", "confidence": 0.96, "route": "FAST_PATH", "slots": {"title": "đọc 2 chương sách tâm lý", "new_deadline": "Chủ nhật tuần này"}}}
+{"input": "ví ZaloPay đang còn bao nhiêu tiền", "target": {"intent": "finance.get_balance", "confidence": 0.98, "route": "FAST_PATH", "slots": {"scope": "wallet", "account": "ZaloPay"}}}
+{"input": "Nhờ bạn Dự toán bảng nợ vay 1tr2 kỳ hạn 24 tháng lãi suất 10% dư nợ giảm dần", "target": {"intent": "finance.loan_installment_plan", "confidence": 0.98, "route": "FAST_PATH", "slots": {"principal": 1200000, "term_months": 24, "annual_rate": 0.1, "method": "reducing_balance", "purpose": "sửa nhà"}}}
+{"input": "Nhờ bạn Hoãn đọc 2 chương sách tâm lý sang Chủ nhật tuần này", "target": {"intent": "task.reschedule", "confidence": 0.96, "route": "FAST_PATH", "slots": {"title": "đọc 2 chương sách tâm lý", "new_deadline": "Chủ nhật tuần này"}}}
+{"input": "Tôi kiếm được bao nhiêu trong kỳ này", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi kiếm được bao nhiêu trong kỳ này", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi kiếm được bao nhiêu trong kỳ này", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi kiếm được bao nhiêu trong kỳ này", "target": {"intent": "finance.query_income", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi tốn bao nhiêu tiền trong kỳ này", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi tốn bao nhiêu tiền trong kỳ này", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi tốn bao nhiêu tiền trong kỳ này", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi tốn bao nhiêu tiền trong kỳ này", "target": {"intent": "finance.query_expense", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tháng này nhóm nhà ở hết bao nhiêu", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tháng này nhóm nhà ở hết bao nhiêu", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tháng này nhóm nhà ở hết bao nhiêu", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tháng này nhóm nhà ở hết bao nhiêu", "target": {"intent": "finance.query_category_total", "route": "FAST_PATH", "slots": {}}}
+{"input": "Ngân sách đã thiết lập gồm những khoản nào", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, ngân sách đã thiết lập gồm những khoản nào", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: ngân sách đã thiết lập gồm những khoản nào", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: ngân sách đã thiết lập gồm những khoản nào", "target": {"intent": "finance.query_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Mục tiêu mua xe đã góp được bao nhiêu", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, mục tiêu mua xe đã góp được bao nhiêu", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: mục tiêu mua xe đã góp được bao nhiêu", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: mục tiêu mua xe đã góp được bao nhiêu", "target": {"intent": "finance.query_savings_progress", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tháng trước tiêu nhiều hơn tháng này không", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tháng trước tiêu nhiều hơn tháng này không", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tháng trước tiêu nhiều hơn tháng này không", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tháng trước tiêu nhiều hơn tháng này không", "target": {"intent": "finance.compare_periods", "route": "FAST_PATH", "slots": {}}}
+{"input": "Khoản nào ngốn ngân sách nhiều nhất", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, khoản nào ngốn ngân sách nhiều nhất", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: khoản nào ngốn ngân sách nhiều nhất", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: khoản nào ngốn ngân sách nhiều nhất", "target": {"intent": "finance.top_expenses", "route": "FAST_PATH", "slots": {}}}
+{"input": "Ngày đến hạn của hóa đơn định kỳ là khi nào", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, ngày đến hạn của hóa đơn định kỳ là khi nào", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: ngày đến hạn của hóa đơn định kỳ là khi nào", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: ngày đến hạn của hóa đơn định kỳ là khi nào", "target": {"intent": "finance.query_recurring_bills", "route": "FAST_PATH", "slots": {}}}
+{"input": "Có đủ tiền để trả khoản 1 triệu hôm nay không", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, có đủ tiền để trả khoản 1 triệu hôm nay không", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: có đủ tiền để trả khoản 1 triệu hôm nay không", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: có đủ tiền để trả khoản 1 triệu hôm nay không", "target": {"intent": "finance.affordability_check", "route": "FAST_PATH", "slots": {}}}
+{"input": "Với tốc độ tiết kiệm hiện tại bao giờ đủ tiền mua xe", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, với tốc độ tiết kiệm hiện tại bao giờ đủ tiền mua xe", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: với tốc độ tiết kiệm hiện tại bao giờ đủ tiền mua xe", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: với tốc độ tiết kiệm hiện tại bao giờ đủ tiền mua xe", "target": {"intent": "finance.savings_projection", "route": "FAST_PATH", "slots": {}}}
+{"input": "Thu nhập nào được miễn thuế cá nhân", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, thu nhập nào được miễn thuế cá nhân", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: thu nhập nào được miễn thuế cá nhân", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: thu nhập nào được miễn thuế cá nhân", "target": {"intent": "finance.tax_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Một lượng vàng hiện có giá mấy đồng", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, một lượng vàng hiện có giá mấy đồng", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: một lượng vàng hiện có giá mấy đồng", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: một lượng vàng hiện có giá mấy đồng", "target": {"intent": "finance.market_price", "route": "FAST_PATH", "slots": {}}}
+{"input": "Đồng won Hàn Quốc quy đổi ra VND thế nào", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, đồng won Hàn Quốc quy đổi ra VND thế nào", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: đồng won Hàn Quốc quy đổi ra VND thế nào", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: đồng won Hàn Quốc quy đổi ra VND thế nào", "target": {"intent": "finance.exchange_rate", "route": "FAST_PATH", "slots": {}}}
+{"input": "Cổ phiếu ngân hàng có đáng mua không", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, cổ phiếu ngân hàng có đáng mua không", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: cổ phiếu ngân hàng có đáng mua không", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: cổ phiếu ngân hàng có đáng mua không", "target": {"intent": "finance.investment_question", "route": "FAST_PATH", "slots": {}}}
+{"input": "Có bao nhiêu việc đã quá hạn", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, có bao nhiêu việc đã quá hạn", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: có bao nhiêu việc đã quá hạn", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: có bao nhiêu việc đã quá hạn", "target": {"intent": "task.query_overdue", "route": "FAST_PATH", "slots": {}}}
+{"input": "Có bao nhiêu hạn chót sắp tới", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, có bao nhiêu hạn chót sắp tới", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: có bao nhiêu hạn chót sắp tới", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: có bao nhiêu hạn chót sắp tới", "target": {"intent": "task.query_upcoming", "route": "FAST_PATH", "slots": {}}}
+{"input": "Lọc việc theo mức độ ưu tiên", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, lọc việc theo mức độ ưu tiên", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: lọc việc theo mức độ ưu tiên", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: lọc việc theo mức độ ưu tiên", "target": {"intent": "task.query_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi đặt những việc lặp mỗi tháng nào", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi đặt những việc lặp mỗi tháng nào", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi đặt những việc lặp mỗi tháng nào", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi đặt những việc lặp mỗi tháng nào", "target": {"intent": "task.query_recurring", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xem danh sách việc của dự án mới", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xem danh sách việc của dự án mới", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xem danh sách việc của dự án mới", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xem danh sách việc của dự án mới", "target": {"intent": "task.query_project", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xem bảng tổng hợp việc chưa xong", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xem bảng tổng hợp việc chưa xong", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xem bảng tổng hợp việc chưa xong", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xem bảng tổng hợp việc chưa xong", "target": {"intent": "task.summary", "route": "FAST_PATH", "slots": {}}}
+{"input": "Việc nào cần giải quyết trước tiên", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, việc nào cần giải quyết trước tiên", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: việc nào cần giải quyết trước tiên", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: việc nào cần giải quyết trước tiên", "target": {"intent": "task.prioritize", "route": "FAST_PATH", "slots": {}}}
+{"input": "Ước tính effort cho danh sách task", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, ước tính effort cho danh sách task", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: ước tính effort cho danh sách task", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: ước tính effort cho danh sách task", "target": {"intent": "task.estimate_workload", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xem các khoảng thời gian chưa có lịch", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xem các khoảng thời gian chưa có lịch", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xem các khoảng thời gian chưa có lịch", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xem các khoảng thời gian chưa có lịch", "target": {"intent": "task.find_free_time", "route": "FAST_PATH", "slots": {}}}
+{"input": "Liệt kê cuộc họp trong lịch Google tuần tới", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, liệt kê cuộc họp trong lịch Google tuần tới", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: liệt kê cuộc họp trong lịch Google tuần tới", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: liệt kê cuộc họp trong lịch Google tuần tới", "target": {"intent": "task.external_calendar", "route": "FAST_PATH", "slots": {}}}
+{"input": "Viết mail nhắc đối tác thanh toán", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, viết mail nhắc đối tác thanh toán", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: viết mail nhắc đối tác thanh toán", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: viết mail nhắc đối tác thanh toán", "target": {"intent": "task.external_email", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tin tức công nghệ mới nhất có gì", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Onis ơi, tin tức công nghệ mới nhất có gì", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tin tức công nghệ mới nhất có gì", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tin tức công nghệ mới nhất có gì", "target": {"intent": "system.general_chat", "route": "REASONING_PATH", "slots": {}}}
+{"input": "Điều chỉnh số tiền giao dịch này", "target": {"intent": "finance.update_transaction", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, điều chỉnh số tiền giao dịch này", "target": {"intent": "finance.update_transaction", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: điều chỉnh số tiền giao dịch này", "target": {"intent": "finance.update_transaction", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: điều chỉnh số tiền giao dịch này", "target": {"intent": "finance.update_transaction", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xóa khoản chi gần nhất", "target": {"intent": "finance.delete_transaction", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xóa khoản chi gần nhất", "target": {"intent": "finance.delete_transaction", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xóa khoản chi gần nhất", "target": {"intent": "finance.delete_transaction", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xóa khoản chi gần nhất", "target": {"intent": "finance.delete_transaction", "route": "FAST_PATH", "slots": {}}}
+{"input": "Chi tiết giao dịch cuối cùng ra sao", "target": {"intent": "finance.get_transaction", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, chi tiết giao dịch cuối cùng ra sao", "target": {"intent": "finance.get_transaction", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: chi tiết giao dịch cuối cùng ra sao", "target": {"intent": "finance.get_transaction", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: chi tiết giao dịch cuối cùng ra sao", "target": {"intent": "finance.get_transaction", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xếp khoản này vào danh mục giáo dục", "target": {"intent": "finance.categorize_transaction", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xếp khoản này vào danh mục giáo dục", "target": {"intent": "finance.categorize_transaction", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xếp khoản này vào danh mục giáo dục", "target": {"intent": "finance.categorize_transaction", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xếp khoản này vào danh mục giáo dục", "target": {"intent": "finance.categorize_transaction", "route": "FAST_PATH", "slots": {}}}
+{"input": "Cửa hàng hoàn tiền mua áo cho tôi", "target": {"intent": "finance.record_refund", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, cửa hàng hoàn tiền mua áo cho tôi", "target": {"intent": "finance.record_refund", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: cửa hàng hoàn tiền mua áo cho tôi", "target": {"intent": "finance.record_refund", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: cửa hàng hoàn tiền mua áo cho tôi", "target": {"intent": "finance.record_refund", "route": "FAST_PATH", "slots": {}}}
+{"input": "Mức chi có đi lên qua các kỳ không", "target": {"intent": "finance.spending_trend", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, mức chi có đi lên qua các kỳ không", "target": {"intent": "finance.spending_trend", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: mức chi có đi lên qua các kỳ không", "target": {"intent": "finance.spending_trend", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: mức chi có đi lên qua các kỳ không", "target": {"intent": "finance.spending_trend", "route": "FAST_PATH", "slots": {}}}
+{"input": "Giao dịch nào khác thường so với mọi khi", "target": {"intent": "finance.unusual_spending", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, giao dịch nào khác thường so với mọi khi", "target": {"intent": "finance.unusual_spending", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: giao dịch nào khác thường so với mọi khi", "target": {"intent": "finance.unusual_spending", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: giao dịch nào khác thường so với mọi khi", "target": {"intent": "finance.unusual_spending", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bỏ hạn mức cho danh mục giáo dục", "target": {"intent": "finance.delete_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, bỏ hạn mức cho danh mục giáo dục", "target": {"intent": "finance.delete_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: bỏ hạn mức cho danh mục giáo dục", "target": {"intent": "finance.delete_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: bỏ hạn mức cho danh mục giáo dục", "target": {"intent": "finance.delete_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Còn bao nhiêu trước khi hết ngân sách", "target": {"intent": "finance.remaining_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, còn bao nhiêu trước khi hết ngân sách", "target": {"intent": "finance.remaining_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: còn bao nhiêu trước khi hết ngân sách", "target": {"intent": "finance.remaining_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: còn bao nhiêu trước khi hết ngân sách", "target": {"intent": "finance.remaining_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Báo xem khoản chi vượt budget không", "target": {"intent": "finance.check_budget_limit", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, báo xem khoản chi vượt budget không", "target": {"intent": "finance.check_budget_limit", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: báo xem khoản chi vượt budget không", "target": {"intent": "finance.check_budget_limit", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: báo xem khoản chi vượt budget không", "target": {"intent": "finance.check_budget_limit", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xếp tiền dự kiến vào từng danh mục", "target": {"intent": "finance.allocate_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xếp tiền dự kiến vào từng danh mục", "target": {"intent": "finance.allocate_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xếp tiền dự kiến vào từng danh mục", "target": {"intent": "finance.allocate_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xếp tiền dự kiến vào từng danh mục", "target": {"intent": "finance.allocate_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tính khả năng vượt ngân sách trong tháng", "target": {"intent": "finance.forecast_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tính khả năng vượt ngân sách trong tháng", "target": {"intent": "finance.forecast_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tính khả năng vượt ngân sách trong tháng", "target": {"intent": "finance.forecast_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tính khả năng vượt ngân sách trong tháng", "target": {"intent": "finance.forecast_budget", "route": "FAST_PATH", "slots": {}}}
+{"input": "Báo trước khi dùng hết ngân sách", "target": {"intent": "finance.set_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, báo trước khi dùng hết ngân sách", "target": {"intent": "finance.set_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: báo trước khi dùng hết ngân sách", "target": {"intent": "finance.set_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: báo trước khi dùng hết ngân sách", "target": {"intent": "finance.set_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Sửa lại mốc tiền của quỹ mua máy ảnh", "target": {"intent": "finance.update_saving_goal", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, sửa lại mốc tiền của quỹ mua máy ảnh", "target": {"intent": "finance.update_saving_goal", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: sửa lại mốc tiền của quỹ mua máy ảnh", "target": {"intent": "finance.update_saving_goal", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: sửa lại mốc tiền của quỹ mua máy ảnh", "target": {"intent": "finance.update_saving_goal", "route": "FAST_PATH", "slots": {}}}
+{"input": "Hủy bỏ mục tiêu dành dụm cũ", "target": {"intent": "finance.delete_saving_goal", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, hủy bỏ mục tiêu dành dụm cũ", "target": {"intent": "finance.delete_saving_goal", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: hủy bỏ mục tiêu dành dụm cũ", "target": {"intent": "finance.delete_saving_goal", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: hủy bỏ mục tiêu dành dụm cũ", "target": {"intent": "finance.delete_saving_goal", "route": "FAST_PATH", "slots": {}}}
+{"input": "Cộng thêm 2 triệu vào mục tiêu du lịch", "target": {"intent": "finance.add_saving_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, cộng thêm 2 triệu vào mục tiêu du lịch", "target": {"intent": "finance.add_saving_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: cộng thêm 2 triệu vào mục tiêu du lịch", "target": {"intent": "finance.add_saving_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: cộng thêm 2 triệu vào mục tiêu du lịch", "target": {"intent": "finance.add_saving_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Rút một phần tiền tích lũy", "target": {"intent": "finance.withdraw_savings", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, rút một phần tiền tích lũy", "target": {"intent": "finance.withdraw_savings", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: rút một phần tiền tích lũy", "target": {"intent": "finance.withdraw_savings", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: rút một phần tiền tích lũy", "target": {"intent": "finance.withdraw_savings", "route": "FAST_PATH", "slots": {}}}
+{"input": "Ước tính tiền lãi tiết kiệm 12 tháng", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, ước tính tiền lãi tiết kiệm 12 tháng", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: ước tính tiền lãi tiết kiệm 12 tháng", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: ước tính tiền lãi tiết kiệm 12 tháng", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}}
+{"input": "Cập nhật nội dung công việc dự án", "target": {"intent": "task.update", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, cập nhật nội dung công việc dự án", "target": {"intent": "task.update", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: cập nhật nội dung công việc dự án", "target": {"intent": "task.update", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: cập nhật nội dung công việc dự án", "target": {"intent": "task.update", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bỏ dấu hoàn thành của task này", "target": {"intent": "task.reopen", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, bỏ dấu hoàn thành của task này", "target": {"intent": "task.reopen", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: bỏ dấu hoàn thành của task này", "target": {"intent": "task.reopen", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: bỏ dấu hoàn thành của task này", "target": {"intent": "task.reopen", "route": "FAST_PATH", "slots": {}}}
+{"input": "Công việc gần nhất được ghi thế nào", "target": {"intent": "task.get", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, công việc gần nhất được ghi thế nào", "target": {"intent": "task.get", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: công việc gần nhất được ghi thế nào", "target": {"intent": "task.get", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: công việc gần nhất được ghi thế nào", "target": {"intent": "task.get", "route": "FAST_PATH", "slots": {}}}
+{"input": "Hạ mức ưu tiên công việc vừa tạo", "target": {"intent": "task.set_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, hạ mức ưu tiên công việc vừa tạo", "target": {"intent": "task.set_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: hạ mức ưu tiên công việc vừa tạo", "target": {"intent": "task.set_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: hạ mức ưu tiên công việc vừa tạo", "target": {"intent": "task.set_priority", "route": "FAST_PATH", "slots": {}}}
+{"input": "Ấn định hạn chót của nhiệm vụ", "target": {"intent": "task.set_deadline", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, ấn định hạn chót của nhiệm vụ", "target": {"intent": "task.set_deadline", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: ấn định hạn chót của nhiệm vụ", "target": {"intent": "task.set_deadline", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: ấn định hạn chót của nhiệm vụ", "target": {"intent": "task.set_deadline", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bổ sung subtask chuẩn bị dữ liệu", "target": {"intent": "task.create_subtask", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, bổ sung subtask chuẩn bị dữ liệu", "target": {"intent": "task.create_subtask", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: bổ sung subtask chuẩn bị dữ liệu", "target": {"intent": "task.create_subtask", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: bổ sung subtask chuẩn bị dữ liệu", "target": {"intent": "task.create_subtask", "route": "FAST_PATH", "slots": {}}}
+{"input": "Đưa công việc cho đồng nghiệp xử lý", "target": {"intent": "task.assign", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, đưa công việc cho đồng nghiệp xử lý", "target": {"intent": "task.assign", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: đưa công việc cho đồng nghiệp xử lý", "target": {"intent": "task.assign", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: đưa công việc cho đồng nghiệp xử lý", "target": {"intent": "task.assign", "route": "FAST_PATH", "slots": {}}}
+{"input": "Sửa tên buổi họp nhóm", "target": {"intent": "task.update_event", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, sửa tên buổi họp nhóm", "target": {"intent": "task.update_event", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: sửa tên buổi họp nhóm", "target": {"intent": "task.update_event", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: sửa tên buổi họp nhóm", "target": {"intent": "task.update_event", "route": "FAST_PATH", "slots": {}}}
+{"input": "Loại cuộc hẹn thứ sáu", "target": {"intent": "task.delete_event", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, loại cuộc hẹn thứ sáu", "target": {"intent": "task.delete_event", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: loại cuộc hẹn thứ sáu", "target": {"intent": "task.delete_event", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: loại cuộc hẹn thứ sáu", "target": {"intent": "task.delete_event", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xem sự kiện kế tiếp trên lịch", "target": {"intent": "task.get_event", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xem sự kiện kế tiếp trên lịch", "target": {"intent": "task.get_event", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xem sự kiện kế tiếp trên lịch", "target": {"intent": "task.get_event", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xem sự kiện kế tiếp trên lịch", "target": {"intent": "task.get_event", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xem các cuộc hẹn xếp chồng", "target": {"intent": "task.detect_schedule_conflict", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xem các cuộc hẹn xếp chồng", "target": {"intent": "task.detect_schedule_conflict", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xem các cuộc hẹn xếp chồng", "target": {"intent": "task.detect_schedule_conflict", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xem các cuộc hẹn xếp chồng", "target": {"intent": "task.detect_schedule_conflict", "route": "FAST_PATH", "slots": {}}}
+{"input": "Sửa lịch nhắc đóng tiền điện", "target": {"intent": "task.update_reminder", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, sửa lịch nhắc đóng tiền điện", "target": {"intent": "task.update_reminder", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: sửa lịch nhắc đóng tiền điện", "target": {"intent": "task.update_reminder", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: sửa lịch nhắc đóng tiền điện", "target": {"intent": "task.update_reminder", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xóa reminder vừa tạo", "target": {"intent": "task.delete_reminder", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xóa reminder vừa tạo", "target": {"intent": "task.delete_reminder", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xóa reminder vừa tạo", "target": {"intent": "task.delete_reminder", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xóa reminder vừa tạo", "target": {"intent": "task.delete_reminder", "route": "FAST_PATH", "slots": {}}}
+{"input": "Snooze lời nhắc này", "target": {"intent": "task.snooze_reminder", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, snooze lời nhắc này", "target": {"intent": "task.snooze_reminder", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: snooze lời nhắc này", "target": {"intent": "task.snooze_reminder", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: snooze lời nhắc này", "target": {"intent": "task.snooze_reminder", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi đã hoàn tất việc được nhắc", "target": {"intent": "task.complete_reminder", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi đã hoàn tất việc được nhắc", "target": {"intent": "task.complete_reminder", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi đã hoàn tất việc được nhắc", "target": {"intent": "task.complete_reminder", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi đã hoàn tất việc được nhắc", "target": {"intent": "task.complete_reminder", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm rõ từng bước để hoàn thành task", "target": {"intent": "task.break_down", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, làm rõ từng bước để hoàn thành task", "target": {"intent": "task.break_down", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: làm rõ từng bước để hoàn thành task", "target": {"intent": "task.break_down", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: làm rõ từng bước để hoàn thành task", "target": {"intent": "task.break_down", "route": "FAST_PATH", "slots": {}}}
+{"input": "Theo dõi hai giờ làm slide", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, theo dõi hai giờ làm slide", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: theo dõi hai giờ làm slide", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: theo dõi hai giờ làm slide", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi đã tạo những nhắc nhở nào", "target": {"intent": "task.list_reminders", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi đã tạo những nhắc nhở nào", "target": {"intent": "task.list_reminders", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi đã tạo những nhắc nhở nào", "target": {"intent": "task.list_reminders", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi đã tạo những nhắc nhở nào", "target": {"intent": "task.list_reminders", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn ghi nhớ thông tin này nhé", "target": {"intent": "system.remember_information", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, bạn ghi nhớ thông tin này nhé", "target": {"intent": "system.remember_information", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: bạn ghi nhớ thông tin này nhé", "target": {"intent": "system.remember_information", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: bạn ghi nhớ thông tin này nhé", "target": {"intent": "system.remember_information", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi muốn bạn quên điều này", "target": {"intent": "system.forget_information", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi muốn bạn quên điều này", "target": {"intent": "system.forget_information", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi muốn bạn quên điều này", "target": {"intent": "system.forget_information", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi muốn bạn quên điều này", "target": {"intent": "system.forget_information", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xem lại những điều bạn nhớ về tôi", "target": {"intent": "system.recall_information", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xem lại những điều bạn nhớ về tôi", "target": {"intent": "system.recall_information", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xem lại những điều bạn nhớ về tôi", "target": {"intent": "system.recall_information", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xem lại những điều bạn nhớ về tôi", "target": {"intent": "system.recall_information", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi chấp thuận thay đổi này", "target": {"intent": "system.confirm_action", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi chấp thuận thay đổi này", "target": {"intent": "system.confirm_action", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi chấp thuận thay đổi này", "target": {"intent": "system.confirm_action", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi chấp thuận thay đổi này", "target": {"intent": "system.confirm_action", "route": "FAST_PATH", "slots": {}}}
+{"input": "Từ chối hành động này", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, từ chối hành động này", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: từ chối hành động này", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: từ chối hành động này", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}}

@@ -6,6 +6,7 @@ Tài liệu này mô tả mã nguồn trong repository tại thời điểm cậ
 
 | Tài liệu | Nội dung |
 |---|---|
+| [Tiến trình làm việc](SESSION_PROGRESS.md) | Điểm bắt đầu cho session mới: trạng thái, kết quả, việc còn mở |
 | [Tổng quan](overview.md) | Mục tiêu, tính năng đã có, giới hạn |
 | [Cài đặt và chạy](getting-started.md) | Docker Compose, cấu hình, URL, lỗi thường gặp |
 | [Kiến trúc](architecture.md) | Thành phần, luồng chat, xử lý intent và HITL |
@@ -13,6 +14,9 @@ Tài liệu này mô tả mã nguồn trong repository tại thời điểm cậ
 | [Dữ liệu](data.md) | PostgreSQL, Redis, migration, quan hệ và giới hạn |
 | [Flutter](flutter.md) | Màn hình, API, Google Sign-In, giọng nói |
 | [Phát triển và kiểm thử](development.md) | Cấu trúc mã, test, quy trình cập nhật |
+| [Đánh giá AI](ai-evaluation.md) | 43 câu thử intent/chat, sáu phản hồi Qwen và ưu tiên sửa |
+| [Huấn luyện Kev mở rộng](kev-training-expansion.md) | 26 intent mới, dữ liệu train, số đo và giới hạn |
+| [Huấn luyện Kev 100 intent](kev-training-100.md) | 41 nhãn bổ sung, đối chiếu danh sách tham khảo và kết quả train |
 
 ## Tài liệu tham khảo chi tiết
 

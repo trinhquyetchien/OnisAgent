@@ -39,11 +39,14 @@ from src.engine.response_templates import (
 from src.engine.session_manager import SessionManager
 from src.config import load_settings
 from src.engine.slot_validator import SlotValidator
+from src.engine.expanded_intents import EXPANDED_READ_ONLY_INTENTS, execute_expanded_intent
+from src.engine.intent_100 import NEW_100_INTENTS, execute_intent_100
 from src.database.domain_storage import DomainStorage
 from src.schemas.base import ExecutionStatus
 from src.tools.calculator import calculate_loan_amortization
 from src.database import postgres
 from src.models import auth_models, domain_models  # noqa: F401 - register SQLAlchemy tables
+from src.models.kev.intent_rules_100 import resolve_100_intent
 from src.api_auth import router as auth_router
 from src.models.auth_models import AuthUser
 from src.security import verify_access_token
@@ -102,6 +105,16 @@ def _looks_like_budget_plan(text: str) -> bool:
     folded = "".join(char for char in folded if unicodedata.category(char) != "Mn")
     folded = re.sub(r"đ", "d", folded)
     return "ngan sach" in folded and not _looks_like_cross_plan(text)
+
+
+def _looks_like_budget_query(text: str) -> bool:
+    """Keep questions about an existing budget away from the planning writer."""
+    folded = unicodedata.normalize("NFD", text.lower())
+    folded = "".join(char for char in folded if unicodedata.category(char) != "Mn")
+    folded = re.sub(r"đ", "d", folded)
+    budget_terms = ("ngan sach", "han muc", "gioi han chi tieu")
+    query_terms = ("bao nhieu", "xem", "cho biet", "con bao", "hien tai", "da dat", "dang co", "gom nhung")
+    return any(term in folded for term in budget_terms) and any(term in folded for term in query_terms)
 
 
 def _looks_like_greeting_summary(text: str) -> bool:
@@ -689,6 +702,8 @@ def approve_hitl(request: HitlApprovalRequest, authorization: str | None = Heade
             or not to_account.strip()
         ):
             raise HTTPException(status_code=422, detail="Thông tin chuyển khoản không hợp lệ.")
+        request.payload["from_account"] = from_account.strip()
+        request.payload["to_account"] = to_account.strip()
     approval = storage.approve_and_execute(
         user_id, request.idempotency_key, request.action, request.payload,
     )
@@ -743,6 +758,11 @@ def execute_fast_path_action(intent: str, slots: dict[str, Any], user_id: str = 
         k: float(v) if isinstance(v, Decimal) else v
         for k, v in slots.items()
     }
+
+    if intent in EXPANDED_READ_ONLY_INTENTS:
+        return execute_expanded_intent(intent, clean_slots, user_id, storage)
+    if intent in NEW_100_INTENTS:
+        return execute_intent_100(intent, clean_slots, user_id, storage)
 
     # 1. Task Domain Templates
     if intent in {"task.query_today", "task.query"}:
@@ -805,10 +825,17 @@ def execute_fast_path_action(intent: str, slots: dict[str, Any], user_id: str = 
         )
 
     if intent == "task.reschedule":
-        task = storage.update_task(user_id, clean_slots, "pending")
+        deadline = clean_slots.get("deadline")
+        if not deadline:
+            return "Chưa dời lịch: vui lòng cho biết hạn chót mới cụ thể.", {"implemented": False}, []
+        updates = {key: value for key, value in clean_slots.items() if key != "new_deadline"}
+        updates["deadline"] = deadline
+        task = storage.update_task(user_id, updates, "pending")
+        if task is None:
+            return "Chưa dời lịch: không tìm thấy công việc cần sửa.", {"implemented": False}, []
         return (
-            f"🔄 Đã dời lịch '{clean_slots.get('title', 'công việc')}' sang {clean_slots.get('new_deadline', 'thời gian mới')}.",
-            {"rescheduled_task": task or clean_slots},
+            f"🔄 Đã dời lịch '{task['title']}' sang {deadline}.",
+            {"rescheduled_task": task},
             ["Xem việc hôm nay", "Dời việc khác"],
         )
 
@@ -1071,11 +1098,18 @@ def classify_intent(request: ClassifyRequest, authorization: str | None = Header
     intent = model.classes_[best_idx]
     confidence = float(probs[best_idx])
     latency_ms = (time.perf_counter() - start) * 1000
+    fast_override = False
 
     if _looks_like_greeting_summary(request.text):
         intent = "system.greeting_summary"
     elif _looks_like_cross_plan(request.text):
         intent = "cross.plan_expense_task"
+    elif len(model.classes_) >= 100 and (resolved := resolve_100_intent(request.text)):
+        intent = resolved
+        fast_override = True
+    elif _looks_like_budget_query(request.text):
+        intent = "finance.query_budget"
+        fast_override = True
     elif _looks_like_budget_plan(request.text):
         intent = "finance.budget_plan"
     elif _looks_like_task_plan(request.text):
@@ -1083,15 +1117,21 @@ def classify_intent(request: ClassifyRequest, authorization: str | None = Header
     elif _looks_like_task_today_query(request.text):
         intent = "task.query_today"
 
+    if intent != model.classes_[best_idx]:
+        confidence = float(probs[list(model.classes_).index(intent)])
+
     # If intent belongs to Reasoning Path OR confidence is lower than threshold
     REASONING_INTENTS = {
         "finance.financial_report",
         "task.plan_schedule",
         "cross.plan_expense_task",
         "finance.budget_plan",
+        "system.general_chat",
     }
     is_reasoning_intent = (intent in REASONING_INTENTS)
-    if is_reasoning_intent or confidence < CONFIDENCE_THRESHOLD:
+    if intent in EXPANDED_READ_ONLY_INTENTS | NEW_100_INTENTS or (fast_override and not is_reasoning_intent):
+        route = "FAST_PATH"
+    elif is_reasoning_intent or confidence < CONFIDENCE_THRESHOLD:
         route = "REASONING_PATH"
     else:
         route = "FAST_PATH"
@@ -1147,6 +1187,10 @@ def chat(request: ChatRequest, authorization: str | None = Header(default=None))
         detected_intent = "system.greeting_summary"
     elif _looks_like_cross_plan(normalized_text):
         detected_intent = "cross.plan_expense_task"
+    elif len(model.classes_) >= 100 and (resolved := resolve_100_intent(request.text)):
+        detected_intent = resolved
+    elif _looks_like_budget_query(normalized_text):
+        detected_intent = "finance.query_budget"
     elif _looks_like_budget_plan(normalized_text):
         detected_intent = "finance.budget_plan"
     elif _looks_like_task_plan(normalized_text):
@@ -1156,10 +1200,14 @@ def chat(request: ChatRequest, authorization: str | None = Header(default=None))
     else:
         intent_overridden = False
 
+    if intent_overridden and detected_intent != model.classes_[best_idx]:
+        confidence = float(probs[list(model.classes_).index(detected_intent)])
+
     if (
         confidence < CONFIDENCE_THRESHOLD
         and not intent_overridden
         and detected_intent.startswith(("finance.", "task."))
+        and detected_intent not in NEW_100_INTENTS
     ):
         detected_intent = "system.general_chat"
 
@@ -1176,9 +1224,12 @@ def chat(request: ChatRequest, authorization: str | None = Header(default=None))
         "task.plan_schedule",
         "cross.plan_expense_task",
         "finance.budget_plan",
+        "system.general_chat",
     }
     is_reasoning_intent = (active_intent in REASONING_INTENTS)
-    if is_reasoning_intent or confidence < CONFIDENCE_THRESHOLD:
+    if active_intent in EXPANDED_READ_ONLY_INTENTS | NEW_100_INTENTS or (intent_overridden and not is_reasoning_intent):
+        route = "FAST_PATH"
+    elif is_reasoning_intent or confidence < CONFIDENCE_THRESHOLD:
         route = "REASONING_PATH"
     else:
         route = "FAST_PATH"
@@ -1397,7 +1448,7 @@ def chat(request: ChatRequest, authorization: str | None = Header(default=None))
             intent=action_res.intent,
             confidence=round(confidence, 4),
             route=route,
-            status="READY",
+            status="FAILED" if reply_data and reply_data.get("implemented") is False else "READY",
             message=reply_msg,
             reply=reply_msg,
             quick_replies=action_chips,

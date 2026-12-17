@@ -1,7 +1,7 @@
 """Comprehensive tests for OnisAgent FastAPI Server endpoints.
 
 Covers:
-- GET /health & GET /api/v1/health (System status, model version, 32 intents)
+- GET /health & GET /api/v1/health (System status and active intent count)
 - POST /api/v1/intent/classify (Kev fast classification & latency ms)
 - POST /api/v1/chat (Standard expense creation with Decimal precision)
 - POST /api/v1/chat (Multi-turn clarification flow & quick_replies)
@@ -42,7 +42,7 @@ def client(tmp_path, monkeypatch):
 
 
 def test_health_endpoints(client):
-    """Verify health endpoints report ok status and 33 intents."""
+    """Verify health endpoints report the active 100-intent checkpoint."""
     # Test /health
     res1 = client.get("/health")
     assert res1.status_code == 200
@@ -50,17 +50,21 @@ def test_health_endpoints(client):
     assert data1["status"] == "ok"
     assert data1["database_connected"] is True
     assert data1["model_loaded"] is True
-    assert data1["supported_intents_count"] == 33
+    assert data1["supported_intents_count"] == 100
     assert "finance.add_expense" in data1["intents"]
     assert "finance.query_debt" in data1["intents"]
     assert "task.create" in data1["intents"]
+    assert "finance.query_income" in data1["intents"]
+    assert "task.query_overdue" in data1["intents"]
+    assert "finance.update_transaction" in data1["intents"]
+    assert "task.list_reminders" in data1["intents"]
 
     # Test /api/v1/health
     res2 = client.get("/api/v1/health")
     assert res2.status_code == 200
     data2 = res2.json()
     assert data2["status"] == "ok"
-    assert data2["supported_intents_count"] == 33
+    assert data2["supported_intents_count"] == 100
 
 
 def test_health_reports_database_unavailable(client, monkeypatch):
@@ -81,10 +85,43 @@ def test_classify_intent_endpoint(client):
     assert res.status_code == 200
     data = res.json()
     assert data["intent"] == "finance.add_expense"
-    assert data["confidence"] > 0.5
+    assert 0 < data["confidence"] <= 1  # Raw model probability; rules may override its label.
     assert data["route"] == "FAST_PATH"
     assert data["latency_ms"] >= 0.0
     assert "amount" in data["raw_slots"]
+
+
+def test_expanded_read_only_chat_and_unavailable_external_action(client):
+    income = client.post("/api/v1/chat", json={"text": "Tổng thu nhập của tôi là bao nhiêu", "session_id": "income-query"})
+    assert income.status_code == 200
+    assert income.json()["intent"] == "finance.query_income"
+    assert income.json()["data"]["total"] == "0"
+    assert storage.list_transactions("default_user") == []
+
+    email = client.post("/api/v1/chat", json={"text": "Gửi email cho Lan", "session_id": "external-email"})
+    assert email.status_code == 200
+    assert email.json()["intent"] == "task.external_email"
+    assert email.json()["route"] == "FAST_PATH"
+    assert "chưa" in email.json()["reply"].lower()
+    assert storage.list_tasks("default_user", status="all") == []
+
+    budget = client.post("/api/v1/chat", json={"text": "Tôi đã đặt giới hạn chi tiêu bao nhiêu", "session_id": "budget-query"})
+    assert budget.status_code == 200
+    assert budget.json()["intent"] == "finance.query_budget"
+    assert storage.list_records("budgets", "default_user") == []
+
+
+def test_100_intent_runtime_does_not_claim_unimplemented_edits(client):
+    edit = client.post("/api/v1/chat", json={"text": "Sửa số tiền giao dịch vừa ghi", "session_id": "edit-transaction"})
+    assert edit.status_code == 200
+    assert edit.json()["intent"] == "finance.update_transaction"
+    assert edit.json()["status"] == "FAILED"
+    assert storage.list_transactions("default_user") == []
+
+    reminders = client.post("/api/v1/chat", json={"text": "Tôi có những nhắc nhở nào", "session_id": "list-reminders"})
+    assert reminders.status_code == 200
+    assert reminders.json()["intent"] == "task.list_reminders"
+    assert reminders.json()["data"]["reminders"] == []
 
 
 def test_invalid_expense_is_not_persisted(client):
@@ -382,8 +419,8 @@ def test_hitl_transfer_approval_is_persisted_once(client):
         "action": "transfer",
         "payload": {
             "amount": 12500,
-            "from_account": "checking",
-            "to_account": "savings",
+            "from_account": " checking ",
+            "to_account": " savings ",
         },
     }
 
@@ -396,6 +433,8 @@ def test_hitl_transfer_approval_is_persisted_once(client):
     assert len(transactions) == 1
     assert transactions[0]["type"] == "transfer"
     assert transactions[0]["amount"] == "12500"
+    assert transactions[0]["account"] == "savings"
+    assert transactions[0]["description"] == "Chuyển từ checking sang savings"
 
     invalid = client.post(
         "/api/v1/hitl/approve",
@@ -406,3 +445,14 @@ def test_hitl_transfer_approval_is_persisted_once(client):
         },
     )
     assert invalid.status_code == 422
+
+
+def test_reschedule_replaces_deadline_instead_of_storing_new_deadline(client):
+    task = storage.add_task("default_user", {"title": "Viết báo cáo", "deadline": "2026-12-18"})
+    reply, data, _ = main.execute_fast_path_action(
+        "task.reschedule",
+        {"task_id": task["id"], "new_deadline": "ngày mai", "deadline": "2026-12-19"},
+    )
+    assert "2026-12-19" in reply
+    assert data["rescheduled_task"]["deadline"] == "2026-12-19"
+    assert "new_deadline" not in data["rescheduled_task"]

@@ -1,0 +1,829 @@
+{"input": "Tôi muốn thay đổi số tiền một giao dịch cụ thể", "target": {"intent": "finance.update_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi memang nhầm với số tiền của giao dịch này, mong bạn sửa lại", "target": {"intent": "finance.update_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Sửa số tiền giao dịch vào hôm qua", "target": {"intent": "finance.update_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn điều chỉnh lại số tiền giao dịch vừa mới", "target": {"intent": "finance.update_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Sửa đổi số tiền của giao dịch mua sách", "target": {"intent": "finance.update_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Sửa đổi số tiền đã ghi vào giao dịch mua sách của tôi", "target": {"intent": "finance.update_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Sửa số tiền trong giao dịch mua sách đó", "target": {"intent": "finance.update_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn sửa số tiền giao dịch cuối cùng", "target": {"intent": "finance.update_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn sửa số tiền của giao dịch hôm nay", "target": {"intent": "finance.update_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Sửa số tiền giao dịch vừa ghi", "target": {"intent": "finance.update_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn sửa đổi số tiền của giao dịch cuối cùng", "target": {"intent": "finance.update_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn sửa đổi số tiền của giao dịch vừa mới", "target": {"intent": "finance.update_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Sửa số tiền trong giao dịch cuối cùng", "target": {"intent": "finance.update_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Sửa số tiền của giao dịch cuối tuần vừa qua", "target": {"intent": "finance.update_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Sửa số tiền của giao dịch vừa mới", "target": {"intent": "finance.update_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Sửa số tiền của giao dịch hôm qua", "target": {"intent": "finance.update_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Sửa số tiền của giao dịch gần nhất", "target": {"intent": "finance.update_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn sửa số tiền của giao dịch gần nhất", "target": {"intent": "finance.update_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Sửa số tiền của giao dịch vừa ghi", "target": {"intent": "finance.update_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn sửa số tiền của giao dịch vừa mới", "target": {"intent": "finance.update_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xóa khoản chi tiền xăng hôm qua", "target": {"intent": "finance.delete_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Bỏ giao dịch mua sách ngoại ngữ", "target": {"intent": "finance.delete_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi ing giao dịch này vào cuối tháng", "target": {"intent": "finance.delete_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xóa giao dịch đã nhầm lẫn", "target": {"intent": "finance.delete_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Loại bỏ khoản chi cho cà phê", "target": {"intent": "finance.delete_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Bỏ khoản chi phí vé xe bus hôm qua", "target": {"intent": "finance.delete_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi ing giao dịch này để không tính lại", "target": {"intent": "finance.delete_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi ing giao dịch mua nhà vừa rồi", "target": {"intent": "finance.delete_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xóa hẳn giao dịch đã mua sách", "target": {"intent": "finance.delete_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi ing khoản chi tiêu ăn tối", "target": {"intent": "finance.delete_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xóa giao dịch đã ghi nhầm về số tiền", "target": {"intent": "finance.delete_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi ing khoản chi mua điện thoại", "target": {"intent": "finance.delete_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi ing khoản chi mua sách", "target": {"intent": "finance.delete_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Loại bỏ khoản chi phí đi làm", "target": {"intent": "finance.delete_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Loại bỏ giao dịch mua sách", "target": {"intent": "finance.delete_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi ing khoản chi cho vé đi chơi", "target": {"intent": "finance.delete_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi ing giao dịch đã mua sách", "target": {"intent": "finance.delete_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Loại bỏ khoản chi cho vé đi", "target": {"intent": "finance.delete_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xóa giao dịch ăn sáng hôm qua", "target": {"intent": "finance.delete_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Loại bỏ khoản chi phí mua sách", "target": {"intent": "finance.delete_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Loại bỏ giao dịch đã mua sách", "target": {"intent": "finance.delete_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xóa khoản chi tiêu tiền đi làm", "target": {"intent": "finance.delete_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi ing khoản chi tiêu mua sách", "target": {"intent": "finance.delete_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Loại bỏ khoản chi tiêu mua sách", "target": {"intent": "finance.delete_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xóa giao dịch mua sách hôm qua", "target": {"intent": "finance.delete_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Loại bỏ khoản chi mua sách", "target": {"intent": "finance.delete_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Loại bỏ giao dịch mua sách hôm qua", "target": {"intent": "finance.delete_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Gửi thông tin giao dịch gần đây", "target": {"intent": "finance.get_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hôm qua đã có giao dịch gì không?", "target": {"intent": "finance.get_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Mở bảng thông tin giao dịch cuối tuần", "target": {"intent": "finance.get_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Khoản chi tối qua là gì?", "target": {"intent": "finance.get_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xin hãy đưa tôi thông tin giao dịch hôm nay", "target": {"intent": "finance.get_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Cho tôi biết giao dịch hàng ngày cuối tuần", "target": {"intent": "finance.get_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tài chính, cho xem giao dịch gần nhất của tôi", "target": {"intent": "finance.get_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Giao dịch cuối tháng là gì?", "target": {"intent": "finance.get_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thông tin giao dịch cuối tuần", "target": {"intent": "finance.get_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Cho tôi biết giao dịch gần đây", "target": {"intent": "finance.get_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xin gửi tôi thông tin giao dịch cuối năm", "target": {"intent": "finance.get_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thông tin giao dịch gần đây của tôi", "target": {"intent": "finance.get_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Giao dịch cuối năm là gì vậy?", "target": {"intent": "finance.get_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thông tin giao dịch cuối tháng", "target": {"intent": "finance.get_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thông tin giao dịch cuối tuần của tôi", "target": {"intent": "finance.get_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xin gửi tôi thông tin giao dịch cuối tháng", "target": {"intent": "finance.get_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Giao dịch gần đây là gì?", "target": {"intent": "finance.get_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thông tin giao dịch gần đây", "target": {"intent": "finance.get_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đổi danh mục giao dịch thành đầu tư", "target": {"intent": "finance.categorize_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phân loại khoản này vào nhóm sinh hoạt thường ngày", "target": {"intent": "finance.categorize_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đổi nhóm cho khoản tiêu này", "target": {"intent": "finance.categorize_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "sửa lại nhóm cho khoản này", "target": {"intent": "finance.categorize_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đổi danh mục cho khoản này", "target": {"intent": "finance.categorize_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "gửi giao dịch này vào nhóm giải trí", "target": {"intent": "finance.categorize_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đổi lại danh mục cho khoản này", "target": {"intent": "finance.categorize_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đổi nhóm cho khoản này thành tiêu dùng", "target": {"intent": "finance.categorize_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đổi nhóm cho khoản này thành chi tiêu", "target": {"intent": "finance.categorize_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đổi nhóm cho khoản này thành vui chơi", "target": {"intent": "finance.categorize_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đổi lại nhóm cho khoản này", "target": {"intent": "finance.categorize_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đổi nhóm cho khoản này", "target": {"intent": "finance.categorize_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "sửa lại danh mục cho khoản này", "target": {"intent": "finance.categorize_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đổi danh mục cho khoản này thành tiêu dùng", "target": {"intent": "finance.categorize_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đổi nhóm cho khoản này thành ăn uống", "target": {"intent": "finance.categorize_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đổi lại danh mục cho khoản này thành ăn uống", "target": {"intent": "finance.categorize_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đổi lại danh mục cho khoản này thành tài chính", "target": {"intent": "finance.categorize_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đổi lại danh mục cho khoản này thành tiết kiệm", "target": {"intent": "finance.categorize_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đổi lại danh mục cho khoản này thành tái chế", "target": {"intent": "finance.categorize_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đổi lại danh mục cho khoản này thành giáo dục", "target": {"intent": "finance.categorize_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đổi lại danh mục cho khoản này thành ngoại tuyến", "target": {"intent": "finance.categorize_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đổi lại danh mục cho khoản này thành dịch vụ", "target": {"intent": "finance.categorize_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đổi lại danh mục cho khoản này thành trực tuyến", "target": {"intent": "finance.categorize_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đổi lại danh mục cho khoản này thành công nghệ", "target": {"intent": "finance.categorize_transaction", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "ghi nhận khoản hoàn tiền từ nhà cung cấp", "target": {"intent": "finance.record_refund", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "thêm khoản hoàn lại từ cửa hàng điện máy", "target": {"intent": "finance.record_refund", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "thêm khoản hoàn lại từ nhà cung cấp hàng tiêu dùng", "target": {"intent": "finance.record_refund", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "thêm khoản hoàn lại từ cửa hàng giày dép", "target": {"intent": "finance.record_refund", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "ghi nhận hoàn trả từ cửa hàng thời trang", "target": {"intent": "finance.record_refund", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "ghi nhận hoàn trả từ nhà cung cấp xăng dầu", "target": {"intent": "finance.record_refund", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "thêm khoản hoàn tiền từ nhà cung cấp", "target": {"intent": "finance.record_refund", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "thêm khoản hoàn lại từ cửa hàng đồ dùng nhà bếp", "target": {"intent": "finance.record_refund", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "ghi nhận hoàn lại từ nhà cung cấp hàng gia dụng", "target": {"intent": "finance.record_refund", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "thêm khoản hoàn trả từ cửa hàng thời trang", "target": {"intent": "finance.record_refund", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "ghi nhận khoản hoàn lại từ nhà cung cấp", "target": {"intent": "finance.record_refund", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "thêm khoản hoàn lại từ cửa hàng thực phẩm", "target": {"intent": "finance.record_refund", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "thêm khoản hoàn lại từ cửa hàng thức uống", "target": {"intent": "finance.record_refund", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "ghi nhận hoàn trả từ nhà cung cấp hàng hóa", "target": {"intent": "finance.record_refund", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "thêm khoản hoàn lại từ cửa hàng quần áo", "target": {"intent": "finance.record_refund", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "ghi nhận hoàn lại từ nhà cung cấp hàng điện tử", "target": {"intent": "finance.record_refund", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "ghi nhận hoàn lại từ cửa hàng đồ gia dụng", "target": {"intent": "finance.record_refund", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "ghi nhận hoàn lại từ nhà cung cấp hàng hóa", "target": {"intent": "finance.record_refund", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "ghi nhận hoàn lại từ nhà cung cấp", "target": {"intent": "finance.record_refund", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "ghi nhận hoàn lại từ cửa hàng thực phẩm", "target": {"intent": "finance.record_refund", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "thêm khoản hoàn lại từ nhà cung cấp", "target": {"intent": "finance.record_refund", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "ghi nhận hoàn lại từ cửa hàng", "target": {"intent": "finance.record_refund", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tình hình chi tiêu gần đây thế nào", "target": {"intent": "finance.spending_trend", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tính toán lại xu hướng tiêu dùng trong tháng này", "target": {"intent": "finance.spending_trend", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tình hình tiêu dùng của tôi là tăng hay giảm", "target": {"intent": "finance.spending_trend", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tương lai của tiền tiêu tôi nghĩ ra sao", "target": {"intent": "finance.spending_trend", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "xu hướng chi tiêu gần đây như thế nào", "target": {"intent": "finance.spending_trend", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tình hình tiền ra gần đây như thế nào", "target": {"intent": "finance.spending_trend", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "biểu đồ tiền tiêu của tôi là tăng hay giảm", "target": {"intent": "finance.spending_trend", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "xu hướng tiêu dùng của tôi đang như thế nào", "target": {"intent": "finance.spending_trend", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phân tích tiêu dùng gần đây như thế nào", "target": {"intent": "finance.spending_trend", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tình hình tiền ra gần đây", "target": {"intent": "finance.spending_trend", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "xu hướng tiêu dùng trong tháng gần đây", "target": {"intent": "finance.spending_trend", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "xu hướng tiêu dùng trong thời gian gần đây", "target": {"intent": "finance.spending_trend", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tình hình tiêu dùng gần đây như thế nào", "target": {"intent": "finance.spending_trend", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phân tích xu hướng tiêu dùng gần đây", "target": {"intent": "finance.spending_trend", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tình hình tiền tiêu của tôi gần đây", "target": {"intent": "finance.spending_trend", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "xu hướng tiền tiêu của tôi", "target": {"intent": "finance.spending_trend", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tình hình tiền ra của tôi trong thời gian gần đây", "target": {"intent": "finance.spending_trend", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tình hình tiền tiêu của tôi", "target": {"intent": "finance.spending_trend", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "xu hướng tiêu dùng của tôi trong thời gian gần đây", "target": {"intent": "finance.spending_trend", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phân tích tiền ra của tôi trong thời gian gần đây", "target": {"intent": "finance.spending_trend", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "xu hướng tiền tiêu của tôi trong thời gian gần đây", "target": {"intent": "finance.spending_trend", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phân tích xu hướng tiêu dùng của tôi", "target": {"intent": "finance.spending_trend", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "xu hướng tiền tiêu gần đây", "target": {"intent": "finance.spending_trend", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phân tích xu hướng tiêu dùng trong thời gian gần đây", "target": {"intent": "finance.spending_trend", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tình hình tiêu dùng trong thời gian gần đây", "target": {"intent": "finance.spending_trend", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tình hình tiêu dùng gần đây", "target": {"intent": "finance.spending_trend", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phân tích xu hướng tiêu dùng của tôi trong thời gian gần đây", "target": {"intent": "finance.spending_trend", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "giảng viên nào có chi tiêu đột biến trong tháng này", "target": {"intent": "finance.unusual_spending", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "điều tra khoản vay nào bất thường trong tháng", "target": {"intent": "finance.unusual_spending", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "gợi ý cách nhận biết chi tiêu đột ngột", "target": {"intent": "finance.unusual_spending", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "xác định giao dịch nào đáng ngờ trong tháng", "target": {"intent": "finance.unusual_spending", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phát hiện khoản tiền nào không đúng quy trình", "target": {"intent": "finance.unusual_spending", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "xác định giao dịch chi tiêu nào khác thường", "target": {"intent": "finance.unusual_spending", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "hiển thị các khoản chi phí nào có vấn đề", "target": {"intent": "finance.unusual_spending", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "cung cấp ví dụ về khoản chi nào vượt ngưỡng", "target": {"intent": "finance.unusual_spending", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đánh giá giao dịch nào có dấu hiệu bất thường", "target": {"intent": "finance.unusual_spending", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "điều tra khoản nào khác thường trong tháng", "target": {"intent": "finance.unusual_spending", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phát hiện khoản tiền nào chưa được xử lý", "target": {"intent": "finance.unusual_spending", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "hiển thị các giao dịch nào có dấu hiệu bất thường", "target": {"intent": "finance.unusual_spending", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "xác định loại chi phí nào có thể được giảm", "target": {"intent": "finance.unusual_spending", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phát hiện khoản chi tiêu nào có thể kiểm tra lại", "target": {"intent": "finance.unusual_spending", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "hiển thị các khoản chi tiêu nào có vấn đề", "target": {"intent": "finance.unusual_spending", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đánh giá các giao dịch nào có thể gây nghi ngờ", "target": {"intent": "finance.unusual_spending", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "xác định giao dịch nào có thể được điều tra", "target": {"intent": "finance.unusual_spending", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phát hiện khoản chi tiêu nào không nên", "target": {"intent": "finance.unusual_spending", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "hiển thị các giao dịch nào có thể được phân tích", "target": {"intent": "finance.unusual_spending", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "điều tra khoản nào không hợp lệ trong tháng", "target": {"intent": "finance.unusual_spending", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "hiển thị các giao dịch nào cần được theo dõi", "target": {"intent": "finance.unusual_spending", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phát hiện giao dịch nào có dấu hiệu bất thường", "target": {"intent": "finance.unusual_spending", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đánh giá khoản nào có thể được điều chỉnh", "target": {"intent": "finance.unusual_spending", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "điều tra khoản nào có thể là giả mạo", "target": {"intent": "finance.unusual_spending", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "hiển thị các giao dịch nào có thể được kiểm tra lại", "target": {"intent": "finance.unusual_spending", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "điều tra khoản nào có dấu hiệu bất thường", "target": {"intent": "finance.unusual_spending", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phát hiện khoản nào có thể là do lỗi", "target": {"intent": "finance.unusual_spending", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "điều tra giao dịch nào có thể gây nghi ngờ", "target": {"intent": "finance.unusual_spending", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hủy ngân sách cho makanan", "target": {"intent": "finance.delete_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xóa ngân sách đi chơi", "target": {"intent": "finance.delete_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xóa mức trần chi tiêu", "target": {"intent": "finance.delete_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Kích hoạt hàm xóa ngân sách", "target": {"intent": "finance.delete_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hủy ngân sách tháng 2", "target": {"intent": "finance.delete_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hủy giao dịch tiền trong tháng này", "target": {"intent": "finance.delete_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hủy ngân sách tháng 5", "target": {"intent": "finance.delete_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tắt ngân sách đi học thêm", "target": {"intent": "finance.delete_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xóa mức trần chi tiêu cho mua sắm", "target": {"intent": "finance.delete_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Kích hoạt hàm xóa ngân sách tháng 12", "target": {"intent": "finance.delete_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hủy ngân sách học bổng", "target": {"intent": "finance.delete_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hủy mức trần cho tiền điện", "target": {"intent": "finance.delete_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hủy mức trần cho mua xe", "target": {"intent": "finance.delete_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hủy mức trần cho mua sắm", "target": {"intent": "finance.delete_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hủy mức trần cho mua sắm online", "target": {"intent": "finance.delete_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hủy mức trần cho mua sắm offline", "target": {"intent": "finance.delete_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xóa mức trần cho mua sắm", "target": {"intent": "finance.delete_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi còn lại bao nhiêu trong ngân sách?", "target": {"intent": "finance.remaining_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hạn mức tiêu dùng còn lại là bao nhiêu?", "target": {"intent": "finance.remaining_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tổng cộng tôi còn lại bao nhiêu?", "target": {"intent": "finance.remaining_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Số tiền tôi còn dùng là bao nhiêu?", "target": {"intent": "finance.remaining_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Số tiền còn lại trong ngân sách tôi chưa sử dụng là bao nhiêu?", "target": {"intent": "finance.remaining_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hạn mức sử dụng tiền mặt còn lại bao nhiêu?", "target": {"intent": "finance.remaining_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tổng cộng số tiền tôi còn sử dụng là bao nhiêu?", "target": {"intent": "finance.remaining_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Số tiền tôi còn lại trong ngân sách hiện tại là bao nhiêu?", "target": {"intent": "finance.remaining_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Số tiền còn lại trong hạn mức tháng hiện tại là bao nhiêu?", "target": {"intent": "finance.remaining_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Số tiền tôi còn lại trong ngân sách tháng này là bao nhiêu?", "target": {"intent": "finance.remaining_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hạn mức tôi còn lại trong tháng này là bao nhiêu?", "target": {"intent": "finance.remaining_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tổng cộng tôi còn lại trong ngân sách là bao nhiêu?", "target": {"intent": "finance.remaining_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Số tiền tôi còn lại trong hạn mức tháng này là bao nhiêu?", "target": {"intent": "finance.remaining_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hạn mức tôi còn lại trong tháng hiện tại là bao nhiêu?", "target": {"intent": "finance.remaining_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Số tiền tôi còn lại trong hạn mức tháng hiện tại là bao nhiêu?", "target": {"intent": "finance.remaining_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Kiểm tra xem tôi đã vượt quá hạn mức ngân sách chưa", "target": {"intent": "finance.check_budget_limit", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn kiểm tra xem mình đã vượt quá hạn mức chi tiêu chưa", "target": {"intent": "finance.check_budget_limit", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Bây giờ tôi muốn kiểm tra lại xem đã vượt quá hạn mức chưa", "target": {"intent": "finance.check_budget_limit", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn kiểm tra lại xem tôi đã vượt quá giới hạn chi tiêu chưa", "target": {"intent": "finance.check_budget_limit", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi cần kiểm tra xem mình đã vượt quá hạn mức chi tiêu chưa", "target": {"intent": "finance.check_budget_limit", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn kiểm tra lại xem tôi đã vượt quá giới hạn ngân sách chưa", "target": {"intent": "finance.check_budget_limit", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Bây giờ tôi muốn kiểm tra lại xem mình đã vượt quá hạn mức chi tiêu chưa", "target": {"intent": "finance.check_budget_limit", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi cần kiểm tra xem mình đã vượt quá giới hạn ngân sách chưa", "target": {"intent": "finance.check_budget_limit", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn kiểm tra lại xem mình đã vượt quá giới hạn ngân sách chưa", "target": {"intent": "finance.check_budget_limit", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi cần kiểm tra lại xem mình đã vượt quá giới hạn ngân sách chưa", "target": {"intent": "finance.check_budget_limit", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phân bổ ngân sách cho các mục tiêu quan trọng", "target": {"intent": "finance.allocate_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "chia tiền lương cho các nhu yếu phẩm", "target": {"intent": "finance.allocate_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "gửi một phần tiền lương vào quỹ dự phòng", "target": {"intent": "finance.allocate_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tạo danh sách các khoản chi tiêu và phân bổ tiền", "target": {"intent": "finance.allocate_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phân phối ngân sách cho các hoạt động trong tháng", "target": {"intent": "finance.allocate_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đặt số tiền này vào quỹ khẩn cấp", "target": {"intent": "finance.allocate_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phân bổ tiền lương cho các mục đích khác nhau", "target": {"intent": "finance.allocate_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "chỉ định một khoản tiền để đầu tư dài hạn", "target": {"intent": "finance.allocate_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phân bổ số tiền này cho các mục tiêu dài hạn", "target": {"intent": "finance.allocate_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "gửi một phần tiền lương vào quỹ học hành", "target": {"intent": "finance.allocate_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phân phối tiền lương cho các mục đích cụ thể", "target": {"intent": "finance.allocate_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phân phối số tiền này cho các mục tiêu khác", "target": {"intent": "finance.allocate_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phân bổ một phần tiền lương cho các mục tiêu khác", "target": {"intent": "finance.allocate_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phân bổ số tiền này cho các mục tiêu khác", "target": {"intent": "finance.allocate_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phân chia số tiền này cho các mục tiêu khác", "target": {"intent": "finance.allocate_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nó dự báo ngân sách nào cho tháng tới?", "target": {"intent": "finance.forecast_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Dự đoán ngân sách còn lại cho tuần này thế nào?", "target": {"intent": "finance.forecast_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tầm nhìn chi tiêu cho quý tới như thế nào?", "target": {"intent": "finance.forecast_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hỏi mức ngân sách cuối tháng sẽ là bao nhiêu?", "target": {"intent": "finance.forecast_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Phân tích ngân sách còn lại cho quý này", "target": {"intent": "finance.forecast_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nó dự báo ngân sách cho quý cuối năm thế nào?", "target": {"intent": "finance.forecast_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Dự báo ngân sách còn lại cho tuần tới là bao nhiêu?", "target": {"intent": "finance.forecast_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nó ước lượng ngân sách cho quý 4 thế nào?", "target": {"intent": "finance.forecast_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt dự báo ngân sách cho tháng tới là bao nhiêu?", "target": {"intent": "finance.forecast_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nó phân tích ngân sách còn lại cho quý 2", "target": {"intent": "finance.forecast_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Dự báo chi tiêu hàng tháng cho quý tới", "target": {"intent": "finance.forecast_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nó ước lượng ngân sách cuối quý là bao nhiêu?", "target": {"intent": "finance.forecast_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt dự báo chi tiêu cho quý tới là bao nhiêu?", "target": {"intent": "finance.forecast_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nó dự báo ngân sách cho quý 3 là bao nhiêu?", "target": {"intent": "finance.forecast_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Dự báo ngân sách còn lại cho tháng tới là bao nhiêu?", "target": {"intent": "finance.forecast_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nó ước lượng chi tiêu cuối quý là bao nhiêu?", "target": {"intent": "finance.forecast_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Dự báo ngân sách còn lại cho quý 3 là bao nhiêu?", "target": {"intent": "finance.forecast_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nó dự báo ngân sách cho quý 2 là bao nhiêu?", "target": {"intent": "finance.forecast_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Dự báo chi tiêu cuối quý là bao nhiêu?", "target": {"intent": "finance.forecast_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nó ước lượng chi tiêu cho tháng tới là bao nhiêu?", "target": {"intent": "finance.forecast_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nó dự báo ngân sách cho quý 1 là bao nhiêu?", "target": {"intent": "finance.forecast_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Dự báo chi tiêu cuối tháng là bao nhiêu?", "target": {"intent": "finance.forecast_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nó dự báo ngân sách cho quý 4 là bao nhiêu?", "target": {"intent": "finance.forecast_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Dự báo chi tiêu cho quý 3 là bao nhiêu?", "target": {"intent": "finance.forecast_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nó ước lượng ngân sách cho tháng tới là bao nhiêu?", "target": {"intent": "finance.forecast_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Dự báo chi tiêu cho quý 4 là bao nhiêu?", "target": {"intent": "finance.forecast_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nó ước lượng chi tiêu cho quý 2 là bao nhiêu?", "target": {"intent": "finance.forecast_budget", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt cảnh báo khi tôi vượt quá 50% ngân sách", "target": {"intent": "finance.set_budget_alert", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nhắc tôi khi tôi đi quá mức hạn mức tín dụng", "target": {"intent": "finance.set_budget_alert", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Báo tôi khi tôi vượt quá ngân sách cho tháng này", "target": {"intent": "finance.set_budget_alert", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thiết lập cảnh báo khi tôi tiêu quá 30%", "target": {"intent": "finance.set_budget_alert", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Bật báo khi tôi gần hết hạn mức tín dụng", "target": {"intent": "finance.set_budget_alert", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tạo thông báo khi tôi vượt quá ngân sách", "target": {"intent": "finance.set_budget_alert", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Bật cảnh báo nếu tôi tiêu quá 60%", "target": {"intent": "finance.set_budget_alert", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Bật báo động nếu tôi vượt quá ngân sách cho tháng này", "target": {"intent": "finance.set_budget_alert", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thiết lập ngưỡng cảnh báo khi tôi vượt quá 40%", "target": {"intent": "finance.set_budget_alert", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Bật thông báo nếu tôi vượt quá hạn mức tín dụng", "target": {"intent": "finance.set_budget_alert", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thiết lập cảnh báo khi tôi tiêu quá 20%", "target": {"intent": "finance.set_budget_alert", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Bật thông báo nếu tôi tiêu quá hạn mức tín dụng", "target": {"intent": "finance.set_budget_alert", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nếu tôi vượt quá 70%, cảnh báo tôi", "target": {"intent": "finance.set_budget_alert", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thiết lập ngưỡng cảnh báo khi tôi tiêu quá mức", "target": {"intent": "finance.set_budget_alert", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nếu tôi vượt quá ngân sách cho tuần này, báo tôi", "target": {"intent": "finance.set_budget_alert", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Bật cảnh báo nếu tôi đi quá mức hạn mức tín dụng", "target": {"intent": "finance.set_budget_alert", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Bật thông báo nếu tôi vượt quá ngân sách", "target": {"intent": "finance.set_budget_alert", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nếu tôi vượt quá ngân sách cho tháng này, báo tôi", "target": {"intent": "finance.set_budget_alert", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nếu tôi vượt quá hạn mức tín dụng, cảnh báo tôi", "target": {"intent": "finance.set_budget_alert", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Bật thông báo nếu tôi đi quá mức ngân sách", "target": {"intent": "finance.set_budget_alert", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nếu tôi vượt quá 90% ngân sách, cảnh báo tôi", "target": {"intent": "finance.set_budget_alert", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nếu tôi vượt quá ngân sách cho tuần này, cảnh báo tôi", "target": {"intent": "finance.set_budget_alert", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nếu tôi đi quá mức ngân sách, cảnh báo tôi", "target": {"intent": "finance.set_budget_alert", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Bật thông báo nếu tôi đi quá mức hạn mức tín dụng", "target": {"intent": "finance.set_budget_alert", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nếu tôi vượt quá 100% ngân sách, cảnh báo tôi", "target": {"intent": "finance.set_budget_alert", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi ngưng mục tiêu tiết kiệm cho chuyến đi.", "target": {"intent": "finance.delete_saving_goal", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hủy mục tiêu tiết kiệm mua nhà.", "target": {"intent": "finance.delete_saving_goal", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xóa hẳn kế hoạch tiết kiệm xe.", "target": {"intent": "finance.delete_saving_goal", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi không cần quỹ tiết kiệm du lịch nữa.", "target": {"intent": "finance.delete_saving_goal", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hủy mục tiêu tiết kiệm cho chuyến du lịch.", "target": {"intent": "finance.delete_saving_goal", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn xóa hẳn mục tiêu tiết kiệm cho tuần tới.", "target": {"intent": "finance.delete_saving_goal", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi không tiết kiệm cho bất kỳ mục tiêu nào nữa.", "target": {"intent": "finance.delete_saving_goal", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Loại mục tiêu tiết kiệm đã tạo.", "target": {"intent": "finance.delete_saving_goal", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hủy mục tiêu quỹ tiết kiệm cho xe ô tô.", "target": {"intent": "finance.delete_saving_goal", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi không cần kế hoạch tiết kiệm cho chuyến đi công tác nữa.", "target": {"intent": "finance.delete_saving_goal", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn xóa mục tiêu tích luỹ du lịch.", "target": {"intent": "finance.delete_saving_goal", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xóa hẳn kế hoạch tiết kiệm cho mua ô tô.", "target": {"intent": "finance.delete_saving_goal", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi không cần mục tiêu tiết kiệm cho chuyến đi nữa.", "target": {"intent": "finance.delete_saving_goal", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hủy mục tiêu tiết kiệm cho mua đồng hồ.", "target": {"intent": "finance.delete_saving_goal", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hủy mục tiêu quỹ dự phòng mua nhà.", "target": {"intent": "finance.delete_saving_goal", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi không cần kế hoạch tiết kiệm cho mua điện thoại nữa.", "target": {"intent": "finance.delete_saving_goal", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn xóa mục tiêu tiết kiệm cho học hành.", "target": {"intent": "finance.delete_saving_goal", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hủy mục tiêu tiết kiệm cho xe đạp.", "target": {"intent": "finance.delete_saving_goal", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn loại mục tiêu tiết kiệm cho du lịch.", "target": {"intent": "finance.delete_saving_goal", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi không cần kế hoạch tiết kiệm cho mua sắm nữa.", "target": {"intent": "finance.delete_saving_goal", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hủy mục tiêu tiết kiệm cho mua sách.", "target": {"intent": "finance.delete_saving_goal", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi không cần kế hoạch tiết kiệm cho chuyến đi.", "target": {"intent": "finance.delete_saving_goal", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hủy mục tiêu tiết kiệm cho mua xe máy.", "target": {"intent": "finance.delete_saving_goal", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi không cần kế hoạch tiết kiệm cho mua máy tính nữa.", "target": {"intent": "finance.delete_saving_goal", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn loại mục tiêu tiết kiệm cho mua xe cộ.", "target": {"intent": "finance.delete_saving_goal", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hủy mục tiêu tiết kiệm cho mua trang sức.", "target": {"intent": "finance.delete_saving_goal", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi không cần kế hoạch tiết kiệm cho chuyến đi khám sức khỏe nữa.", "target": {"intent": "finance.delete_saving_goal", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hủy mục tiêu tiết kiệm cho mua máy giặt.", "target": {"intent": "finance.delete_saving_goal", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thêm 2 triệu vào quỹ tiết kiệm này", "target": {"intent": "finance.add_saving_contribution", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nạp vào mục tiêu mua xe thêm 1 triệu", "target": {"intent": "finance.add_saving_contribution", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Ghi nhận lần đóng góp vào quỹ dự phòng", "target": {"intent": "finance.add_saving_contribution", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Chuyển 500 nghìn vào quỹ tiết kiệm", "target": {"intent": "finance.add_saving_contribution", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Bỏ thêm 1 triệu vào mục tiêu du lịch", "target": {"intent": "finance.add_saving_contribution", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thực hiện khoản góp vào quỹ mua nhà", "target": {"intent": "finance.add_saving_contribution", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nạp tiền vào quỹ tiết kiệm dịp cuối năm", "target": {"intent": "finance.add_saving_contribution", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thêm 3 triệu vào quỹ mua xe", "target": {"intent": "finance.add_saving_contribution", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Ghi nhận lần đóng góp vào mục tiêu nhà ở", "target": {"intent": "finance.add_saving_contribution", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Góp thêm 1 triệu vào mục tiêu mua ô tô", "target": {"intent": "finance.add_saving_contribution", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nạp vào quỹ tiết kiệm cho chuyến đi", "target": {"intent": "finance.add_saving_contribution", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thêm vào quỹ tiết kiệm cho mùa hè này", "target": {"intent": "finance.add_saving_contribution", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Ghi nhận lần đóng góp vào mục tiêu học hành", "target": {"intent": "finance.add_saving_contribution", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nạp tiền vào quỹ mua xe dịp cuối năm", "target": {"intent": "finance.add_saving_contribution", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thực hiện lần đóng góp vào mục tiêu xe hơi", "target": {"intent": "finance.add_saving_contribution", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thêm vào quỹ tiết kiệm cho dịp tết", "target": {"intent": "finance.add_saving_contribution", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Chuyển khoản vào quỹ tiết kiệm tháng này", "target": {"intent": "finance.add_saving_contribution", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nạp tiền vào quỹ tiết kiệm cho chuyến đi chơi", "target": {"intent": "finance.add_saving_contribution", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thêm vào quỹ dự phòng cho mùa lạnh", "target": {"intent": "finance.add_saving_contribution", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Ghi nhận lần đóng góp vào mục tiêu mua xe", "target": {"intent": "finance.add_saving_contribution", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nạp vào quỹ tiết kiệm cho việc du lịch", "target": {"intent": "finance.add_saving_contribution", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Chuyển khoản vào quỹ tiết kiệm cuối năm", "target": {"intent": "finance.add_saving_contribution", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Ghi nhận lần đóng góp vào mục tiêu du lịch", "target": {"intent": "finance.add_saving_contribution", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nạp tiền vào quỹ dự phòng cho mùa lạnh", "target": {"intent": "finance.add_saving_contribution", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thực hiện khoản đóng góp vào quỹ học tập", "target": {"intent": "finance.add_saving_contribution", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thực hiện lần đóng góp vào quỹ mua xe", "target": {"intent": "finance.add_saving_contribution", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nạp vào quỹ tiết kiệm cho mùa hè", "target": {"intent": "finance.add_saving_contribution", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thực hiện lần đóng góp vào mục tiêu du lịch", "target": {"intent": "finance.add_saving_contribution", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn rút tiền khỏi quỹ tiết kiệm", "target": {"intent": "finance.withdraw_savings", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Rút tiền khỏi mục tiêu mua nhà", "target": {"intent": "finance.withdraw_savings", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn trừ một triệu vào quỹ dự phòng", "target": {"intent": "finance.withdraw_savings", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Giảm số tiền đã gửi vào mục tiêu mua ô tô", "target": {"intent": "finance.withdraw_savings", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Rút một trăm nghìn khỏi quỹ du lịch", "target": {"intent": "finance.withdraw_savings", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Rút 200 nghìn khỏi quỹ mua sách", "target": {"intent": "finance.withdraw_savings", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn giảm số tiền đã gửi vào quỹ du lịch", "target": {"intent": "finance.withdraw_savings", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn trích một triệu vào quỹ dự phòng", "target": {"intent": "finance.withdraw_savings", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Rút một triệu khỏi quỹ mua xe", "target": {"intent": "finance.withdraw_savings", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn chuyển một triệu vào quỹ dự phòng", "target": {"intent": "finance.withdraw_savings", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Rút một triệu khỏi quỹ mua nhà", "target": {"intent": "finance.withdraw_savings", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Rút 50 nghìn khỏi quỹ mua áo mới", "target": {"intent": "finance.withdraw_savings", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn giảm số tiền đã gửi vào mục tiêu mua xe", "target": {"intent": "finance.withdraw_savings", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn rút một triệu khỏi quỹ dự phòng", "target": {"intent": "finance.withdraw_savings", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Giảm số tiền đã gửi vào quỹ mua xe", "target": {"intent": "finance.withdraw_savings", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn rút tiền khỏi mục tiêu mua ô tô", "target": {"intent": "finance.withdraw_savings", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn rút một triệu khỏi quỹ mua xe", "target": {"intent": "finance.withdraw_savings", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn rút một triệu khỏi quỹ mua sách", "target": {"intent": "finance.withdraw_savings", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn rút một triệu khỏi quỹ mua điện thoại", "target": {"intent": "finance.withdraw_savings", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn rút một triệu khỏi quỹ mua máy ảnh", "target": {"intent": "finance.withdraw_savings", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Rút một triệu khỏi mục tiêu mua nhà", "target": {"intent": "finance.withdraw_savings", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn rút tiền khỏi quỹ mua xe", "target": {"intent": "finance.withdraw_savings", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn rút một triệu khỏi quỹ mua máy tính", "target": {"intent": "finance.withdraw_savings", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn rút một triệu khỏi quỹ mua đồng hồ", "target": {"intent": "finance.withdraw_savings", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tính lãi suất của khoản tiền gửi trong một năm", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tính lãi suất tiết kiệm 8 triệu sau một năm", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tính lãi suất tiền gửi tiết kiệm 40 triệu trong năm", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tính lãi suất của tiền gửi 60 triệu", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tính lãi suất tiền gửi tiết kiệm 50 triệu trong hai năm", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "lãi kép cho một khoản tiết kiệm 10 triệu trong một năm", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tính lãi suất tiết kiệm 7 triệu", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tính lãi suất cho một khoản tiền gửi 50 triệu trong một năm", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "lãi suất tiết kiệm cho 10 triệu trong một năm", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tính lãi suất tiết kiệm 20 triệu", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "lãi suất tiết kiệm cho 15 triệu trong một năm", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tính lãi suất tiết kiệm 30 triệu trong một năm", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tính lãi suất tiết kiệm cho 25 triệu", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tính lãi suất cho một khoản tiền gửi tiết kiệm 30 triệu trong một năm", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "lãi suất tiết kiệm 50 triệu trong một năm", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tính lãi suất cho một khoản tiền gửi tiết kiệm 20 triệu trong một năm", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "lãi suất tiết kiệm cho 20 triệu trong một năm", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tính lãi suất cho một khoản tiền gửi tiết kiệm 15 triệu trong một năm", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "lãi suất tiết kiệm cho 30 triệu trong một năm", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tính lãi suất tiết kiệm cho 40 triệu trong một năm", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tính lãi suất tiết kiệm cho 60 triệu trong một năm", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tính lãi suất cho một khoản tiền gửi tiết kiệm 70 triệu trong một năm", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tính lãi suất tiết kiệm cho 50 triệu trong một năm", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tính lãi suất tiết kiệm cho 80 triệu trong một năm", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tính lãi suất cho một khoản tiền gửi tiết kiệm 90 triệu trong một năm", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Khôi phục công việc đã hoàn thành", "target": {"intent": "task.reopen", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Chuyển task từ trạng thái đóng lại", "target": {"intent": "task.reopen", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt lại task đã xong vào danh sách yêu cầu", "target": {"intent": "task.reopen", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đồng bộ task từ trạng thái hoàn thành", "target": {"intent": "task.reopen", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Khôi phục task đã đóng", "target": {"intent": "task.reopen", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Để task trở lại trạng thái đang làm", "target": {"intent": "task.reopen", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt lại task đã hoàn thành", "target": {"intent": "task.reopen", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Chuyển từ hoàn thành trở lại đang làm", "target": {"intent": "task.reopen", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Khôi phục task từ trạng thái đóng", "target": {"intent": "task.reopen", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đánh dấu lại task đã hoàn thành", "target": {"intent": "task.reopen", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Chuyển task từ hoàn thành vào đang làm", "target": {"intent": "task.reopen", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đưa task từ trạng thái đóng vào đang làm", "target": {"intent": "task.reopen", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt lại task từ trạng thái xong", "target": {"intent": "task.reopen", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đưa task từ hoàn thành vào đang làm", "target": {"intent": "task.reopen", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đổi task từ trạng thái đóng trở lại đang làm", "target": {"intent": "task.reopen", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đưa task từ trạng thái xong vào đang làm", "target": {"intent": "task.reopen", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đổi task từ trạng thái hoàn thành trở lại đang làm", "target": {"intent": "task.reopen", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt lại task từ trạng thái đóng", "target": {"intent": "task.reopen", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Khôi phục task từ trạng thái xong", "target": {"intent": "task.reopen", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt lại task từ trạng thái hoàn thành", "target": {"intent": "task.reopen", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "xem thông tin về công việc kế tiếp trong tuần", "target": {"intent": "task.get", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "nhấn vào thông tin nhiệm vụ chưa thực hiện", "target": {"intent": "task.get", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "xem deadline và ghi chú của công việc này", "target": {"intent": "task.get", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "nhận thông tin mới nhất từ các công việc của tôi", "target": {"intent": "task.get", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "nhớ nhắc tôi khi deadline của công việc này tới", "target": {"intent": "task.get", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "hiện thông tin về công việc đang tiến hành", "target": {"intent": "task.get", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "nhớ nhắc công việc mới này trong 2 ngày nữa", "target": {"intent": "task.get", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "hiện thông tin công việc vừa mới tạo", "target": {"intent": "task.get", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "mở công việc cần phải xử lý ngay này", "target": {"intent": "task.get", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "hiện thông tin mới nhất từ các nhiệm vụ của tôi", "target": {"intent": "task.get", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "xem thông tin về công việc đã hoàn thành", "target": {"intent": "task.get", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "cho tôi biết thông tin về công việc mới", "target": {"intent": "task.get", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "hiện thông tin về công việc mới được tạo", "target": {"intent": "task.get", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "cho tôi biết thông tin về công việc tôi cần xử lý", "target": {"intent": "task.get", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "hiện thông tin về công việc đang thực hiện", "target": {"intent": "task.get", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "cho tôi biết thông tin về công việc sắp kết thúc", "target": {"intent": "task.get", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "xem thông tin về công việc tôi cần thực hiện", "target": {"intent": "task.get", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "hiện thông tin về công việc sắp kết thúc", "target": {"intent": "task.get", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "cho tôi biết thông tin về công việc đã tạo", "target": {"intent": "task.get", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "hiện thông tin về công việc sắp hoàn thành", "target": {"intent": "task.get", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "nhớ nhắc tôi khi deadline của công việc này đến", "target": {"intent": "task.get", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "hiện thông tin về công việc cần thực hiện ngay", "target": {"intent": "task.get", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "cho tôi biết thông tin về công việc sắp hoàn thành", "target": {"intent": "task.get", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Cấp ưu tiên cho công việc này", "target": {"intent": "task.set_priority", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt việc mua hàng trong tuần lên hàng đầu", "target": {"intent": "task.set_priority", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Gán mức ưu tiên cao cho dự án mới", "target": {"intent": "task.set_priority", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt mức độ quan trọng cho công việc này", "target": {"intent": "task.set_priority", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt mức độ quan trọng cho công việc học tiếng Anh", "target": {"intent": "task.set_priority", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt mức độ quan trọng cho công việc gửi báo cáo cuối tuần", "target": {"intent": "task.set_priority", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt công việc này lên hàng đầu", "target": {"intent": "task.set_priority", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt công việc này lên hàng quan trọng", "target": {"intent": "task.set_priority", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt công việc này lên hàng ưu tiên", "target": {"intent": "task.set_priority", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt mức độ quan trọng cho công việc", "target": {"intent": "task.set_priority", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt mức độ quan trọng cho công việc mua sắm", "target": {"intent": "task.set_priority", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt công việc này vào danh sách ưu tiên", "target": {"intent": "task.set_priority", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt công việc này vào danh sách quan trọng", "target": {"intent": "task.set_priority", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt mức độ ưu tiên cho công việc học tiếng Nhật", "target": {"intent": "task.set_priority", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt mức độ ưu tiên cho công việc mua sách", "target": {"intent": "task.set_priority", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt mức độ ưu tiên cho công việc học toán", "target": {"intent": "task.set_priority", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt mức độ ưu tiên cho công việc học tiếng Pháp", "target": {"intent": "task.set_priority", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt công việc này vào danh sách quan trọng và ưu tiên", "target": {"intent": "task.set_priority", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt mức độ quan trọng cho công việc học tiếng Việt", "target": {"intent": "task.set_priority", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt mức độ quan trọng cho công việc học tiếng Đức", "target": {"intent": "task.set_priority", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt mức độ quan trọng cho công việc học tiếng Nga", "target": {"intent": "task.set_priority", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt mức độ quan trọng cho công việc học tiếng Trung", "target": {"intent": "task.set_priority", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt mức độ quan trọng cho công việc học tiếng Hàn", "target": {"intent": "task.set_priority", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt mức độ quan trọng cho công việc học tiếng Tây Ban Nha", "target": {"intent": "task.set_priority", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt mức độ quan trọng cho công việc học tiếng Italy", "target": {"intent": "task.set_priority", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt mức độ quan trọng cho công việc học tiếng Nhật", "target": {"intent": "task.set_priority", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt mức độ quan trọng cho công việc học tiếng Pháp", "target": {"intent": "task.set_priority", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt hạn chót cho công việc nghiên cứu", "target": {"intent": "task.set_deadline", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thêm ngày làm việc tới hạn cho bài tập này", "target": {"intent": "task.set_deadline", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hạn chót cho dự án marketing là thứ bảy", "target": {"intent": "task.set_deadline", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt hạn đến hạn cho bài tiểu luận", "target": {"intent": "task.set_deadline", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Chỉnh sửa deadline cho hợp đồng", "target": {"intent": "task.set_deadline", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt ngày đến hạn cho công việc quản lý thời gian", "target": {"intent": "task.set_deadline", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hạn chót cho dự án xây dựng là thứ sáu", "target": {"intent": "task.set_deadline", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt hạn nộp cho dự án thiết kế", "target": {"intent": "task.set_deadline", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thêm hạn chót cho công việc kế toán", "target": {"intent": "task.set_deadline", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Chỉnh sửa hạn nộp cho công việc marketing", "target": {"intent": "task.set_deadline", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Gọi điện báo deadline cho dự án", "target": {"intent": "task.set_deadline", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thiết lập hạn chót cho dự án quảng cáo", "target": {"intent": "task.set_deadline", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt deadline cho công việc giảng dạy", "target": {"intent": "task.set_deadline", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hạn chót cho công việc bán hàng là thứ ba", "target": {"intent": "task.set_deadline", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Chỉnh sửa deadline cho công việc bán hàng", "target": {"intent": "task.set_deadline", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt hạn chót cho công việc triển lãm", "target": {"intent": "task.set_deadline", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt ngày đến hạn cho công việc quản lý quan hệ với khách hàng", "target": {"intent": "task.set_deadline", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hạn chót cho công việc sản xuất hàng loạt", "target": {"intent": "task.set_deadline", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Chỉnh sửa hạn nộp cho công việc truyền thông", "target": {"intent": "task.set_deadline", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt hạn chót cho công việc bán hàng online", "target": {"intent": "task.set_deadline", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hạn chót cho công việc sản xuất thiết kế", "target": {"intent": "task.set_deadline", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hãy đặt hạn chót cho công việc dự án", "target": {"intent": "task.set_deadline", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thiết lập hạn nộp cho công việc sản xuất", "target": {"intent": "task.set_deadline", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt hạn đến hạn cho công việc quảng cáo", "target": {"intent": "task.set_deadline", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Chỉnh sửa hạn nộp cho công việc sản xuất", "target": {"intent": "task.set_deadline", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hạn chót cho công việc đào tạo nhân viên là thứ tư", "target": {"intent": "task.set_deadline", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt hạn nộp cho công việc marketing", "target": {"intent": "task.set_deadline", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tạo bước kiểm tra sản phẩm trong quá trình phát hành", "target": {"intent": "task.create_subtask", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Chia công việc giao hàng thành một bước nhỏ", "target": {"intent": "task.create_subtask", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thêm bước kiểm tra chất lượng vào phần mềm mới", "target": {"intent": "task.create_subtask", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tạo bước phụ trong quy trình lập kế hoạch", "target": {"intent": "task.create_subtask", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Chia công việc sửa lỗi thành một bước nhỏ", "target": {"intent": "task.create_subtask", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thêm bước soạn thảo thư điện tử vào công việc chủ", "target": {"intent": "task.create_subtask", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tạo bước phụ trong quy trình hoàn thiện dự án", "target": {"intent": "task.create_subtask", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thêm bước kiểm tra thiết kế vào công việc", "target": {"intent": "task.create_subtask", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tạo bước nhỏ trong quá trình thử nghiệm sản phẩm", "target": {"intent": "task.create_subtask", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Chia công việc tạo tài liệu thành bước nhỏ", "target": {"intent": "task.create_subtask", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thêm bước đánh giá sản phẩm vào công việc", "target": {"intent": "task.create_subtask", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tạo bước phụ trong quy trình xây dựng ứng dụng", "target": {"intent": "task.create_subtask", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Chia công việc lập kế hoạch thành bước nhỏ", "target": {"intent": "task.create_subtask", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thêm bước kiểm tra chức năng vào công việc", "target": {"intent": "task.create_subtask", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tạo bước phụ trong quá trình thực hiện dự án", "target": {"intent": "task.create_subtask", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Chia công việc đào tạo thành bước nhỏ", "target": {"intent": "task.create_subtask", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thêm bước thử nghiệm vào công việc", "target": {"intent": "task.create_subtask", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tạo bước phụ trong quy trình phát triển ứng dụng", "target": {"intent": "task.create_subtask", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Chia công việc đánh giá thành bước nhỏ", "target": {"intent": "task.create_subtask", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thêm bước kiểm tra vào công việc", "target": {"intent": "task.create_subtask", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tạo bước phụ trong quy trình phát hành sản phẩm", "target": {"intent": "task.create_subtask", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Chia công việc thử nghiệm thành bước nhỏ", "target": {"intent": "task.create_subtask", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tạo bước phụ trong quá trình xây dựng hệ thống", "target": {"intent": "task.create_subtask", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tạo bước phụ trong quá trình xây dựng ứng dụng", "target": {"intent": "task.create_subtask", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Điền vào người phụ trách công việc này là Hoa", "target": {"intent": "task.assign", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Trách nhiệm với dự án mới giao cho Tùng", "target": {"intent": "task.assign", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt nhiệm vụ nghiên cứu thị trường cho team A", "target": {"intent": "task.assign", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Giao việc này cho Nhân", "target": {"intent": "task.assign", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Chia sẻ trách nhiệm làm báo cáo giữa Nhân và Hương", "target": {"intent": "task.assign", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Giao cho Thu công việc này", "target": {"intent": "task.assign", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Bảo Bảo quản lý công việc của đội B", "target": {"intent": "task.assign", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Giao công việc này cho Nam", "target": {"intent": "task.assign", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt nhân viên Kim làm việc này", "target": {"intent": "task.assign", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Giao cho Hải việc này", "target": {"intent": "task.assign", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nghĩa là người phụ trách công việc mới", "target": {"intent": "task.assign", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Giao công việc này cho Kim", "target": {"intent": "task.assign", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Hạnh là người phụ trách công việc", "target": {"intent": "task.assign", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Giao cho Nhân công việc này", "target": {"intent": "task.assign", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Chia sẻ công việc này giữa An và Thanh", "target": {"intent": "task.assign", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt An làm người phụ trách công việc", "target": {"intent": "task.assign", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Giao cho Thanh công việc này", "target": {"intent": "task.assign", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Giao cho Nam công việc này", "target": {"intent": "task.assign", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đặt nhiệm vụ cho Tú", "target": {"intent": "task.assign", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nghĩa là người phụ trách công việc", "target": {"intent": "task.assign", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Cập nhật lại địa điểm một sự kiện sắp tới", "target": {"intent": "task.update_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đổi giờ cuộc họp để phù hợp với lịch trình", "target": {"intent": "task.update_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Sửa thông tin của một sự kiện đã tạo", "target": {"intent": "task.update_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thay đổi thời gian của buổi họp này", "target": {"intent": "task.update_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Cập nhật lịch của một sự kiện trong tuần", "target": {"intent": "task.update_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Cập nhật địa điểm và thời gian cho cuộc họp", "target": {"intent": "task.update_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Sửa thời gian và địa điểm cho một sự kiện", "target": {"intent": "task.update_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đổi lịch một sự kiện trong tuần tới", "target": {"intent": "task.update_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thay đổi thời gian của sự kiện cho phù hợp", "target": {"intent": "task.update_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Cập nhật thông tin cho một sự kiện", "target": {"intent": "task.update_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đổi lịch một sự kiện trong vài ngày tới", "target": {"intent": "task.update_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thay đổi thời gian cho một sự kiện đã tạo", "target": {"intent": "task.update_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Cập nhật địa điểm cho một sự kiện trong tuần", "target": {"intent": "task.update_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đổi lịch một sự kiện trong vài tuần tới", "target": {"intent": "task.update_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Cập nhật thông tin cho một sự kiện trong vài ngày tới", "target": {"intent": "task.update_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đổi lịch một sự kiện trong vài tuần", "target": {"intent": "task.update_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Cập nhật thời gian và địa điểm cho một sự kiện", "target": {"intent": "task.update_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Sửa thông tin cho một sự kiện sắp tới", "target": {"intent": "task.update_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thay đổi thời gian và địa điểm cho một sự kiện", "target": {"intent": "task.update_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Cập nhật thời gian cho một sự kiện sắp tới", "target": {"intent": "task.update_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Sửa thông tin cho một sự kiện trong vài ngày tới", "target": {"intent": "task.update_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thay đổi thông tin cho một sự kiện trong tuần tới", "target": {"intent": "task.update_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Sửa thời gian cho một sự kiện trong vài ngày tới", "target": {"intent": "task.update_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Cập nhật thông tin cho một sự kiện trong vài tuần tới", "target": {"intent": "task.update_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Cập nhật thông tin cho một sự kiện sắp tới", "target": {"intent": "task.update_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "bảng xếp lịch sự kiện hiện tại", "target": {"intent": "task.get_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tên sự kiện sắp diễn ra", "target": {"intent": "task.get_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "số cuộc hẹn trong tuần của tôi", "target": {"intent": "task.get_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tôi cần thông tin về buổi họp sau", "target": {"intent": "task.get_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "gợi ý cho tôi một sự kiện trong tuần", "target": {"intent": "task.get_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "thông tin sự kiện diễn ra vào thứ bảy", "target": {"intent": "task.get_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tên cuộc họp kế hoạch tháng này", "target": {"intent": "task.get_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "xác định địa điểm cuộc họp", "target": {"intent": "task.get_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "giới thiệu người tham gia cuộc họp", "target": {"intent": "task.get_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "lịch cuộc họp tuần này", "target": {"intent": "task.get_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "nhắc tôi về buổi họp", "target": {"intent": "task.get_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "lịch các cuộc họp ngày này", "target": {"intent": "task.get_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tên sự kiện trong tuần", "target": {"intent": "task.get_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "thông tin về cuộc họp sau", "target": {"intent": "task.get_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "xác định thời gian cuộc họp", "target": {"intent": "task.get_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tên cuộc họp trong tuần", "target": {"intent": "task.get_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "thông tin về cuộc họp sắp tới", "target": {"intent": "task.get_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tên cuộc họp trong tháng này", "target": {"intent": "task.get_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "xác định địa điểm của cuộc họp", "target": {"intent": "task.get_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "giới thiệu về cuộc họp tới", "target": {"intent": "task.get_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "thông tin về buổi họp sau", "target": {"intent": "task.get_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "xác định ngày cuộc họp", "target": {"intent": "task.get_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tên cuộc họp sắp diễn ra", "target": {"intent": "task.get_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "thông tin về buổi họp sắp tới", "target": {"intent": "task.get_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tên cuộc họp trong tuần này", "target": {"intent": "task.get_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "thông tin cuộc họp sau", "target": {"intent": "task.get_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "thông tin về buổi họp tới", "target": {"intent": "task.get_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "xác định người tham gia cuộc họp", "target": {"intent": "task.get_event", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Sự kiện nào đang trùng hợp với lịch tôi", "target": {"intent": "task.detect_schedule_conflict", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Có cuộc gặp mặt nào sắp tới bị xâm phạm không", "target": {"intent": "task.detect_schedule_conflict", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi có lịch nào bị trùng vào chiều này không", "target": {"intent": "task.detect_schedule_conflict", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xem lịch có sự kiện nào cùng lúc không", "target": {"intent": "task.detect_schedule_conflict", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Kế hoạch nào của tôi có xung đột thời gian", "target": {"intent": "task.detect_schedule_conflict", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đánh giá lịch có cuộc họp nào bị trùng giờ", "target": {"intent": "task.detect_schedule_conflict", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi cần kiểm tra lịch xem có cuộc hẹn nào trùng không", "target": {"intent": "task.detect_schedule_conflict", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xét lịch có cuộc hẹn nào cùng một lúc không", "target": {"intent": "task.detect_schedule_conflict", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Kiểm tra lịch có cuộc họp nào bị trùng không", "target": {"intent": "task.detect_schedule_conflict", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Lịch có cuộc họp nào bị xâm phạm không", "target": {"intent": "task.detect_schedule_conflict", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Kiểm tra lịch có cuộc hẹn nào trùng nhau không", "target": {"intent": "task.detect_schedule_conflict", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xét lịch có cuộc họp nào bị xâm phạm không", "target": {"intent": "task.detect_schedule_conflict", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đánh giá lịch có cuộc hẹn nào cùng một lúc không", "target": {"intent": "task.detect_schedule_conflict", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Kiểm tra lịch có cuộc hẹn nào cùng lúc không", "target": {"intent": "task.detect_schedule_conflict", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đánh giá lịch có cuộc hẹn nào cùng lúc không", "target": {"intent": "task.detect_schedule_conflict", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Lịch có cuộc hẹn nào bị trùng không", "target": {"intent": "task.detect_schedule_conflict", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xem lịch có cuộc hẹn nào cùng một lúc không", "target": {"intent": "task.detect_schedule_conflict", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đánh giá lịch có cuộc hẹn nào cùng nhau không", "target": {"intent": "task.detect_schedule_conflict", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xét lịch có cuộc hẹn nào bị trùng không", "target": {"intent": "task.detect_schedule_conflict", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Kiểm tra lịch có cuộc hẹn nào cùng một lúc không", "target": {"intent": "task.detect_schedule_conflict", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "sửa thời gian của lời nhắc học tiếng anh", "target": {"intent": "task.update_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "chỉnh lại ngày nhắc nhở đi làm", "target": {"intent": "task.update_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đổi giờ của lời nhắc đi chợ", "target": {"intent": "task.update_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "sửa giờ của lời nhắc tập gym", "target": {"intent": "task.update_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "chỉnh lại nội dung của lời nhắc mua kem", "target": {"intent": "task.update_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đổi giờ của lời nhắc nấu ăn tối nay", "target": {"intent": "task.update_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "sửa thời gian của lời nhắc đi dạo", "target": {"intent": "task.update_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "chỉnh lại ngày của lời nhắc đi chơi", "target": {"intent": "task.update_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đổi giờ của lời nhắc đi làm", "target": {"intent": "task.update_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "sửa thời gian của lời nhắc đi học", "target": {"intent": "task.update_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "chỉnh lại lời nhắc đi siêu thị", "target": {"intent": "task.update_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đổi giờ của lời nhắc học tiếng anh", "target": {"intent": "task.update_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đổi giờ của lời nhắc đi học", "target": {"intent": "task.update_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "sửa lời nhắc đi dạo", "target": {"intent": "task.update_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "chỉnh lại ngày của lời nhắc đi học", "target": {"intent": "task.update_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đổi giờ của lời nhắc đi chơi", "target": {"intent": "task.update_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "sửa giờ của lời nhắc đi siêu thị", "target": {"intent": "task.update_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "chỉnh lại thời gian của lời nhắc đi học", "target": {"intent": "task.update_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đổi giờ của lời nhắc đi siêu thị", "target": {"intent": "task.update_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "sửa giờ của lời nhắc đi học", "target": {"intent": "task.update_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "chỉnh lại lời nhắc đi học", "target": {"intent": "task.update_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "chỉnh lại ngày của lời nhắc đi dạo", "target": {"intent": "task.update_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "sửa giờ của lời nhắc đi dạo", "target": {"intent": "task.update_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đổi giờ của lời nhắc đi dạo", "target": {"intent": "task.update_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "hancurkan peringatan bayar gaji", "target": {"intent": "task.delete_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "hủy lời nhắc đi tiệm giày", "target": {"intent": "task.delete_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "xóa lời nhắc học tiếng luar", "target": {"intent": "task.delete_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "hủy lời nhắc mua sách", "target": {"intent": "task.delete_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "xóa lời nhắc đi chơi", "target": {"intent": "task.delete_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "xóa lời nhắc đi làm", "target": {"intent": "task.delete_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "hủy thông báo đi mua đồ", "target": {"intent": "task.delete_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "hủy lời nhắc mua vé", "target": {"intent": "task.delete_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "xóa thông báo đi chơi", "target": {"intent": "task.delete_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "hủy lời nhắc đi chơi", "target": {"intent": "task.delete_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "xóa thông báo học tiếng luar", "target": {"intent": "task.delete_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "buka pengingat itu dalam satu jam", "target": {"intent": "task.snooze_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "mark this reminder as completed", "target": {"intent": "task.complete_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "selesai mengerjakan reminder", "target": {"intent": "task.complete_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "reminder selesai", "target": {"intent": "task.complete_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tag reminder selesai", "target": {"intent": "task.complete_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "reminder selesai dikerjakan", "target": {"intent": "task.complete_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "label reminder selesai", "target": {"intent": "task.complete_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "reminder selesai dan tidak perlu dihubungi lagi", "target": {"intent": "task.complete_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tag reminder selesai dan tidak hubungi lagi", "target": {"intent": "task.complete_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tag reminder selesai dan tidak dihubungi", "target": {"intent": "task.complete_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tag reminder selesai dan tidak perlu dihubungi lagi", "target": {"intent": "task.complete_reminder", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "chia nhỏ dự án ra thành các giai đoạn", "target": {"intent": "task.break_down", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tách công việc lớn thành nhiều phần tử nhỏ hơn", "target": {"intent": "task.break_down", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phân công công việc cho nhóm làm việc nhóm", "target": {"intent": "task.break_down", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phân bổ trách nhiệm cho từng người trong nhóm", "target": {"intent": "task.break_down", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phân tích công việc thành các bước thực hiện", "target": {"intent": "task.break_down", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "chia nhỏ công việc thành các phần phụ trợ", "target": {"intent": "task.break_down", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "đề xuất các bước thực hiện dự án mới", "target": {"intent": "task.break_down", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phân công công việc cho các nhóm phụ trách", "target": {"intent": "task.break_down", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "chia nhỏ công việc theo thứ tự ưu tiên", "target": {"intent": "task.break_down", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phân giải công việc thành các khía cạnh", "target": {"intent": "task.break_down", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phân chia công việc thành các nhóm nhỏ", "target": {"intent": "task.break_down", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phân công công việc theo các vị trí", "target": {"intent": "task.break_down", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tách công việc làm hai phần hơn nữa", "target": {"intent": "task.break_down", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "chia nhỏ công việc theo từng bước", "target": {"intent": "task.break_down", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phân chia công việc thành nhiều nhóm", "target": {"intent": "task.break_down", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phân công công việc theo vị trí công việc", "target": {"intent": "task.break_down", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phân công công việc theo nhóm", "target": {"intent": "task.break_down", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "tách công việc thành các phần nhỏ hơn nữa", "target": {"intent": "task.break_down", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phân công công việc cho từng người", "target": {"intent": "task.break_down", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phân công công việc thành các phần", "target": {"intent": "task.break_down", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phân công công việc thành các phần nhỏ", "target": {"intent": "task.break_down", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phân công công việc theo vị trí", "target": {"intent": "task.break_down", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "phân chia công việc thành các phần nhỏ hơn nữa", "target": {"intent": "task.break_down", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Lưu thời gian làm việc về dự án này", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Chép thời gian tôi vừa làm về tài chính", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Ghi thời gian làm việc với nhóm", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Lưu thời gian tập trung vào công việc", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi làm việc 4 tiếng sáng nay", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Lưu thời gian tôi vừa dành cho công việc", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thêm thời gian làm việc cho dự án", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Ghi thời gian tôi vừa dành cho công việc", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi làm việc từ 10 đến 12 giờ", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Lưu thời gian làm việc trên website", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi làm việc 2 tiếng về dự án", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Lưu thời gian tôi vừa làm về hệ thống", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi làm việc từ 8 đến 10 giờ", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Lưu thời gian tôi vừa làm về dự án", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thêm thời gian làm việc về dự án", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Ghi thời gian tôi vừa làm về công việc", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi làm việc từ 11 đến 13 giờ", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Ghi thời gian tôi vừa dành cho dự án", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi làm việc từ 14 đến 16 giờ", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Lưu thời gian tôi vừa dành cho dự án", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi làm việc từ 16 đến 18 giờ", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Ghi thời gian tôi vừa làm về dự án", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Thêm thời gian làm việc về hệ thống", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nhắc nhở của tôi bao gồm gì?", "target": {"intent": "task.list_reminders", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi cần liệt kê tất cả các lời nhắc hiện tại", "target": {"intent": "task.list_reminders", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xem danh sách các sự kiện và nhắc nhở của mình", "target": {"intent": "task.list_reminders", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Có bất kỳ lời nhắc nào cần chú ý trong hôm nay không?", "target": {"intent": "task.list_reminders", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xem nhắc nhở đã đặt của tôi", "target": {"intent": "task.list_reminders", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Liệt kê các sự kiện và lời nhắc đang chạy", "target": {"intent": "task.list_reminders", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xem nhắc nhở đã đặt trong tuần này", "target": {"intent": "task.list_reminders", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Có bất kỳ sự kiện hoặc lời nhắc nào chưa được nhắc nhở không?", "target": {"intent": "task.list_reminders", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xem danh sách các sự kiện và lời nhắc sắp tới", "target": {"intent": "task.list_reminders", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Có bất kỳ lời nhắc nào được đặt vào hôm nay không?", "target": {"intent": "task.list_reminders", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xem danh sách các sự kiện và lời nhắc đã đặt trong tháng này", "target": {"intent": "task.list_reminders", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Có lời nhắc nào sắp tới tôi chưa chú ý không?", "target": {"intent": "task.list_reminders", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xem tất cả các sự kiện và lời nhắc của tôi", "target": {"intent": "task.list_reminders", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Có nhắc nhở nào tôi chưa chú ý trong tuần này không?", "target": {"intent": "task.list_reminders", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xem danh sách tất cả sự kiện và lời nhắc của tôi", "target": {"intent": "task.list_reminders", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Có nhắc nhở nào tôi chưa chú ý trong tháng này không?", "target": {"intent": "task.list_reminders", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xem danh sách các sự kiện và lời nhắc sắp đến", "target": {"intent": "task.list_reminders", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Có lời nhắc nào chưa được nhắc nhở trong tuần này không?", "target": {"intent": "task.list_reminders", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Có lời nhắc nào tôi chưa chú ý trong tuần này không?", "target": {"intent": "task.list_reminders", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Lưu tên tôi và nơi ở", "target": {"intent": "system.remember_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Ghi nhớ thông tin liên hệ của anh", "target": {"intent": "system.remember_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Jangan lupa ingat anjingku", "target": {"intent": "system.remember_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Berikan cara mengingat ngày sinh nhật bạn", "target": {"intent": "system.remember_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Berikan cara ghi nhớ thông tin tài chính", "target": {"intent": "system.remember_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Berikan cara ghi nhớ ngày sinh", "target": {"intent": "system.remember_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Berikan cara ghi nhớ thông tin bệnh án", "target": {"intent": "system.remember_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Berikan cara ghi nhớ thông tin bảo hiểm", "target": {"intent": "system.remember_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Berikan cara ghi nhớ lịch học", "target": {"intent": "system.remember_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Berikan cara ghi nhớ thông tin ngân hàng", "target": {"intent": "system.remember_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Berikan cara ghi nhớ thông tin nhà", "target": {"intent": "system.remember_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Berikan cara ghi nhớ thông tin bạn bè", "target": {"intent": "system.remember_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Berikan cách ghi nhớ thông tin về lịch trình", "target": {"intent": "system.remember_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Berikan cách ghi nhớ thông tin về lịch học", "target": {"intent": "system.remember_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Berikan cách ghi nhớ thông tin về lịch làm việc", "target": {"intent": "system.remember_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Berikan cách ghi nhớ thông tin về lịch hẹn", "target": {"intent": "system.remember_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Berikan cách ghi nhớ thông tin về lịch hẹn tiệc", "target": {"intent": "system.remember_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Berikan cách ghi nhớ thông tin về lịch hẹn họp mặt", "target": {"intent": "system.remember_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Berikan cách ghi nhớ thông tin về lịch hẹn xem phim", "target": {"intent": "system.remember_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Berikan cách ghi nhớ thông tin về lịch hẹn đi du lịch", "target": {"intent": "system.remember_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Berikan cách ghi nhớ thông tin về lịch hẹn đi dự tiệc", "target": {"intent": "system.remember_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Berikan cách ghi nhớ thông tin về lịch hẹn đi dự đám cưới", "target": {"intent": "system.remember_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đánh dấu bỏ thông tin tài khoản của tôi", "target": {"intent": "system.forget_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Quên những lịch hẹn tôi từng liệt kê", "target": {"intent": "system.forget_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xóa dấu vết về sở thích của tôi", "target": {"intent": "system.forget_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đừng nhắc tôi nhớ về thời gian làm việc", "target": {"intent": "system.forget_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Bỏ lại thông tin liên lạc cũ đi", "target": {"intent": "system.forget_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Quên lịch hẹn tôi từng đăng ký", "target": {"intent": "system.forget_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đánh dấu bỏ lịch trình của tôi", "target": {"intent": "system.forget_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Bỏ lại thông tin cá nhân tôi từng cung cấp", "target": {"intent": "system.forget_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Quên thông tin giao dịch tôi từng sử dụng", "target": {"intent": "system.forget_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đánh dấu bỏ thông tin về lương đã nhận", "target": {"intent": "system.forget_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Bỏ lại thông tin cá nhân tôi từng chia sẻ", "target": {"intent": "system.forget_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đánh dấu bỏ lịch sử hoạt động của tôi", "target": {"intent": "system.forget_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Quên lịch hẹn tôi từng ghi nhớ", "target": {"intent": "system.forget_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đánh dấu bỏ thông tin liên hệ của tôi", "target": {"intent": "system.forget_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Quên lịch trình tôi từng dự tính", "target": {"intent": "system.forget_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đánh dấu bỏ thông tin giao dịch tôi từng sử dụng", "target": {"intent": "system.forget_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Quên lịch hẹn tôi từng lập", "target": {"intent": "system.forget_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đánh dấu bỏ lịch sử sử dụng của tôi", "target": {"intent": "system.forget_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Quên lịch trình tôi từng đặt", "target": {"intent": "system.forget_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Quên thông tin cá nhân tôi từng chia sẻ", "target": {"intent": "system.forget_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đánh dấu bỏ thông tin về giao dịch tôi từng sử dụng", "target": {"intent": "system.forget_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi bao nhiêu tiền trong quỹ tiết kiệm của mình", "target": {"intent": "system.recall_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Bạn nhớ tôi nói mình thích du lịch không", "target": {"intent": "system.recall_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn nhắc nhở về lịch hẹn với bác sĩ", "target": {"intent": "system.recall_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nhắc tôi lại về mục tiêu giảm cân của mình", "target": {"intent": "system.recall_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi từng nói về lịch hẹn nào với bạn không", "target": {"intent": "system.recall_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nhắc tôi về tình trạng tài chính hiện tại", "target": {"intent": "system.recall_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Bạn có nhớ tôi nói muốn mở tài khoản tín dụng không", "target": {"intent": "system.recall_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nhắc lại tôi đã nói gì về kế hoạch nghỉ ngơi", "target": {"intent": "system.recall_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn nhắc nhở về ngày sinh nhật của tôi", "target": {"intent": "system.recall_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Bạn có nhớ tôi từng nói về việc mua xe không", "target": {"intent": "system.recall_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nhắc tôi lại về việc tiết kiệm tiền mỗi tháng", "target": {"intent": "system.recall_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn nhắc nhở về lịch trình làm việc", "target": {"intent": "system.recall_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Bạn nhớ tôi nói về kế hoạch du lịch không", "target": {"intent": "system.recall_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nhắc tôi lại về việc cắt giảm chi tiêu", "target": {"intent": "system.recall_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn nhắc tôi về mục tiêu giảm cân", "target": {"intent": "system.recall_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Bạn nhớ tôi từng nói về việc tiết kiệm tiền không", "target": {"intent": "system.recall_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nhắc tôi lại về việc mua sách học", "target": {"intent": "system.recall_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn nhắc tôi về việc giảm cân", "target": {"intent": "system.recall_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Bạn nhớ tôi đã nói gì về việc mua nhà không", "target": {"intent": "system.recall_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Nhắc tôi lại về việc tiết kiệm tiền hàng tháng", "target": {"intent": "system.recall_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn nhắc tôi về việc mua xe", "target": {"intent": "system.recall_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Bạn nhớ tôi nói về việc giảm cân không", "target": {"intent": "system.recall_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi muốn nhắc tôi về việc tiết kiệm tiền", "target": {"intent": "system.recall_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Bạn nhớ tôi nói về việc mua nhà không", "target": {"intent": "system.recall_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Bạn nhớ tôi nói về việc cắt giảm chi tiêu không", "target": {"intent": "system.recall_information", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đồng ý hoàn tất giao dịch này", "target": {"intent": "system.confirm_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi đã sẵn sàng để xác nhận", "target": {"intent": "system.confirm_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xác nhận và thực hiện", "target": {"intent": "system.confirm_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xác nhận và cho phép", "target": {"intent": "system.confirm_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đồng ý, hành động đi", "target": {"intent": "system.confirm_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi chấp nhận, vui lòng thực hiện", "target": {"intent": "system.confirm_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xác nhận và cho phép giao dịch", "target": {"intent": "system.confirm_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi sẵn sàng để thực hiện", "target": {"intent": "system.confirm_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đồng ý, cho phép thực hiện", "target": {"intent": "system.confirm_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đồng ý, tôi sẵn sàng", "target": {"intent": "system.confirm_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đồng ý, tôi cho phép thực hiện", "target": {"intent": "system.confirm_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi xác nhận và cho phép thực hiện", "target": {"intent": "system.confirm_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xác nhận và thực hiện như vậy", "target": {"intent": "system.confirm_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi đồng ý, hãy thực hiện", "target": {"intent": "system.confirm_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi xác nhận và cho phép", "target": {"intent": "system.confirm_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xác nhận và cho phép thực hiện", "target": {"intent": "system.confirm_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi cho phép, thực hiện đi", "target": {"intent": "system.confirm_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xác nhận và cho phép hành động này", "target": {"intent": "system.confirm_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi cho phép và thực hiện", "target": {"intent": "system.confirm_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Đồng ý và cho phép thực hiện", "target": {"intent": "system.confirm_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi đồng ý và cho phép thực hiện", "target": {"intent": "system.confirm_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Xác nhận và thực hiện hành động này", "target": {"intent": "system.confirm_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi cho phép và xác nhận thực hiện", "target": {"intent": "system.confirm_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi đồng ý và cho phép", "target": {"intent": "system.confirm_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "Tôi đồng ý và thực hiện hành động", "target": {"intent": "system.confirm_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "cancel the project", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "put a hold on this process", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "stop the current transaction", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "pause the ongoing work", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "end the current process", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "no more of that", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "take no further action", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "call it a day", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "halt the procedure", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "don't do that again", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "end the meeting now", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "finish this task", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "don't do this", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "no more of this", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "end the process", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "no more transactions", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "stop the operation", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "no more of these", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "end the procedure", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "halt the process", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "don't do that", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "end the process now", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "stop the procedure", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "end this task", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "no more of this kind", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "don't do the next step", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "end the work", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "no more of this kind of task", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "don't start this", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "end the current task", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}
+{"input": "don't start this work", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}, "source": "ollama_qwen2.5_3b_synthetic"}

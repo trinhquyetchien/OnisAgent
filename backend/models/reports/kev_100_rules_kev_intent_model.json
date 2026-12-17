@@ -1,0 +1,35 @@
+{
+  "val": {
+    "count": 550,
+    "base_accuracy": 0.7454545454545455,
+    "resolved_accuracy": 0.7854545454545454,
+    "resolved_macro_f1": 0.6729997436574381,
+    "changed": 46,
+    "fixed": 32,
+    "broken": 10,
+    "old_accuracy": 0.9397163120567376,
+    "new_accuracy": 0.6231343283582089
+  },
+  "test": {
+    "count": 550,
+    "base_accuracy": 0.7290909090909091,
+    "resolved_accuracy": 0.8309090909090909,
+    "resolved_macro_f1": 0.736729414445204,
+    "changed": 72,
+    "fixed": 64,
+    "broken": 8,
+    "old_accuracy": 0.950354609929078,
+    "new_accuracy": 0.7052238805970149
+  },
+  "external_legacy": {
+    "count": 185,
+    "base_accuracy": 0.7783783783783784,
+    "resolved_accuracy": 0.7837837837837838,
+    "resolved_macro_f1": 0.5396764356836953,
+    "changed": 1,
+    "fixed": 1,
+    "broken": 0,
+    "old_accuracy": 0.7837837837837838,
+    "new_accuracy": null
+  }
+}
