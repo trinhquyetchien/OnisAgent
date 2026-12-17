@@ -3,6 +3,7 @@
 ## Điều kiện
 
 - Docker Engine với Compose plugin, Flutter SDK, Chrome và `curl` cho `./run.sh`.
+- `qrencode` để in QR khi chạy Flutter Web trên điện thoại (`sudo apt install qrencode` trên Ubuntu/Debian).
 - Cổng loopback `8000` (API), `55432` (PostgreSQL) và `8025` (Mailpit) còn trống. Flutter Web dùng cổng `7357` mặc định, đổi bằng `WEB_PORT`.
 - Nếu chạy Python trực tiếp: Python phù hợp với `backend/requirements.txt`, PostgreSQL và Redis đang chạy, và Ollama cho nhánh suy luận.
 
@@ -18,6 +19,8 @@ Sửa `backend/.env`: thay `POSTGRES_PASSWORD` và `AUTH_SECRET` bằng giá tr�
 ./run.sh --check
 ./run.sh
 ```
+
+Để mở app trên điện thoại cùng mạng Wi-Fi, chạy `./run.sh --phone` rồi quét QR hiện trên terminal. Script tự lấy IPv4 của máy; nếu lấy sai, chỉ định `LAN_IP`, ví dụ `LAN_IP=192.168.1.10 ./run.sh --phone`. Chế độ này mở API ở cổng 8000 và Flutter Web ở cổng 7357 trên mạng nội bộ. Cho phép hai cổng này qua firewall nếu điện thoại không kết nối được. Đây là Flutter Web trong trình duyệt điện thoại; quyền micro trên HTTP LAN có thể bị trình duyệt giới hạn.
 
 `run.sh` xác minh cấu hình, khởi động `db`, `redis`, `ollama`, `mailpit`, build backend, chạy `alembic upgrade head`, kiểm tra `/health`, tải Ollama model nếu thiếu rồi chạy Flutter Web. Lần tải model đầu tiên có thể lâu. Dùng `./run.sh --backend-only` khi chỉ cần API.
 

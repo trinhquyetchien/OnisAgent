@@ -11,6 +11,7 @@ APP_ENV="$APP_DIR/.env"
 API_BASE_URL="http://127.0.0.1:8000"
 WEB_PORT="${WEB_PORT:-7357}"
 MODE="${1:-start}"
+BACKEND_BIND_HOST="127.0.0.1"
 
 read_env_value() {
   local file="$1"
@@ -30,9 +31,20 @@ command -v flutter >/dev/null 2>&1 || fail "Flutter is required."
 command -v curl >/dev/null 2>&1 || fail "curl is required."
 
 case "$MODE" in
-  start|--check|--backend-only) ;;
-  *) fail "Usage: ./run.sh [--check|--backend-only]" ;;
+  start|--check|--backend-only|--phone) ;;
+  *) fail "Usage: ./run.sh [--check|--backend-only|--phone]" ;;
 esac
+
+if [ "$MODE" = "--phone" ]; then
+  phone_ip="${LAN_IP:-}"
+  if [ -z "$phone_ip" ]; then
+    phone_ip="$(hostname -I 2>/dev/null | awk '{print $1}')"
+  fi
+  [[ "$phone_ip" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || fail "Set LAN_IP to this computer's LAN IPv4 address, e.g. LAN_IP=192.168.1.10 ./run.sh --phone"
+  BACKEND_BIND_HOST="0.0.0.0"
+  API_BASE_URL="http://$phone_ip:8000"
+fi
+export BACKEND_BIND_HOST
 
 [ -f "$BACKEND_ENV" ] || fail "Missing backend/.env. Copy backend/.env.example and set real secrets first."
 
@@ -75,8 +87,8 @@ echo "[run] Starting PostgreSQL, Redis, Ollama and local email inbox..."
   docker compose up -d --wait backend
 )
 
-curl --fail --silent --show-error --max-time 5 "$API_BASE_URL/health" >/dev/null \
-  || fail "Backend health check failed at $API_BASE_URL/health."
+curl --fail --silent --show-error --max-time 5 "http://127.0.0.1:8000/health" >/dev/null \
+  || fail "Backend health check failed at http://127.0.0.1:8000/health."
 
 if ! (
   cd "$BACKEND_DIR"
@@ -102,15 +114,35 @@ if [ "$MODE" = "--backend-only" ]; then
   exit 0
 fi
 
-echo "[run] Starting Flutter Web at http://localhost:$WEB_PORT"
+if [ "$MODE" = "--phone" ]; then
+  phone_url="http://$phone_ip:$WEB_PORT"
+  echo "[run] Open this URL on a phone connected to the same Wi-Fi: $phone_url"
+  if command -v qrencode >/dev/null 2>&1; then
+    qrencode -t ANSIUTF8 "$phone_url"
+  elif [ -x "$BACKEND_DIR/.venv/bin/python" ] && "$BACKEND_DIR/.venv/bin/python" -c 'import qrcode' >/dev/null 2>&1; then
+    "$BACKEND_DIR/.venv/bin/python" - "$phone_url" <<'PY'
+import qrcode
+import sys
+
+qr = qrcode.QRCode(border=1)
+qr.add_data(sys.argv[1])
+qr.make(fit=True)
+qr.print_ascii(invert=True)
+PY
+  else
+    echo "[run] Install qrencode to print the QR: sudo apt install qrencode"
+  fi
+  echo "[run] Starting Flutter Web for phone access..."
+else
+  echo "[run] Starting Flutter Web at http://localhost:$WEB_PORT"
+fi
 cd "$APP_DIR"
 flutter pub get
-flutter_args=(
-  run -d chrome
-  --web-hostname localhost
-  --web-port "$WEB_PORT"
-  "--dart-define=API_BASE_URL=$API_BASE_URL"
-)
+if [ "$MODE" = "--phone" ]; then
+  flutter_args=(run -d web-server --web-hostname 0.0.0.0 --web-port "$WEB_PORT" "--dart-define=API_BASE_URL=$API_BASE_URL")
+else
+  flutter_args=(run -d chrome --web-hostname localhost --web-port "$WEB_PORT" "--dart-define=API_BASE_URL=$API_BASE_URL")
+fi
 if [ -n "$google_client_id" ]; then
   flutter_args+=("--dart-define=GOOGLE_APP_CLIENT_ID=$google_client_id")
 fi
