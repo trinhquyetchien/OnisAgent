@@ -1,4 +1,4 @@
-"""Allowlisted, user-scoped database tools for the low-confidence RAG agent."""
+"""Allowlisted, user-scoped database tools for the LLM tool agent."""
 from __future__ import annotations
 
 from datetime import datetime
@@ -150,7 +150,7 @@ TOOL_DEFINITIONS = [
         "type": "function",
         "function": {
             "name": "create_record",
-            "description": "Tạo mục tiêu tiết kiệm, ngân sách, khoản nợ, nhắc nhở hoặc kế hoạch.",
+            "description": "Tạo mục tiêu tiết kiệm, ngân sách, khoản nợ, nhắc nhở hoặc kế hoạch theo yêu cầu rõ ràng. Với kind=debt chỉ gọi khi đã xác định rõ lend hay borrow; nếu chưa rõ, hỏi lại người dùng.",
             "parameters": {
                 "type": "object",
                 "properties": {

@@ -1,6 +1,6 @@
 # OnisAgent backend
 
-API FastAPI nằm trong `src/main.py` và `src/api_auth.py`. Dữ liệu người dùng lưu ở PostgreSQL; Redis giữ ngữ cảnh chat ngắn hạn; Kev phân loại intent; Ollama tạo phản hồi cho luồng suy luận.
+API FastAPI nằm trong `src/main.py` và `src/api_auth.py`. Dữ liệu người dùng lưu ở PostgreSQL; Redis giữ ngữ cảnh chat ngắn hạn; Ollama tool-agent xử lý mọi yêu cầu chat qua các tool schema được allowlist. Kev chỉ cung cấp dự đoán intent cho diagnostics.
 
 Chạy từ gốc repository bằng `./run.sh --backend-only` sau khi tạo và cấu hình `backend/.env`. Cách chạy khác, migration và kiểm thử được mô tả trong [hướng dẫn bắt đầu](../docs/getting-started.md) và [tài liệu phát triển](../docs/development.md).
 

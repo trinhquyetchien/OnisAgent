@@ -2,9 +2,9 @@
 
 ## Cấu hình chạy
 
-API ưu tiên `backend/models/checkpoints/kev/kev_intent_model_query_delete_111_aug3.joblib` (111 nhãn); nếu không có tệp, API dùng `kev_intent_model.joblib` (100 nhãn). `KEV_MODEL_PATH` chọn checkpoint cụ thể. Dockerfile đưa bản 111 nhãn vào image. [Danh mục intent](backend/intent-catalog-current.md) phải khớp với checkpoint được phát hành. Nếu thiếu checkpoint, `/api/v1/intent/classify` và `/api/v1/chat` trả 503.
+API ưu tiên `backend/models/checkpoints/kev/kev_intent_model_query_delete_111_aug3.joblib` (111 nhãn); nếu không có tệp, API dùng `kev_intent_model.joblib` (100 nhãn). `KEV_MODEL_PATH` chọn checkpoint cụ thể. Dockerfile đưa bản 111 nhãn vào image. [Danh mục intent](backend/intent-catalog-current.md) phải khớp với checkpoint được phát hành. Nếu thiếu checkpoint, `/api/v1/intent/classify` trả 503; `/api/v1/chat` vẫn dựa vào Ollama tool-agent.
 
-Kev phân loại trước, sau đó quy tắc trong `backend/src/models/kev/intent_rules_100.py` có thể điều chỉnh nhãn. Parser và validator làm rõ slot; handler xác định truy vấn/ghi dữ liệu hoặc tính toán bằng `Decimal`. Câu có confidence thấp có thể vào RAG với ví dụ ở **train** và bảng intent hiện tại; nhánh suy luận dùng Ollama cục bộ (`OLLAMA_MODEL=qwen2.5:3b`). Tên intent không bảo đảm hành động thành công: client cần kiểm tra `status`, `requires_hitl` và kết quả API. Dữ liệu giá, tỷ giá, thuế, email và lịch bên ngoài chưa được kết nối.
+Mọi yêu cầu ở `/api/v1/chat` được chuyển cho Ollama tool-agent để hiểu toàn câu, chọn công cụ có schema và sinh tham số. Kev chỉ dự đoán intent tham khảo để quan sát; confidence không quyết định tool hay ngăn chat khi checkpoint vắng mặt. `/api/v1/intent/classify` vẫn cung cấp phân loại Kev để diagnostics, không phải luồng thực thi. Tool-agent chỉ có thể truy cập các công cụ DB allowlist và dữ liệu được giới hạn theo tài khoản. Khi thiếu thông tin bắt buộc hoặc chiều khoản nợ chưa rõ, agent cần hỏi lại thay vì đoán. Tên intent/confidence không bảo đảm hành động thành công: client cần kiểm tra `status`, `requires_hitl` và kết quả API. Dữ liệu giá, tỷ giá, thuế, email và lịch bên ngoài chưa được kết nối.
 
 ## Dữ liệu và tái lập
 

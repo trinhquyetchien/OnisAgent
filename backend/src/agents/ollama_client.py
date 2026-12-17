@@ -321,9 +321,25 @@ class OllamaClient:
         if len(serialized) <= MAX_CONTEXT_CHARS:
             return bounded
         compact_context: dict[str, Any] = {}
-        for key in ("intent", "confidence", "current_balance", "monthly_income", "monthly_expense"):
+        for key in (
+            "intent",
+            "confidence",
+            "kev_prediction",
+            "kev_confidence",
+            "kev_is_advisory_only",
+            "current_datetime",
+            "current_balance",
+            "monthly_income",
+            "monthly_expense",
+        ):
             if key in bounded:
                 compact_context[key] = bounded[key]
+        explicit_slots = bounded.get("explicit_user_slots")
+        if isinstance(explicit_slots, dict):
+            compact_context["explicit_user_slots"] = {
+                str(key)[:40]: str(value)[:120]
+                for key, value in list(explicit_slots.items())[:8]
+            }
         slots = bounded.get("slots")
         if isinstance(slots, dict):
             compact_context["slots"] = {

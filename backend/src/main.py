@@ -1,23 +1,22 @@
 """FastAPI Server for OnisAgent Backend.
 
 Provides production-ready RESTful endpoints connecting:
-- Kev Decision Model (Fast Path sub-10ms classification)
-- Slot Validator & Multi-turn Session Manager (Clarification Engine)
-- Decimal Tools (100% precision financial calculator)
+- Kev advisory intent predictions
+- Ollama schema-based tool agent
+- User-scoped database and Decimal tools
 - Full API for Flutter Web and Mobile clients
 """
 
 from contextlib import asynccontextmanager
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 import logging
 from pathlib import Path
-import re
 import time
-import unicodedata
 import os
 from typing import Any, Literal
 from uuid import uuid4
+from zoneinfo import ZoneInfo
 
 from fastapi import FastAPI, Header, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
@@ -43,22 +42,17 @@ from src.engine.response_templates import (
 )
 from src.engine.session_manager import SessionManager
 from src.config import load_settings
-from src.engine.slot_validator import SlotValidator
 from src.engine.expanded_intents import EXPANDED_READ_ONLY_INTENTS, execute_expanded_intent
 from src.engine.intent_100 import NEW_100_INTENTS, execute_intent_100
 from src.database.domain_storage import DomainStorage
-from src.schemas.base import ExecutionStatus
 from src.tools.calculator import calculate_loan_amortization
 from src.database import postgres
 from src.models import auth_models, domain_models  # noqa: F401 - register SQLAlchemy tables
-from src.models.kev.intent_rules_100 import resolve_100_intent
 from src.api_auth import router as auth_router
 from src.models.auth_models import AuthUser
 from src.security import verify_access_token
 from src.utils.vietnamese_normalizer import (
-    normalize_money_for_slots,
     normalize_vietnamese_text,
-    resolve_relative_deadline,
 )
 import jwt
 
@@ -71,74 +65,7 @@ MODEL_PATH = (
     Path(_configured_model).expanduser().resolve()
     if _configured_model else (_EXPANDED_MODEL if _EXPANDED_MODEL.exists() else _DEFAULT_MODEL)
 )
-CONFIDENCE_THRESHOLD = 0.75
 logger = logging.getLogger(__name__)
-
-
-def _looks_like_task_today_query(text: str) -> bool:
-    """Guard common ASR/typo variants before intent classification."""
-    folded = unicodedata.normalize("NFD", text.lower())
-    folded = "".join(char for char in folded if unicodedata.category(char) != "Mn")
-    folded = re.sub(r"đ", "d", folded)
-    folded = re.sub(r"\s+", " ", folded).strip()
-    if "lap ke hoach" in folded or "len ke hoach" in folded or "sap xep" in folded or "toi uu hoa thoi gian" in folded:
-        return False
-    if any(term in folded for term in ("den han", "sap toi han", "deadline sap toi", "qua han", "bi lo", "cuoi tuan", "tuan nay")):
-        return False
-    has_task_noun = any(term in folded for term in ("viec", "cong viec", "task", "lich"))
-    has_query_marker = any(
-        marker in folded
-        for marker in ("hom nay", "nay", "co viec", "co task", "liet ke", "xem viec")
-    )
-    has_create_marker = any(
-        marker in folded
-        for marker in ("tao", "them", "nhac toi", "ghi chu", "dat lich", "len lich")
-    )
-    return has_task_noun and has_query_marker and not has_create_marker
-
-
-def _looks_like_task_plan(text: str) -> bool:
-    folded = unicodedata.normalize("NFD", text.lower())
-    folded = "".join(char for char in folded if unicodedata.category(char) != "Mn")
-    folded = re.sub(r"đ", "d", folded)
-    if "ma tran eisenhower" in folded and any(term in folded for term in ("cach", "huong dan", "chi cho")):
-        return False
-    return any(term in folded for term in ("lap ke hoach", "len ke hoach", "sap xep thu tu", "toi uu hoa thoi gian", "ke hoach lam viec"))
-
-
-def _looks_like_cross_plan(text: str) -> bool:
-    folded = unicodedata.normalize("NFD", text.lower())
-    folded = "".join(char for char in folded if unicodedata.category(char) != "Mn")
-    folded = re.sub(r"đ", "d", folded)
-    return _looks_like_task_plan(text) and any(
-        term in folded for term in ("tiec", "du lich", "offline", "su kien", "to chuc")
-    )
-
-
-def _looks_like_budget_plan(text: str) -> bool:
-    folded = unicodedata.normalize("NFD", text.lower())
-    folded = "".join(char for char in folded if unicodedata.category(char) != "Mn")
-    folded = re.sub(r"đ", "d", folded)
-    return "ngan sach" in folded and not _looks_like_cross_plan(text)
-
-
-def _looks_like_budget_query(text: str) -> bool:
-    """Keep questions about an existing budget away from the planning writer."""
-    folded = unicodedata.normalize("NFD", text.lower())
-    folded = "".join(char for char in folded if unicodedata.category(char) != "Mn")
-    folded = re.sub(r"đ", "d", folded)
-    budget_terms = ("ngan sach", "han muc", "gioi han chi tieu")
-    query_terms = ("bao nhieu", "xem", "cho biet", "con bao", "hien tai", "da dat", "dang co", "gom nhung")
-    return any(term in folded for term in budget_terms) and any(term in folded for term in query_terms)
-
-
-def _looks_like_greeting_summary(text: str) -> bool:
-    folded = unicodedata.normalize("NFD", text.lower())
-    folded = "".join(char for char in folded if unicodedata.category(char) != "Mn")
-    folded = re.sub(r"đ", "d", folded)
-    has_greeting = any(term in folded for term in ("chao", "hello", "xin chao", "buoi sang"))
-    has_summary = any(term in folded for term in ("tom tat", "diem tin", "tong quan", "tinh hinh"))
-    return has_greeting and (has_summary or "bao nhieu tien" in folded or "bao nhieu task" in folded)
 
 
 def _task_due_datetime(task: dict[str, Any]) -> datetime | None:
@@ -270,442 +197,6 @@ app.include_router(auth_router)
 
 
 # ----------------- SCHEMAS -----------------
-def parse_slots_from_text(
-    text: str,
-    intent: str,
-    *,
-    current_date: date | None = None,
-) -> dict[str, Any]:
-    """Helper heuristic slot extractor for common Vietnamese utterances."""
-    slots: dict[str, Any] = {}
-    text = normalize_money_for_slots(text)
-    lower = text.lower()
-    user_note = re.sub(
-        r"^(?:(?:onis|trợ lý)\s*(?:ơi)?[,!:]?\s*)?(?:(?:ghi giùm|nhắc nè|note lại|làm ơn|bạn giúp mình)\s*[:,]?\s*)?",
-        "",
-        text,
-        flags=re.IGNORECASE,
-    ).strip()
-    finance_note = re.sub(
-        r"^(?:chi|mua|thanh toán|trả tiền|đã trả|vừa trả|mới trả(?: tiền)?|thay|thanh toán cho)\s*",
-        "",
-        user_note,
-        flags=re.IGNORECASE,
-    )
-    finance_note = re.sub(r"\b\d+(?:[.,]\d+)?\b", " ", finance_note)
-    finance_note = re.sub(r"\b(?:giùm|với|nhé|nha|nè|giúp mình|hết)\b", " ", finance_note, flags=re.IGNORECASE)
-    finance_note = re.sub(r"\s+", " ", finance_note).strip(" .,:;?!")
-
-    # 1. Amount extraction (e.g., 45k, 45.000, 2 củ, 5 lít, 2 xị, 1tr, 500 ngàn)
-    match_k = re.search(r"\b(\d+(?:[.,]\d+)?)\s*(?:k\b|nghìn\b|ngàn\b|d\b|đ\b|vnd\b)", lower)
-    match_cu = re.search(r"\b(\d+(?:[.,]\d+)?)\s*(?:củ\b|triệu\b|tr\b)", lower)
-    match_xi = re.search(r"\b(\d+(?:[.,]\d+)?)\s*xị\b", lower)
-    match_lit = re.search(r"\b(\d+(?:[.,]\d+)?)\s*lít\b", lower)
-    match_num = re.search(r"\b(\d{4,})\b", lower)
-
-    if match_k:
-        slots["amount"] = Decimal(match_k.group(1).replace(",", ".")) * 1000
-    elif match_cu:
-        slots["amount"] = Decimal(match_cu.group(1).replace(",", ".")) * 1_000_000
-    elif match_xi:
-        slots["amount"] = Decimal(match_xi.group(1).replace(",", ".")) * 100_000
-    elif match_lit:
-        slots["amount"] = Decimal(match_lit.group(1).replace(",", ".")) * 100_000
-    elif match_num:
-        slots["amount"] = Decimal(match_num.group(1))
-
-    if slots.get("amount") is not None:
-        if "loan_installment_plan" in intent or "loan.calculate" in intent:
-            slots["principal"] = slots["amount"]
-        elif "savings_goal" in intent or "savings.create" in intent:
-            slots["target_amount"] = slots["amount"]
-        elif "budget_plan" in intent or "update_budget" in intent:
-            slots["limit_amount"] = slots["amount"]
-        elif "cross.plan_expense_task" in intent:
-            slots["budget"] = slots["amount"]
-
-    term_match = re.search(r"\b(\d+)\s*(?:tháng|thang|thg)\b", lower)
-    year_match = re.search(r"\b(\d+)\s*(?:năm|nam|year)\b", lower)
-    if "loan" in intent or "installment" in intent:
-        if term_match:
-            slots["term_months"] = int(term_match.group(1))
-        elif year_match:
-            slots["term_months"] = int(year_match.group(1)) * 12
-    rate_match = re.search(r"(?:lãi|lai|rate)\s*(\d+(?:[.,]\d+)?)\s*%?", lower)
-    if rate_match and ("loan" in intent or "installment" in intent):
-        slots["annual_rate"] = Decimal(rate_match.group(1).replace(",", "."))
-
-    # 2. Finance Category / Note heuristics
-    if any(w in lower for w in ["trà sữa", "cà phê", "cafe", "ăn trưa", "ăn sáng", "ăn tối", "cơm", "phở", "bún", "bánh mì"]):
-        slots["category"] = "Ăn uống"
-        slots["note"] = finance_note
-    elif any(w in lower for w in ["xăng", "grab", "be", "taxi", "gửi xe", "xe bus"]):
-        slots["category"] = "Di chuyển"
-        slots["note"] = finance_note
-    elif any(w in lower for w in ["tiền điện", "tiền nước", "tiền mạng", "internet", "tiền nhà", "tiền trọ"]):
-        slots["category"] = "Hóa đơn"
-        slots["note"] = finance_note
-    elif any(w in lower for w in ["shopee", "tiki", "lazada", "mua sắm", "quần áo"]):
-        slots["category"] = "Mua sắm"
-        slots["note"] = finance_note
-    elif any(w in lower for w in ["thuốc", "bệnh viện", "khám bệnh", "sức khỏe"]):
-        slots["category"] = "Sức khỏe"
-        slots["note"] = finance_note
-    elif any(w in lower for w in ["học phí", "tiếng anh", "khóa học", "sách giáo khoa"]):
-        slots["category"] = "Giáo dục"
-        slots["note"] = finance_note
-
-    if "add_expense" in intent and slots.get("amount") is not None and not slots.get("category") and not slots.get("note"):
-        slots["note"] = finance_note
-
-    # 3. Source heuristic for income
-    if "income" in intent:
-        if "lương" in lower:
-            slots["source"] = "Lương"
-        elif "thưởng" in lower:
-            slots["source"] = "Tiền thưởng"
-        elif "bán hàng" in lower:
-            slots["source"] = "Bán hàng"
-        elif "cho thuê" in lower:
-            slots["source"] = "Cho thuê"
-        elif "bán đồ cũ" in lower:
-            slots["source"] = "Bán đồ cũ"
-        elif "mẹ cho" in lower or "bố cho" in lower or "ba cho" in lower:
-            slots["source"] = "Gia đình chu cấp"
-
-    # 4. Debt Query heuristic
-    if "query_debt" in intent:
-        if any(w in lower for w in ["ai nợ", "ai vay", "ai mượn", "ai thiếu", "người ta nợ", "con nợ", "cho vay", "cho mượn"]):
-            slots["debt_type"] = "lend"
-        elif any(w in lower for w in ["tôi nợ", "tôi vay", "tôi mượn", "tôi thiếu", "mình nợ", "tao nợ"]):
-            slots["debt_type"] = "borrow"
-        else:
-            slots["debt_type"] = "all"
-
-        for name in ["tuấn", "hải", "lan", "nam", "huy", "hùng", "thảo", "hoàng", "hương", "minh", "linh", "mẹ"]:
-            if name in lower:
-                slots["person"] = name.capitalize()
-                break
-
-    if any(key in intent for key in ("record_debt", "debt_repay")):
-        if any(phrase in lower for phrase in ("gửi lại", "trả lại cho tôi", "trả nợ cho tôi", "thu nợ", "vừa trả")):
-            slots["debt_type"] = "lend"
-        elif any(phrase in lower for phrase in ("tôi trả", "mình trả", "tôi thanh toán", "tôi trả nợ")):
-            slots["debt_type"] = "borrow"
-        elif "record_debt" in intent:
-            if re.search(r"\bcho\s+.+?\s+(?:vay|mượn)\b", lower):
-                slots["debt_type"] = "lend"
-            elif any(phrase in lower for phrase in ("tôi vay", "mình vay", "mượn thằng", "mượn anh", "mượn chị", "mượn bác")):
-                slots["debt_type"] = "borrow"
-            else:
-                slots.setdefault("debt_type", "lend")
-        for name in ["tuấn", "hải", "lan", "nam", "huy", "hùng", "hằng", "phương", "thảo", "hoàng", "hương", "minh", "linh", "mẹ", "bố"]:
-            if name in lower:
-                slots.setdefault("person", name.capitalize())
-                break
-        if not slots.get("person") and "record_debt" in intent:
-            person_match = re.search(
-                r"\bcho\s+(.+?)\s+(?:vay|mượn)\b",
-                text,
-                re.IGNORECASE,
-            )
-            if person_match:
-                slots["person"] = person_match.group(1).strip(" .?!")
-
-    if "transfer" in intent:
-        account_match = re.search(r"(?:từ|tu)\s+(.+?)\s+(?:sang|qua|vào|vao)\s+(.+?)(?:\s+(?:giúp|giup|nhé|nhe|đi|di)\b|$)", lower)
-        if not account_match:
-            account_match = re.search(r"(?:vào|vao)\s+(.+?)\s+(?:từ|tu)\s+(.+?)(?:\s+(?:giúp|giup|nhé|nhe|đi|di)\b|$)", lower)
-        if account_match:
-            if "vào" in account_match.group(0) or "vao" in account_match.group(0):
-                slots["to_account"] = account_match.group(1).strip()
-                slots["from_account"] = account_match.group(2).strip()
-            else:
-                slots["from_account"] = account_match.group(1).strip()
-                slots["to_account"] = account_match.group(2).strip()
-
-    if "split_bill" in intent:
-        people_match = re.search(r"(?:cho|với|voi)\s+(\d+)\s*(?:người|nguoi|đứa|dua)", lower)
-        if people_match:
-            slots["participants"] = int(people_match.group(1))
-
-    if "query_transactions" in intent:
-        known_category = next((value for value in ("ăn uống", "đi lại", "di chuyển", "mua sắm", "hóa đơn", "giáo dục") if value in lower), None)
-        if known_category:
-            slots["category"] = known_category
-        time_range = (
-            "yesterday" if "hôm qua" in lower or "hom qua" in lower
-            else "today" if "hôm nay" in lower or "hom nay" in lower
-            else "week" if "tuần này" in lower or "tuan nay" in lower
-            else "all"
-        )
-        slots.setdefault("time_range", time_range)
-    elif "query_category_total" in intent:
-        known_category = next(
-            (value for value in ("ăn uống", "di chuyển", "mua sắm", "hóa đơn", "giáo dục", "sức khỏe", "giải trí") if value in lower),
-            None,
-        )
-        if known_category:
-            slots["category"] = known_category
-    if "transaction" in intent and any(
-        phrase in lower for phrase in ("vừa ghi", "khoản vừa ghi", "giao dịch này", "khoản này", "giao dịch gần nhất")
-    ):
-        slots["latest_transaction"] = True
-    if "categorize_transaction" in intent:
-        category_match = re.search(
-            r"(?:vào|thành|sang(?:\s+nhóm)?|danh mục)\s+(.+?)\s*$",
-            text,
-            re.IGNORECASE,
-        )
-        if category_match:
-            category_value = category_match.group(1).strip(" .?!").casefold()
-            slots["new_category"] = {
-                "tiền ăn": "Ăn uống",
-                "ăn uống": "Ăn uống",
-                "đồ ăn": "Ăn uống",
-                "di chuyển": "Di chuyển",
-                "mua sắm": "Mua sắm",
-                "hóa đơn": "Hóa đơn",
-                "sức khỏe": "Sức khỏe",
-                "giáo dục": "Giáo dục",
-            }.get(category_value, category_match.group(1).strip(" .?!"))
-    elif "query_by_tag" in intent:
-        tag = re.search(
-            r"(?:tag|nhãn|nhan|môn|mon|dự án|du an)\s+(.+?)(?:\s+(?:nào|nao|đi|di|nhé|nhe)|$)",
-            text,
-            re.IGNORECASE,
-        )
-        if tag:
-            slots["keyword"] = tag.group(1).strip(" .?!")
-    elif "search" in intent:
-        keyword = re.search(
-            r"(?:có chữ|chứa|từ khóa|từ khoá|tìm việc|tìm task)\s+(.+?)(?:\s+(?:không|đi|nhé)|$)",
-            text,
-            re.IGNORECASE,
-        )
-        if not keyword:
-            keyword = re.search(r"(?:ghi việc|ghi task|việc)\s+(.+?)(?:\s+không|$)", text, re.IGNORECASE)
-        slots["keyword"] = keyword.group(1).strip(" .?!") if keyword else text
-
-    if "budget" in intent:
-        slots.setdefault("category", "all")
-    if "bill_due_reminder" in intent:
-        bill_name = re.sub(
-            r"^(?:tạo lịch nhắc|tạo nhắc|nhắc hạn|nhắc tôi|nhắc)\s*",
-            "",
-            text,
-            flags=re.IGNORECASE,
-        )
-        bill_name = re.sub(r"\b\d{3,}\b", " ", bill_name)
-        bill_name = re.sub(
-            r"\s+(?:vào\s+)?(?:ngày mai|mai|hôm nay|cuối tháng|trước ngày\s+\d{1,2}|ngày\s+\d{1,2}).*$",
-            "",
-            bill_name,
-            flags=re.IGNORECASE,
-        ).strip(" .?!")
-        if bill_name:
-            slots["bill_name"] = bill_name
-        due_date = resolve_relative_deadline(text, current_date)
-        if due_date:
-            slots["due_date"] = due_date.isoformat()
-
-    # 5. Task title extraction
-    if intent.startswith("task."):
-        text = re.sub(
-            r"^(?:onis(?:\s+ơi)?|trợ lý(?:\s+ơi)?)\s*[,!:]?\s*",
-            "",
-            text,
-            flags=re.IGNORECASE,
-        )
-        text = re.sub(
-            r"^(?:ghi giùm|nhắc nè|note lại|làm ơn|giúp tôi|bạn giúp mình)\s*[:,]?\s*",
-            "",
-            text,
-            flags=re.IGNORECASE,
-        )
-        lower = text.lower()
-        title = re.sub(
-            r"^(?:tạo(?:\s+(?:task|việc|deadline|nhắc nhở))?|thêm(?:\s+(?:việc|task|thói quen|lịch(?: hẹn)?))?|nhắc tôi|đặt lịch(?: hẹn)?|lên lịch|cần làm|hoàn thành|xóa task|delete task|hủy|huỷ|đổi hạn|đổi lịch|dời lịch|lùi lịch|dời|lùi|hoãn|tìm|tìm kiếm)\s*",
-            "",
-            text,
-            flags=re.IGNORECASE,
-        ).strip()
-        title = re.sub(
-            r"\s+(?:lại sang|lúc|vào|sang|thành)\s+(?:(?:\d{1,2}(?::\d{2})?\s*(?:h|giờ))|(?:thứ\s*[2-7]|chủ nhật)).*$",
-            "",
-            title,
-            flags=re.IGNORECASE,
-        ).strip()
-        title = re.sub(r"\s+(?:nha|nhé|nhe|giùm|giup minh)$", "", title, flags=re.IGNORECASE).strip()
-        title = re.sub(
-            r"\s+(?:trước|vào|lúc|ngày|hạn)\s+(?:(?:\d{1,2}(?::\d{2})?\s*(?:h|giờ))\s+)?"
-            r"(?:hôm nay|ngày mai|mai|ngày mốt|ngày kia|mốt|tuần sau|tuần tới)\s*$",
-            "",
-            title,
-            flags=re.IGNORECASE,
-        ).strip()
-        if title:
-            slots["title"] = title
-        assignment = re.search(
-            r"phân việc\s+(.+?)\s+cho\s+([^\s,.!?]+)",
-            text,
-            flags=re.IGNORECASE,
-        )
-        if intent == "task.assign" and assignment:
-            slots["title"] = assignment.group(1).strip(" .?!")
-            slots["task_query"] = slots["title"]
-            slots["assignee"] = assignment.group(2).strip()
-            slots["create_task"] = True
-        deadline = resolve_relative_deadline(text, current_date)
-        if deadline:
-            slots["deadline"] = deadline.isoformat()
-
-    if intent in {"task.schedule_event", "task.update_event", "task.detect_schedule_conflict"} and slots.get("deadline"):
-        slots.setdefault("start_time", slots["deadline"])
-    if intent == "task.reschedule" and slots.get("deadline"):
-        slots["new_deadline"] = slots["deadline"]
-    if intent == "task.create_recurring":
-        slots.setdefault("recurrence", "theo lịch người dùng nói")
-    if intent == "task.plan_schedule":
-        slots.setdefault("time_frame", "hôm nay" if "hôm nay" in lower or "hom nay" in lower else "tuần này")
-    if intent == "finance.savings_goal":
-        slots.setdefault("goal_name", text)
-    if intent == "cross.plan_expense_task":
-        plan_name = re.search(
-            r"(?:lập kế hoạch|lập plan|plan|kế hoạch)\s+(?:tổ chức\s+)?(.+?)(?:\s+(?:ngân sách|kinh phí|dự chi|chi phí|budget)\b|$)",
-            text,
-            re.IGNORECASE,
-        )
-        if plan_name:
-            slots["event_name"] = plan_name.group(1).strip(" .?!")
-        else:
-            activity = re.search(
-                r"(?:đi|tổ chức|chuyển)\s+(.+?)(?:\s+(?:ngân sách|kinh phí|dự chi|chi phí|budget)\b|$)",
-                text,
-                re.IGNORECASE,
-            )
-            if activity:
-                slots["event_name"] = activity.group(1).strip(" .?!")
-
-    record_id = re.search(
-        r"\b(?:mã|id)\s*(?:giao dịch|công việc|mục tiêu|ngân sách|lời nhắc)?\s*[:#]?\s*([a-z0-9_-]{4,})\b",
-        lower,
-    )
-    if record_id:
-        slots["record_id"] = record_id.group(1)
-        if intent.startswith("finance.") and "transaction" in intent:
-            slots["transaction_id"] = record_id.group(1)
-        if intent.startswith("task."):
-            slots["task_id"] = record_id.group(1)
-
-    if intent in {"finance.update_transaction", "finance.delete_transaction", "finance.categorize_transaction"}:
-        if any(cue in lower for cue in ("gần nhất", "vừa rồi", "vừa ghi", "mới ghi")):
-            slots["latest_transaction"] = True
-        query = re.search(
-            r"(?:giao dịch|khoản chi|khoản thu|khoản)\s+(.+?)(?:\s+(?:thành|sang nhóm|vừa rồi|gần nhất|mới nhất)|$)",
-            lower,
-        )
-        if query:
-            slots["transaction_query"] = query.group(1).strip(" .?!")
-        category_match = re.search(
-            r"(?:sang nhóm|thành danh mục|danh mục)\s+(.+?)(?:\s+(?:giúp|nhé|đi)|$)",
-            text,
-            flags=re.IGNORECASE,
-        )
-        if category_match:
-            slots["new_category"] = category_match.group(1).strip(" .?!")
-        elif "ăn uống" in lower:
-            slots["new_category"] = "Ăn uống"
-
-    if intent.startswith("finance.") and any(
-        key in intent for key in ("budget", "saving_goal", "savings", "saving_contribution", "withdraw_savings")
-    ):
-        category = next(
-            (item for item in ("ăn uống", "mua sắm", "sinh hoạt", "nhà ở", "đi lại", "di chuyển", "giáo dục", "giải trí", "học tập")
-             if item in lower),
-            None,
-        )
-        if category:
-            slots["category"] = category.title()
-        threshold = re.search(r"(\d{1,3})\s*(?:phần trăm|%)", lower)
-        if threshold and intent == "finance.set_budget_alert":
-            slots["threshold_percent"] = int(threshold.group(1))
-        if "saving" in intent or "savings" in intent:
-            name = re.search(r"(?:quỹ|mục tiêu)\s+(.+?)(?:\s+(?:là|đã đạt|thành|với|số tiền)|$)", text, re.IGNORECASE)
-            if name:
-                goal_name = re.sub(r"^\s*tiết kiệm\s+", "", name.group(1), flags=re.IGNORECASE)
-                goal_name = re.sub(r"\s+\d{4,}\s*$", "", goal_name)
-                slots["goal_name"] = goal_name.strip(" .?!")
-
-    if intent == "finance.calculate_saving_interest":
-        rate = re.search(r"(?:lãi suất|lãi|rate)\s*(\d+(?:[.,]\d+)?)", lower)
-        term_years = re.search(r"(\d+(?:[.,]\d+)?)\s*(?:năm|nam|year)", lower)
-        term_months = re.search(r"(\d+)\s*tháng", lower)
-        if rate:
-            slots["annual_rate"] = Decimal(rate.group(1).replace(",", "."))
-        if term_years:
-            slots["years"] = Decimal(term_years.group(1).replace(",", "."))
-        elif term_months:
-            slots["years"] = Decimal(term_months.group(1)) / Decimal(12)
-        else:
-            # A request without an explicit term must be clarified, not guessed.
-            slots.pop("years", None)
-        if slots.get("amount") is not None:
-            slots["principal"] = slots["amount"]
-
-    if intent.startswith("task."):
-        task_ref = re.search(
-            r"(?:task|công việc|việc)\s+(?:tên\s+)?(.+?)(?:\s+(?:sang|thành|cho|vào|lúc|ngày|trước)|$)",
-            text,
-            re.IGNORECASE,
-        )
-        if task_ref:
-            slots["task_query"] = task_ref.group(1).strip(" .?!")
-        if any(cue in lower for cue in ("cao", "khẩn cấp", "ưu tiên cao")):
-            slots["priority"] = "high"
-        elif "thấp" in lower:
-            slots["priority"] = "low"
-        assignee = re.search(r"(?:giao|phân việc|phân công).+?\s+cho\s+([^\s,.!?]+)", text, re.IGNORECASE)
-        if assignee:
-            slots["assignee"] = assignee.group(1).strip()
-        duration = re.search(
-            r"(\d+(?:[.,]\d+)?|một|mot|hai|ba|bốn|bon|năm|nam|sáu|sau|bảy|bay|tám|tam|chín|chin)\s*(tiếng|giờ|phút)",
-            lower,
-        )
-        if duration and intent == "task.record_work_session":
-            spoken_numbers = {
-                "một": 1, "mot": 1, "hai": 2, "ba": 3, "bốn": 4, "bon": 4,
-                "năm": 5, "nam": 5, "sáu": 6, "sau": 6, "bảy": 7, "bay": 7,
-                "tám": 8, "tam": 8, "chín": 9, "chin": 9,
-            }
-            number = duration.group(1)
-            minutes = Decimal(str(spoken_numbers.get(number, number)).replace(",", "."))
-            slots["duration_minutes"] = int(minutes * (60 if duration.group(2) in {"tiếng", "giờ"} else 1))
-        step = re.search(r"(?:thêm bước|bước con)\s+(.+?)\s+(?:vào|cho)\s+(?:task|công việc)", text, re.IGNORECASE)
-        if step:
-            slots["subtask_title"] = step.group(1).strip(" .?!")
-        reminder_name = re.search(r"(?:nhắc nhở|lời nhắc)\s+(.+?)(?:\s+(?:đi|lại|sau|nhé|nữa)|$)", text, re.IGNORECASE)
-        if reminder_name:
-            slots["reminder_name"] = reminder_name.group(1).strip(" .?!")
-        if intent == "task.snooze_reminder":
-            snooze = re.search(r"(\d+)\s*(phút|giờ)", lower)
-            if snooze:
-                slots["snooze_minutes"] = int(snooze.group(1)) * (60 if snooze.group(2) == "giờ" else 1)
-
-    if intent.startswith("system."):
-        memory = re.search(r"(?:nhớ rằng|ghi nhớ|nhớ|lưu thông tin)\s+(.+)", text, re.IGNORECASE)
-        if memory:
-            slots["memory"] = memory.group(1).strip(" .?!")
-        elif intent in {"system.forget_information", "system.recall_information"}:
-            slots["memory"] = re.sub(
-                r"^(?:quên|xóa|xoa|hãy quên|tôi từng nói|mình từng nói|tôi đã nói)\s*",
-                "",
-                text,
-                flags=re.IGNORECASE,
-            ).strip(" .?!")
-
-    return slots
-
 
 class HealthResponse(BaseModel):
     status: str = "ok"
@@ -723,7 +214,7 @@ class ClassifyRequest(BaseModel):
 class ClassifyResponse(BaseModel):
     intent: str
     confidence: float
-    route: str  # FAST_PATH, REASONING_PATH, or RAG_AGENT_PATH
+    route: str  # LLM_TOOL_PATH
     latency_ms: float
     raw_slots: dict[str, Any] = Field(default_factory=dict)
 
@@ -1262,9 +753,11 @@ def _run_rag_agent(
 ) -> ChatResponse:
     retrieved = get_intent_retriever().retrieve(request.text)
     context = {
-        "predicted_intent": intent,
+        "kev_prediction": intent,
         "kev_confidence": round(confidence, 4),
-        "parsed_slots": slots,
+        "kev_is_advisory_only": True,
+        "current_datetime": datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).isoformat(),
+        "explicit_user_slots": request.slots or {},
         "retrieved_examples": retrieved,
     }
     try:
@@ -1298,6 +791,9 @@ def _run_rag_agent(
     response_data: dict[str, Any] = {
         "provider": "ollama",
         "model": ollama_client.model,
+        "kev_prediction": intent,
+        "kev_confidence": round(confidence, 4),
+        "intent_source": "tool_agent",
         "retrieved_sources": [
             {
                 "source": item.get("source"),
@@ -1350,14 +846,18 @@ def _run_rag_agent(
     return _record_chat_response(
         ChatResponse(
             session_id=request.session_id,
-            intent=intent,
-            confidence=round(confidence, 4),
-            route="RAG_AGENT_PATH",
+            intent=(
+                f"tool.{result['tool_results'][-1]['tool']}"
+                if result.get("tool_results")
+                else "llm.response"
+            ),
+            confidence=0.0,
+            route="LLM_TOOL_PATH",
             status=response_status,
             message=reply,
             reply=reply,
             quick_replies=["Xem dữ liệu đã lưu", "Hỏi lại"],
-            slots=slots,
+            slots=slots or {},
             data=response_data,
             requires_hitl=requires_hitl,
             latency_ms=round((time.perf_counter() - started_at) * 1000, 2),
@@ -1794,8 +1294,8 @@ def execute_fast_path_action(intent: str, slots: dict[str, Any], user_id: str = 
 def read_root():
     return {
         "service": "OnisAgent FastAPI Backend",
-        "model": "Kev Decision Model (Fast Path)",
-        "status": "ready" if state.kev_model else "model_not_loaded",
+        "model": "Ollama schema-based tool agent",
+        "status": "ready",
         "supported_intents": len(state.supported_intents),
     }
 
@@ -1842,49 +1342,10 @@ def classify_intent(request: ClassifyRequest, authorization: str | None = Header
     best_idx = int(np.argmax(probs))
     intent = model.classes_[best_idx]
     confidence = float(probs[best_idx])
-    kev_confidence = confidence
     latency_ms = (time.perf_counter() - start) * 1000
-    fast_override = False
-
-    if _looks_like_greeting_summary(request.text):
-        intent = "system.greeting_summary"
-    elif _looks_like_cross_plan(request.text):
-        intent = "cross.plan_expense_task"
-    elif len(model.classes_) >= 100 and (resolved := resolve_100_intent(request.text)):
-        intent = resolved
-        fast_override = True
-    elif _looks_like_budget_query(request.text):
-        intent = "finance.query_budget"
-        fast_override = True
-    elif _looks_like_budget_plan(request.text):
-        intent = "finance.budget_plan"
-    elif _looks_like_task_plan(request.text):
-        intent = "task.plan_schedule"
-    elif _looks_like_task_today_query(request.text):
-        intent = "task.query_today"
-
-    if intent != model.classes_[best_idx]:
-        if intent in model.classes_:
-            confidence = float(probs[list(model.classes_).index(intent)])
-        elif fast_override:
-            confidence = kev_confidence = 1.0
-
-    # If intent belongs to Reasoning Path OR confidence is lower than threshold
-    REASONING_INTENTS = {
-        "finance.financial_report",
-        "task.plan_schedule",
-        "system.general_chat",
-    }
-    is_reasoning_intent = (intent in REASONING_INTENTS)
-    if kev_confidence < CONFIDENCE_THRESHOLD:
-        route = "RAG_AGENT_PATH"
-    elif intent in EXPANDED_READ_ONLY_INTENTS | NEW_100_INTENTS or (fast_override and not is_reasoning_intent):
-        route = "FAST_PATH"
-    elif is_reasoning_intent:
-        route = "REASONING_PATH"
-    else:
-        route = "FAST_PATH"
-    raw_slots = parse_slots_from_text(normalized_text, intent)
+    # This endpoint reports Kev only; chat uses the LLM tool agent.
+    route = "ADVISORY_ONLY"
+    raw_slots: dict[str, Any] = {}
 
     return ClassifyResponse(
         intent=intent,
@@ -1897,20 +1358,11 @@ def classify_intent(request: ClassifyRequest, authorization: str | None = Header
 
 @app.post("/api/v1/chat", response_model=ChatResponse, tags=["Chat Agent"])
 def chat(request: ChatRequest, authorization: str | None = Header(default=None)):
-    """Unified Chat Endpoint serving Flutter Web/Mobile clients.
+    """Route every user utterance through LLM schema-based tool selection.
 
-    1. Kev Decision Classifier -> predicts intent & confidence.
-    2. Heuristic/Regex Slot Extraction -> extracts raw slot values.
-    3. SessionManager & SlotValidator -> handles multi-turn clarification.
-    4. Fast Path, reasoning, or low-confidence RAG/tool execution.
+    Kev predicts an advisory intent for observability only. The LLM interprets the
+    full utterance and chooses a database tool and its structured arguments.
     """
-    model = get_kev_model()
-    if not model:
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Kev Intent Classifier is not loaded.",
-        )
-
     auth_user = _resolve_user(authorization)
     user_id = auth_user["id"] if auth_user else request.user_id
 
@@ -1922,345 +1374,25 @@ def chat(request: ChatRequest, authorization: str | None = Header(default=None))
         role="user",
         content=request.text,
     )
-    session = state.session_manager.get_session(request.session_id, user_id)
 
     # 1. Inference with Kev
-    normalized_text = normalize_vietnamese_text(request.text)
-    probs = model.predict_proba([normalized_text])[0]
-    best_idx = int(np.argmax(probs))
-    detected_intent = model.classes_[best_idx]
-    confidence = float(probs[best_idx])
-    kev_confidence = confidence
-
-    intent_overridden = True
-    if _looks_like_greeting_summary(normalized_text):
-        detected_intent = "system.greeting_summary"
-    elif _looks_like_cross_plan(normalized_text):
-        detected_intent = "cross.plan_expense_task"
-    elif len(model.classes_) >= 100 and (resolved := resolve_100_intent(request.text)):
-        detected_intent = resolved
-    elif _looks_like_budget_query(normalized_text):
-        detected_intent = "finance.query_budget"
-    elif _looks_like_budget_plan(normalized_text):
-        detected_intent = "finance.budget_plan"
-    elif _looks_like_task_plan(normalized_text):
-        detected_intent = "task.plan_schedule"
-    elif _looks_like_task_today_query(normalized_text):
-        detected_intent = "task.query_today"
-    else:
-        intent_overridden = False
-
-    if intent_overridden and detected_intent != model.classes_[best_idx]:
-        if detected_intent in model.classes_:
-            confidence = float(probs[list(model.classes_).index(detected_intent)])
-        else:
-            confidence = kev_confidence = 1.0
-
-    # If the session is actively waiting for clarification and confidence is borderline,
-    # respect the pending intent
-    if (
-        session.waiting_for_slot
-        and len(normalized_text.split()) <= 5
-        and normalized_text not in {"hủy", "hủy bỏ", "bỏ qua", "thôi"}
-    ):
-        active_intent = session.current_intent or detected_intent
-    else:
-        active_intent = detected_intent
-
-    # If intent belongs to Reasoning Path OR confidence is lower than threshold
-    REASONING_INTENTS = {
-        "finance.financial_report",
-        "task.plan_schedule",
-        "system.general_chat",
-    }
-    is_reasoning_intent = (active_intent in REASONING_INTENTS)
-    if kev_confidence < CONFIDENCE_THRESHOLD:
-        route = "RAG_AGENT_PATH"
-    elif active_intent in EXPANDED_READ_ONLY_INTENTS | NEW_100_INTENTS or (intent_overridden and not is_reasoning_intent):
-        route = "FAST_PATH"
-    elif is_reasoning_intent:
-        route = "REASONING_PATH"
-    else:
-        route = "FAST_PATH"
-
-    # 2. Extract raw slots from user input
-    extracted_slots = parse_slots_from_text(normalized_text, active_intent)
-    if session.waiting_for_slot:
-        missing_slot = session.waiting_for_slot
-        parsed_amount = extracted_slots.get("amount")
-        if missing_slot in {"amount", "limit_amount", "target_amount", "principal"} and parsed_amount is not None:
-            extracted_slots[missing_slot] = parsed_amount
-        elif missing_slot == "duration_minutes":
-            duration_match = re.search(r"(\d+(?:[.,]\d+)?)\s*(tiếng|giờ|phút)", normalized_text)
-            if duration_match:
-                duration = Decimal(duration_match.group(1).replace(",", "."))
-                extracted_slots[missing_slot] = int(
-                    duration * (60 if duration_match.group(2) in {"tiếng", "giờ"} else 1)
-                )
-        elif missing_slot == "threshold_percent":
-            threshold_match = re.search(r"(\d{1,3})\s*(?:phần trăm|%)", normalized_text)
-            if threshold_match:
-                extracted_slots[missing_slot] = int(threshold_match.group(1))
-        elif missing_slot == "debt_type":
-            if any(phrase in normalized_text for phrase in ("người đó nợ tôi", "họ nợ tôi", "nợ tôi")):
-                extracted_slots[missing_slot] = "lend"
-            elif any(phrase in normalized_text for phrase in ("tôi nợ", "mình nợ", "tôi vay", "mình vay")):
-                extracted_slots[missing_slot] = "borrow"
-        elif missing_slot not in extracted_slots and missing_slot != "update_fields":
-            answer = request.text.strip()
-            aliases = {
-                "transaction_name": ("transaction_query", "keyword", "description", "note", "title"),
-                "budget_name": ("category", "name"),
-                "goal_name": ("goal_name", "title", "name"),
-                "parent_title": ("title", "parent_title"),
-                "steps": ("steps_text",),
-                "memory": ("memory",),
-            }
-            extracted_slots[missing_slot] = answer
-            for alias in aliases.get(missing_slot, ()):
-                extracted_slots[alias] = answer
-    if request.slots:
-        extracted_slots.update(request.slots)
-
-    # If session is waiting for amount, handle pure numbers or quick reply click
-    if session.waiting_for_slot == "amount" and "amount" not in extracted_slots:
-        amt_match = parse_slots_from_text(f"chi {request.text}", "finance.add_expense")
-        if "amount" in amt_match:
-            extracted_slots["amount"] = amt_match["amount"]
-        else:
-            clean_num = re.sub(r"[^\d]", "", request.text)
-            if clean_num:
-                extracted_slots["amount"] = int(clean_num)
-
-    if kev_confidence < CONFIDENCE_THRESHOLD:
-        rag_slots = {
-            key: float(value) if isinstance(value, Decimal) else value
-            for key, value in extracted_slots.items()
-        }
-        return _run_rag_agent(
-            request=request,
-            user_id=user_id,
-            intent=active_intent,
-            confidence=kev_confidence,
-            slots=rag_slots,
-            history=recent_history,
-            started_at=start,
-        )
-
-    # 3. Process turn with SessionManager & SlotValidator
-    action_res = state.session_manager.process_turn(
-        session_id=request.session_id,
+    model = get_kev_model()
+    detected_intent = "unknown"
+    confidence = 0.0
+    if model is not None:
+        normalized_text = normalize_vietnamese_text(request.text)
+        probs = model.predict_proba([normalized_text])[0]
+        best_idx = int(np.argmax(probs))
+        detected_intent = model.classes_[best_idx]
+        confidence = float(probs[best_idx])
+    return _run_rag_agent(
+        request=request,
         user_id=user_id,
-        intent=active_intent,
-        slots=extracted_slots,
-    )
-
-    latency_ms = round((time.perf_counter() - start) * 1000, 2)
-
-    # Convert Decimals to float/str for clean JSON serialization
-    serializable_slots = {
-        k: float(v) if isinstance(v, Decimal) else v
-        for k, v in action_res.slots.items()
-    }
-
-    # 4. Handle response states
-    if action_res.status == ExecutionStatus.FAILED:
-        msg = action_res.message or "Thông tin chưa hợp lệ. Vui lòng kiểm tra lại."
-        return _record_chat_response(
-            ChatResponse(
-                session_id=request.session_id,
-                intent=action_res.intent,
-                confidence=round(confidence, 4),
-                route=route,
-                status="FAILED",
-                message=msg,
-                reply=msg,
-                slots=serializable_slots,
-                latency_ms=latency_ms,
-            ),
-            request.session_id,
-            user_id,
-        )
-
-    if action_res.status == ExecutionStatus.NEED_CLARIFICATION and route == "FAST_PATH":
-        clar = action_res.clarification
-        msg = clar.message if clar else "Vui lòng cung cấp thêm thông tin."
-        return _record_chat_response(
-            ChatResponse(
-                session_id=request.session_id,
-                intent=action_res.intent,
-                confidence=round(confidence, 4),
-                route=route,
-                status="NEED_CLARIFICATION",
-                message=msg,
-                reply=msg,
-                quick_replies=clar.quick_replies if clar else [],
-                slots=serializable_slots,
-                data=None,
-                requires_hitl=False,
-                latency_ms=latency_ms,
-            ),
-            request.session_id,
-            user_id,
-        )
-
-    if action_res.status == ExecutionStatus.BLOCKED:
-        msg = action_res.message or "Hành động này cần bạn xác nhận trước khi thực hiện."
-        return _record_chat_response(
-            ChatResponse(
-                session_id=request.session_id,
-                intent=action_res.intent,
-                confidence=round(confidence, 4),
-                route=route,
-                status="BLOCKED",
-                message=msg,
-                reply=msg,
-                quick_replies=["Xác nhận", "Hủy bỏ"],
-                slots=serializable_slots,
-                data=None,
-                requires_hitl=True,
-                latency_ms=latency_ms,
-            ),
-            request.session_id,
-            user_id,
-        )
-
-    hitl_intents = {
-        "finance.savings_goal",
-        "finance.transfer",
-    }
-    if active_intent in hitl_intents and not request.user_confirmed:
-        return _record_chat_response(
-            ChatResponse(
-                session_id=request.session_id,
-                intent=action_res.intent,
-                confidence=round(confidence, 4),
-                route=route,
-                status="BLOCKED",
-                message="Hành động tài chính nhạy cảm cần xác nhận trực tiếp trước khi ghi dữ liệu.",
-                reply="Hành động tài chính nhạy cảm cần xác nhận trực tiếp trước khi ghi dữ liệu.",
-                quick_replies=["Xác nhận", "Hủy bỏ"],
-                slots=serializable_slots,
-                data={"requires_approval": True, "idempotency_key": request.idempotency_key},
-                requires_hitl=True,
-                latency_ms=latency_ms,
-            ),
-            request.session_id,
-            user_id,
-        )
-
-    # 5. Reasoning Path (System 2: Ollama Local LLM)
-    if route == "REASONING_PATH":
-        if active_intent == "system.general_chat":
-            llm_reply = ollama_client.generate_reasoning_response(
-                prompt=request.text,
-                voice_mode=request.response_mode == "voice",
-                history=recent_history,
-            )
-            return _record_chat_response(
-                ChatResponse(
-                    session_id=request.session_id,
-                    intent=active_intent,
-                    confidence=round(confidence, 4),
-                    route="REASONING_PATH",
-                    status="READY",
-                    message=llm_reply,
-                    reply=llm_reply,
-                    quick_replies=["Ghi chi tiêu", "Thêm công việc"],
-                    slots={},
-                    data={"provider": "ollama", "model": ollama_client.model, "branch": "GENERAL_CHAT"},
-                    requires_hitl=False,
-                    latency_ms=round((time.perf_counter() - start) * 1000, 2),
-                ),
-                request.session_id,
-                user_id,
-            )
-
-        summary = storage.summary(user_id)
-        pending_tasks = storage.list_tasks(user_id, status="pending")
-        debts = storage.list_records("debts", user_id)
-        reasoning_context = {
-            "intent": active_intent,
-            "confidence": round(confidence, 4),
-            "slots": serializable_slots,
-            "current_balance": float(summary["balance"]),
-            "monthly_income": float(summary["income"]),
-            "monthly_expense": float(summary["expense"]),
-            "pending_tasks": pending_tasks,
-            "debts": debts,
-        }
-
-        custom_system_prompt = None
-        reasoning_chips = ["Xem báo cáo chi tiết", "Lập kế hoạch hành động", "Đặt mục tiêu tài chính"]
-
-        llm_reply = ollama_client.generate_reasoning_response(
-            prompt=request.text,
-            system_prompt=custom_system_prompt,
-            context=reasoning_context,
-            voice_mode=request.response_mode == "voice",
-            history=recent_history,
-        )
-
-        total_latency_ms = round((time.perf_counter() - start) * 1000, 2)
-
-        return _record_chat_response(
-            ChatResponse(
-                session_id=request.session_id,
-                intent=action_res.intent,
-                confidence=round(confidence, 4),
-                route="REASONING_PATH",
-                status="READY",
-                message=llm_reply,
-                reply=llm_reply,
-                quick_replies=reasoning_chips,
-                slots=serializable_slots,
-                data={"reasoning_context": reasoning_context, "provider": "ollama", "model": ollama_client.model},
-                requires_hitl=False,
-                latency_ms=total_latency_ms,
-            ),
-            request.session_id,
-            user_id,
-        )
-
-    # Status is READY -> Execute deterministic action
-    reply_msg, reply_data, action_chips = execute_fast_path_action(action_res.intent, action_res.slots, user_id)
-    if reply_data and reply_data.get("needs_clarification") is True:
-        missing_slot = str(reply_data.get("missing_slot", ""))
-        if missing_slot:
-            state.session_manager.save_pending_intent(
-                request.session_id,
-                user_id,
-                action_res.intent,
-                action_res.slots,
-                missing_slot,
-            )
-
-    return _record_chat_response(
-        ChatResponse(
-            session_id=request.session_id,
-            intent=action_res.intent,
-            confidence=round(confidence, 4),
-            route=route,
-            status=(
-                "NEED_CLARIFICATION"
-                if reply_data and reply_data.get("needs_clarification") is True
-                else "BLOCKED"
-                if reply_data and reply_data.get("requires_confirmation") is True
-                else "FAILED"
-                if reply_data and reply_data.get("implemented") is False
-                else "READY"
-            ),
-            message=reply_msg,
-            reply=reply_msg,
-            quick_replies=action_chips,
-            slots=serializable_slots,
-            data=reply_data,
-            requires_hitl=action_res.requires_hitl
-            or bool(reply_data and reply_data.get("requires_confirmation") is True),
-            latency_ms=latency_ms,
-        ),
-        request.session_id,
-        user_id,
+        intent=detected_intent,
+        confidence=confidence,
+        slots=request.slots,
+        history=recent_history,
+        started_at=start,
     )
 
 
