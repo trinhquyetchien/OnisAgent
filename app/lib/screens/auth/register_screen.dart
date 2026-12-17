@@ -249,7 +249,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Tôi đồng ý với Điều khoản sử dụng và Chính sách quyền riêng tư của OnisAgent',
+                        'Tôi đồng ý với Điều khoản sử dụng và Chính sách quyền riêng tư của Onis',
                         style: TextStyle(
                           fontSize: 12,
                           color: isDark

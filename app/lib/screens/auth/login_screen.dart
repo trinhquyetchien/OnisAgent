@@ -173,7 +173,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Đăng nhập tài khoản OnisAgent để tiếp tục',
+                  'Đăng nhập Onis để tiếp tục',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 13,

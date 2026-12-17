@@ -45,9 +45,7 @@ class UserProfileDialog extends StatelessWidget {
             ),
           ],
         ),
-        content: const Text(
-          'Bạn có chắc chắn muốn đăng xuất khỏi tài khoản OnisAgent hiện tại?',
-        ),
+        content: const Text('Bạn muốn đăng xuất khỏi Onis?'),
         actions: [
           OutlinedButton(
             onPressed: () => Navigator.of(dialogCtx).pop(),
@@ -85,8 +83,9 @@ class UserProfileDialog extends StatelessWidget {
     final authNotifier = AuthStateNotifier();
     final user = authNotifier.currentUser;
 
-    final initialChar =
-        user?.fullName.isNotEmpty == true ? user!.fullName[0].toUpperCase() : 'U';
+    final initialChar = user?.fullName.isNotEmpty == true
+        ? user!.fullName[0].toUpperCase()
+        : 'U';
 
     return Container(
       decoration: BoxDecoration(
@@ -216,14 +215,18 @@ class UserProfileDialog extends StatelessWidget {
               style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
             ),
             subtitle: Text(
-              isDark ? 'Đang bật Giao diện Tối (Dark)' : 'Đang bật Giao diện Sáng (Light)',
+              isDark
+                  ? 'Đang bật Giao diện Tối (Dark)'
+                  : 'Đang bật Giao diện Sáng (Light)',
               style: const TextStyle(fontSize: 12),
             ),
             trailing: Switch(
               value: isDark,
               activeThumbColor: AppColors.primary,
               onChanged: (val) {
-                appThemeModeNotifier.value = val ? ThemeMode.dark : ThemeMode.light;
+                appThemeModeNotifier.value = val
+                    ? ThemeMode.dark
+                    : ThemeMode.light;
               },
             ),
           ),

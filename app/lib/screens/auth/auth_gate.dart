@@ -60,28 +60,17 @@ class _AuthSplashScreen extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: AppColors.primary,
-                borderRadius: BorderRadius.circular(24),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.primary.withAlpha(isDark ? 80 : 100),
-                    blurRadius: 24,
-                    offset: const Offset(0, 8),
-                  ),
-                ],
-              ),
-              child: const Icon(
-                Icons.bolt_rounded,
-                color: Colors.white,
-                size: 48,
+            ClipRRect(
+              borderRadius: BorderRadius.circular(24),
+              child: Image.asset(
+                'assets/brand/onis-logo.png',
+                width: 80,
+                height: 80,
               ),
             ),
             const SizedBox(height: 24),
             Text(
-              'OnisAgent',
+              'Onis',
               style: TextStyle(
                 fontSize: 26,
                 fontWeight: FontWeight.bold,

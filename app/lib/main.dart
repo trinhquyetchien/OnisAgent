@@ -32,7 +32,7 @@ class OnisApp extends StatelessWidget {
       valueListenable: appThemeModeNotifier,
       builder: (context, themeMode, _) {
         return MaterialApp(
-          title: 'OnisAgent | Quản lý Tài chính & Công việc',
+          title: 'Onis',
           debugShowCheckedModeBanner: false,
           theme: AppTheme.lightTheme,
           darkTheme: AppTheme.darkTheme,
@@ -206,16 +206,12 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
                       ),
                       child: Row(
                         children: [
-                          Container(
-                            padding: const EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              color: AppColors.lime,
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            child: const Icon(
-                              Icons.bolt_rounded,
-                              color: AppColors.primaryDark,
-                              size: 24,
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(10),
+                            child: Image.asset(
+                              'assets/brand/onis-logo.png',
+                              width: 40,
+                              height: 40,
                             ),
                           ),
                           if (MediaQuery.of(context).size.width >= 1100) ...[
@@ -224,7 +220,7 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'OnisAgent',
+                                  'Onis',
                                   style: TextStyle(
                                     fontSize: 18,
                                     fontWeight: FontWeight.bold,
@@ -391,21 +387,17 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
             appBar: AppBar(
               title: Row(
                 children: [
-                  Container(
-                    padding: const EdgeInsets.all(6),
-                    decoration: BoxDecoration(
-                      color: AppColors.primary,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: const Icon(
-                      Icons.bolt_rounded,
-                      color: Colors.white,
-                      size: 18,
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: Image.asset(
+                      'assets/brand/onis-logo.png',
+                      width: 30,
+                      height: 30,
                     ),
                   ),
                   const SizedBox(width: 10),
                   Text(
-                    'OnisAgent',
+                    'Onis',
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 18,
