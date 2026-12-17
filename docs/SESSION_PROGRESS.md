@@ -4,9 +4,9 @@
 
 ## Trạng thái workspace
 
-- Repository: `OnisAgent`, nhánh `develop`. Mốc intent 100, checkpoint, dữ liệu, test và báo cáo đã được commit/push trong `a7d72c7` (`Expand Kev intent coverage to 100 intents`).
-- Catalog hiện trạng đủ 100 intent đã được thêm tại `docs/backend/intent-catalog-current.md`; đối chiếu khớp 100/100 lớp của checkpoint. Các thay đổi tài liệu catalog hiện tại còn trong working tree; luôn kiểm tra Git status trước thao tác.
-- Người dùng đã yêu cầu gom tài liệu vào `docs/`, đánh giá AI, mở rộng từ 33 → 59 → **100 intent**, huấn luyện, báo cáo, sau đó commit/push. Commit/push đó đã hoàn tất; không push thêm nếu chưa được yêu cầu.
+- Repository: `OnisAgent`, nhánh `develop`. Mốc intent 100 được commit/push trong `a7d72c7`; bộ hoàn thiện handler/UI/QA được commit/push trong `dc9c068`.
+- Catalog hiện trạng đủ 100 intent tại `docs/backend/intent-catalog-current.md`; các handler, giao diện tài chính/công việc, QA runner và báo cáo kết quả đã được commit/push.
+- Người dùng yêu cầu mở rộng intent, hoàn thiện handler/UI, kiểm thử 3 câu mỗi intent, rồi commit/push; lượt hoàn thiện này đã được đẩy lên `develop`.
 - Quy ước do người dùng đưa: trước khi báo hoàn tất, xem diff và chạy test/build liên quan; giữ thay đổi ngoài phạm vi; không push hoặc ghi đè công việc người dùng khi chưa được yêu cầu.
 
 ## Những việc đã làm
