@@ -135,11 +135,32 @@ def resolve_relative_deadline(
     folded = _fold(text)
     if re.search(r"\bmai mot\b", folded):
         return None
-    if re.search(r"\b(?:tuan sau|tuan toi)\b", folded):
+    if re.search(r"\bcuoi thang\b", folded):
+        next_month = (today.replace(day=28) + timedelta(days=4)).replace(day=1)
+        deadline_date = next_month - timedelta(days=1)
+    elif day_match := re.search(r"\bngay\s+(\d{1,2})\b", folded):
+        day = int(day_match.group(1))
+        month_start = today.replace(day=1)
+        if day < today.day:
+            month_start = (month_start + timedelta(days=32)).replace(day=1)
+        next_month = (month_start.replace(day=28) + timedelta(days=4)).replace(day=1)
+        if day > (next_month - timedelta(days=1)).day:
+            return None
+        deadline_date = month_start.replace(day=day)
+    elif re.search(r"\b(?:tuan sau|tuan toi)\b", folded):
         deadline_date = today + timedelta(days=7 - today.weekday())
+    elif re.search(r"\bcuoi tuan\b", folded):
+        days_until_saturday = (5 - today.weekday()) % 7 or 7
+        deadline_date = today + timedelta(days=days_until_saturday)
     elif re.search(r"\b(?:ngay mot|ngay kia)\b", folded) or re.search(r"\bmốt\b", text.lower()):
         deadline_date = today + timedelta(days=2)
-    elif re.search(r"\b(?:hom nay|ngay nay)\b", folded):
+    elif weekday := re.search(r"\b(?:thu\s*([2-7])|chu nhat)\b", folded):
+        target_weekday = 6 if "chu nhat" in weekday.group(0) else int(weekday.group(1)) - 2
+        days_ahead = (target_weekday - today.weekday()) % 7
+        if days_ahead == 0 or re.search(r"\btuan sau\b", folded):
+            days_ahead += 7
+        deadline_date = today + timedelta(days=days_ahead)
+    elif re.search(r"\b(?:hom nay|ngay nay|sang nay|chieu nay|toi nay)\b", folded):
         deadline_date = today
     elif re.search(r"\b(?:ngay mai|mai)\b", folded):
         deadline_date = today + timedelta(days=1)

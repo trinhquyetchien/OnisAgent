@@ -20,6 +20,74 @@ def _has(text: str, *cues: str) -> bool:
 
 def resolve_100_intent(text: str) -> str | None:
     value = _fold(text)
+    if _has(value, "du chi", "ngan sach", "kinh phi", "budget") and _has(value, "du lich", "di da lat", "tiec", "su kien", "chuyen phong", "to chuc"):
+        return "cross.plan_expense_task"
+    if _has(value, "ty gia", "exchange rate", "doi ngoai te"):
+        return "finance.exchange_rate"
+    if _has(value, "gia ethereum", "gia bitcoin", "gia co phieu", "gia vang") and _has(value, "thi truong", "hom nay", "bay gio", "hien tai"):
+        return "finance.market_price"
+    if _has(value, "phan bo tien dau tu", "nen dau tu", "dau tu nhu the nao", "tu van dau tu"):
+        return "finance.investment_question"
+    if _has(value, "bien dong tien vao tien ra", "so sanh cac ky", "so voi ky truoc", "qua cac ky"):
+        return "finance.compare_periods"
+    if _has(value, "lay lai khoan tien da de danh", "rut tien tiet kiem", "rut tien tu quy"):
+        return "finance.withdraw_savings"
+    if _has(value, "bo quy", "huy quy", "xoa quy", "bo muc tieu tiet kiem", "huy muc tieu tiet kiem"):
+        return "finance.delete_saving_goal"
+    if _has(value, "dung het han muc", "con lai han muc", "con duoc tieu", "chua dung het han muc"):
+        return "finance.remaining_budget"
+    if _has(value, "nhac khi chi tieu", "canh bao khi chi tieu", "bao khi chi tieu") and _has(value, "%", "phan tram", "cham"):
+        return "finance.set_budget_alert"
+    if _has(value, "sua lai khoan tien da ghi", "sua giao dich", "cap nhat giao dich", "doi mo ta giao dich"):
+        return "finance.update_transaction"
+    if _has(value, "tang ngan sach", "giam ngan sach", "thay doi han muc", "cap nhat han muc"):
+        return "finance.update_budget"
+    if _has(value, "quay lai buoc truoc", "huy bo hanh dong gan nhat", "bo lenh vua xong", "hoan tac"):
+        return "system.undo"
+    if _has(value, "khong xac nhan", "huy di", "tu choi thao tac", "khong dong y"):
+        return "system.reject_action"
+    if _has(value, "truoc day toi da chia se thong tin", "toi da noi nhung gi", "ban nho thong tin nao"):
+        return "system.recall_information"
+    if _has(value, "bo du kien ban da luu", "quen thong tin da luu", "xoa thong tin da nho"):
+        return "system.forget_information"
+    if _has(value, "dung quen dieu toi moi noi", "dung quen rang", "hay nho rang"):
+        return "system.remember_information"
+    if _has(value, "phan viec", "giao viec", "phan cong") and _has(value, "cho "):
+        return "task.assign"
+    if _has(value, "chia nhiem vu", "chia cong viec", "tach cong viec", "chia nho cong viec"):
+        return "task.break_down"
+    if _has(value, "tao nhanh viec", "tao viec con", "them viec con", "tao subtask"):
+        return "task.create_subtask"
+    if _has(value, "xem mot task cu the", "xem chi tiet task", "chi tiet cong viec"):
+        return "task.get"
+    if _has(value, "hien cac reminder", "liet ke reminder", "danh sach nhac nho", "toi co nhac nho nao"):
+        return "task.list_reminders"
+    if _has(value, "viec gap", "cong viec gap", "task gap") and _has(value, "bao nhieu", "liet ke", "xem", "nao"):
+        return "task.query_priority"
+    if _has(value, "xem viec den han", "viec sap den han", "viec sap toi han"):
+        return "task.query_upcoming"
+    if _has(value, "viec gi sap qua han", "viec sap qua han", "con viec nao sap qua han"):
+        return "task.query_deadline"
+    if _has(value, "da lam duoc nhung gi", "cong viec da hoan thanh", "muc tieu da dat duoc"):
+        return "task.query_completed"
+    if _has(value, "dau viec", "cong viec", "task") and _has(value, "project", "du an"):
+        return "task.query_project"
+    if _has(value, "deadline bi lo", "deadline qua han", "danh sach viec qua han", "cong viec qua han"):
+        return "task.query_overdue"
+    if _has(value, "cho task nay han hoan thanh", "dat deadline", "gan han chot"):
+        return "task.set_deadline"
+    if _has(value, "doi priority", "dat priority", "doi muc uu tien", "dat muc uu tien"):
+        return "task.set_priority"
+    if _has(value, "sua chi tiet task", "sua cong viec", "cap nhat cong viec"):
+        return "task.update"
+    if _has(value, "da lam viec", "ghi phien lam viec", "ghi nhan thoi gian lam"):
+        return "task.record_work_session"
+    if _has(value, "huy cuoc hop", "huy cuoc hen", "huy su kien", "huy lich hop"):
+        return "task.cancel"
+    if _has(value, "tao nhac nho", "tao deadline", "them viec", "tao viec"):
+        return "task.create"
+    if _has(value, "huong dan", "tinh nang gi", "lam duoc nhung gi", "cach su dung", "ma tran") and _has(value, "tro ly", "onis", "len ke hoach", "cong viec"):
+        return "system.help"
     if re.search(r"(?:^|[,.!?]\s*)chi\s+\d|\b(?:vua|da|moi)\s+chi\s+\d", value) and _has(value, "tien", "an", "mua", "tra", "het"):
         return "finance.add_expense"
     if _has(value, "bieu thue", "giam tru gia canh", "ke khai thue") or (_has(value, "thue thu nhap") and _has(value, "cach tinh", "quy dinh", "giai thich", "muc thue", "phai nop", "ap dung")):

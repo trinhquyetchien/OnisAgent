@@ -94,6 +94,22 @@ class SessionManager:
         self._sessions.pop(key, None)
         self._messages.pop(key, None)
 
+    def save_pending_intent(
+        self,
+        session_id: str,
+        user_id: str,
+        intent: str,
+        slots: dict[str, Any],
+        missing_slot: str,
+    ) -> None:
+        """Persist a handler-level clarification so the next turn can complete it."""
+        session = self.get_session(session_id, user_id)
+        session.current_intent = intent
+        session.accumulated_slots = dict(slots)
+        session.waiting_for_slot = missing_slot
+        session.last_updated = datetime.now()
+        self._save_pending_session(session)
+
     def process_turn(
         self,
         session_id: str,

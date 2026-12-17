@@ -221,6 +221,69 @@ class DomainStorage:
             db.delete(row)
             return result
 
+    def repay_debt(
+        self,
+        user_id: str,
+        person: str,
+        debt_type: str,
+        amount: Any,
+    ) -> dict[str, Any] | None:
+        """Apply a repayment to one matching open debt and persist its receipt atomically."""
+        payment_amount = Decimal(str(amount))
+        with postgres.SessionLocal.begin() as db:
+            rows = db.scalars(select(DomainRecord).where(
+                DomainRecord.collection == "debts",
+                DomainRecord.user_id == user_id,
+            )).all()
+            matches = [
+                row for row in rows
+                if str(row.values.get("person", "")).casefold() == person.casefold()
+                and row.values.get("debt_type") == debt_type
+                and row.values.get("status", "open") in {"open", "partial"}
+            ]
+            if len(matches) != 1:
+                return None
+
+            debt = matches[0]
+            remaining = Decimal(str(debt.values.get("remaining_amount", debt.values.get("amount", "0"))))
+            if payment_amount <= 0 or payment_amount > remaining:
+                return {"error": "repayment_exceeds_balance", "remaining_amount": str(remaining)}
+
+            new_remaining = remaining - payment_amount
+            updated_values = {
+                **debt.values,
+                "original_amount": debt.values.get("original_amount", str(remaining)),
+                "amount": str(new_remaining),
+                "remaining_amount": str(new_remaining),
+                "status": "repaid" if new_remaining == 0 else "partial",
+            }
+            debt.values = _jsonable(updated_values)
+            debt.updated_at = _now()
+            repayment = DomainRecord(
+                id=f"debt_repayments_{uuid4().hex[:12]}",
+                user_id=user_id,
+                collection="debt_repayments",
+                values=_jsonable({
+                    "debt_id": debt.id,
+                    "person": person,
+                    "debt_type": debt_type,
+                    "amount": payment_amount,
+                    "remaining_amount": new_remaining,
+                }),
+                created_at=_now(),
+            )
+            db.add(repayment)
+            db.flush()
+            return {"debt": self._record(debt), "repayment": self._record(repayment)}
+
+    def get_approval(self, user_id: str, idempotency_key: str) -> dict[str, Any] | None:
+        with postgres.SessionLocal() as db:
+            row = db.scalar(select(HitlApproval).where(
+                HitlApproval.user_id == user_id,
+                HitlApproval.idempotency_key == idempotency_key,
+            ))
+            return self._approval(row) if row else None
+
     def add_correction(self, user_id: str, values: dict[str, Any]) -> dict[str, Any]:
         return self.add_record("correction_history", user_id, values)
 
@@ -249,9 +312,44 @@ class DomainStorage:
                     task = self._find_task(db, user_id, payload)
                     if task is not None:
                         db.delete(task)
+                elif action == "event_delete":
+                    task = db.scalar(select(Task).where(
+                        Task.user_id == user_id,
+                        Task.id == payload.get("task_id"),
+                    ))
+                    if task is not None and task.values.get("is_event") is True:
+                        db.delete(task)
+                elif action == "transaction_delete":
+                    transaction = db.scalar(select(Transaction).where(
+                        Transaction.user_id == user_id,
+                        Transaction.id == payload.get("transaction_id"),
+                    ))
+                    if transaction is not None:
+                        db.delete(transaction)
+                elif action in {"budget_delete", "savings_delete", "reminder_delete"}:
+                    collection = {
+                        "budget_delete": "budgets",
+                        "savings_delete": "savings_goals",
+                        "reminder_delete": "reminders",
+                    }[action]
+                    record = db.scalar(select(DomainRecord).where(
+                        DomainRecord.user_id == user_id,
+                        DomainRecord.collection == collection,
+                        DomainRecord.id == payload.get("record_id"),
+                    ))
+                    if record is not None:
+                        db.delete(record)
                 elif action in {"savings_create", "loan_apply"}:
                     collection = "savings_goals" if action == "savings_create" else "plans"
-                    values = payload if action == "savings_create" else {**payload, "status": "approved"}
+                    values = (
+                        {
+                            **payload,
+                            "title": payload.get("title") or payload.get("goal_name"),
+                            "status": "active",
+                        }
+                        if action == "savings_create"
+                        else {**payload, "status": "approved"}
+                    )
                     db.add(DomainRecord(id=f"{collection}_{uuid4().hex[:12]}",
                                         user_id=user_id, collection=collection,
                                         values=_jsonable(values), created_at=_now()))

@@ -7,6 +7,7 @@ import '../services/api_service.dart';
 import '../services/auth/auth_state_notifier.dart';
 import '../services/voice_service.dart';
 import '../models/models.dart';
+import 'intent_examples_sheet.dart';
 
 class AssistantScreen extends StatefulWidget {
   const AssistantScreen({super.key});
@@ -89,19 +90,31 @@ class _AssistantScreenState extends State<AssistantScreen>
       if (response.status == 'READY') {
         await _syncLocalDashboard(dataService);
       } else if (response.requiresHitl) {
-        final action = switch (response.intent) {
-          final intent when intent.startsWith('task.delete') => 'task_delete',
-          final intent when intent.startsWith('finance.transfer') => 'transfer',
-          final intent when intent.startsWith('finance.savings_goal') =>
-            'savings_create',
-          final intent
-              when intent.startsWith('finance.loan_installment_plan') ||
-                  intent.startsWith('finance.loan.calculate') =>
-            'loan_apply',
-          _ => 'chat_confirm',
-        };
+        final action =
+            response.data['hitl_action']?.toString() ??
+            switch (response.intent) {
+              final intent when intent.startsWith('task.delete') =>
+                'task_delete',
+              final intent when intent.startsWith('finance.transfer') =>
+                'transfer',
+              final intent when intent.startsWith('finance.savings_goal') =>
+                'savings_create',
+              'finance.delete_transaction' => 'transaction_delete',
+              'finance.delete_budget' => 'budget_delete',
+              'finance.delete_saving_goal' => 'savings_delete',
+              'task.delete_event' => 'event_delete',
+              'task.delete_reminder' => 'reminder_delete',
+              final intent
+                  when intent.startsWith('finance.loan_installment_plan') ||
+                      intent.startsWith('finance.loan.calculate') =>
+                'loan_apply',
+              _ => 'chat_confirm',
+            };
         final directAction = action != 'chat_confirm';
-        final payload = Map<String, dynamic>.from(response.slots);
+        final responsePayload = response.data['hitl_payload'];
+        final payload = responsePayload is Map<String, dynamic>
+            ? Map<String, dynamic>.from(responsePayload)
+            : Map<String, dynamic>.from(response.slots);
         if (action == 'task_delete' &&
             payload['task_id'] == null &&
             payload['title'] == null &&
@@ -155,6 +168,23 @@ class _AssistantScreenState extends State<AssistantScreen>
 
   Future<void> _syncLocalDashboard(AppDataService dataService) async {
     await dataService.refresh();
+  }
+
+  void _showIntentExamples() {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => IntentExamplesSheet(
+        onUseExample: (example) {
+          _controller.text = example;
+          _controller.selection = TextSelection.collapsed(
+            offset: example.length,
+          );
+        },
+      ),
+    );
   }
 
   Future<void> _approveProposal(
@@ -386,10 +416,31 @@ class _AssistantScreenState extends State<AssistantScreen>
           child: ListView.separated(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             scrollDirection: Axis.horizontal,
-            itemCount: _quickPrompts.length,
+            itemCount: _quickPrompts.length + 1,
             separatorBuilder: (context, index) => const SizedBox(width: 8),
             itemBuilder: (context, index) {
-              final prompt = _quickPrompts[index];
+              if (index == 0) {
+                return ActionChip(
+                  avatar: const Icon(
+                    Icons.explore_outlined,
+                    size: 16,
+                    color: AppColors.primary,
+                  ),
+                  label: const Text(
+                    'Khám phá 100 intent',
+                    style: TextStyle(fontSize: 12),
+                  ),
+                  backgroundColor: isDark
+                      ? AppColors.surfaceDark
+                      : const Color(0xFFF1F5F9),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    side: BorderSide(color: theme.colorScheme.outline),
+                  ),
+                  onPressed: _showIntentExamples,
+                );
+              }
+              final prompt = _quickPrompts[index - 1];
               return ActionChip(
                 label: Text(
                   prompt,

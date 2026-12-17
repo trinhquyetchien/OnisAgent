@@ -1,4 +1,4 @@
-> **Catalog thiết kế của 33 intent ban đầu:** Một intent trong danh sách không đồng nghĩa đã có handler chạy được. Xem [báo cáo huấn luyện 100 intent](../kev-training-100.md) cho taxonomy hiện tại, [báo cáo mở rộng 59 intent](../kev-training-expansion.md) cho mốc trước và [kiến trúc hiện tại](../architecture.md) cho luồng chạy.
+> **Catalog thiết kế của 33 intent ban đầu:** Một intent trong danh sách không đồng nghĩa đã có handler chạy được. Xem [danh mục đầy đủ của checkpoint hiện tại](intent-catalog-current.md) cho 100 nhãn và trạng thái xử lý runtime, [báo cáo huấn luyện 100 intent](../kev-training-100.md) cho phương pháp và số đo, [báo cáo mở rộng 59 intent](../kev-training-expansion.md) cho mốc trước và [kiến trúc hiện tại](../architecture.md) cho luồng chạy.
 
 # OnisAgent – Danh Mục Intent & Đặc Tả Slot Toàn Diện (Extended Intent Catalog & Slot Specification)
 

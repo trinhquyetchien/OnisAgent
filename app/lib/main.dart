@@ -4,8 +4,8 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'screens/auth/auth_gate.dart';
 import 'screens/auth/user_profile_dialog.dart';
 import 'screens/home_screen.dart';
-import 'screens/finance_screen.dart';
-import 'screens/tasks_screen.dart';
+import 'screens/finance_hub_screen.dart';
+import 'screens/task_hub_screen.dart';
 import 'screens/deadlines_screen.dart';
 import 'screens/assistant_screen.dart';
 import 'services/auth/auth_state_notifier.dart';
@@ -91,8 +91,8 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
         onNavigateToDeadlines: () => setState(() => _selectedIndex = 3),
         onNavigateToAssistant: () => setState(() => _selectedIndex = 4),
       ),
-      const FinanceScreen(),
-      const TasksScreen(),
+      const FinanceHubScreen(),
+      const TaskHubScreen(),
       const DeadlinesScreen(),
       const AssistantScreen(),
     ];

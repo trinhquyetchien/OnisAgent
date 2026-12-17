@@ -8,7 +8,7 @@ Provides production-ready RESTful endpoints connecting:
 """
 
 from contextlib import asynccontextmanager
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 import logging
 from pathlib import Path
@@ -72,6 +72,8 @@ def _looks_like_task_today_query(text: str) -> bool:
     folded = re.sub(r"\s+", " ", folded).strip()
     if "lap ke hoach" in folded or "len ke hoach" in folded or "sap xep" in folded or "toi uu hoa thoi gian" in folded:
         return False
+    if any(term in folded for term in ("den han", "sap toi han", "deadline sap toi", "qua han", "bi lo", "cuoi tuan", "tuan nay")):
+        return False
     has_task_noun = any(term in folded for term in ("viec", "cong viec", "task", "lich"))
     has_query_marker = any(
         marker in folded
@@ -88,6 +90,8 @@ def _looks_like_task_plan(text: str) -> bool:
     folded = unicodedata.normalize("NFD", text.lower())
     folded = "".join(char for char in folded if unicodedata.category(char) != "Mn")
     folded = re.sub(r"đ", "d", folded)
+    if "ma tran eisenhower" in folded and any(term in folded for term in ("cach", "huong dan", "chi cho")):
+        return False
     return any(term in folded for term in ("lap ke hoach", "len ke hoach", "sap xep thu tu", "toi uu hoa thoi gian", "ke hoach lam viec"))
 
 
@@ -124,6 +128,17 @@ def _looks_like_greeting_summary(text: str) -> bool:
     has_greeting = any(term in folded for term in ("chao", "hello", "xin chao", "buoi sang"))
     has_summary = any(term in folded for term in ("tom tat", "diem tin", "tong quan", "tinh hinh"))
     return has_greeting and (has_summary or "bao nhieu tien" in folded or "bao nhieu task" in folded)
+
+
+def _task_due_datetime(task: dict[str, Any]) -> datetime | None:
+    value = task.get("deadline") or task.get("due_date")
+    if not value:
+        return None
+    try:
+        due = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return due.replace(tzinfo=timezone.utc) if due.tzinfo is None else due.astimezone(timezone.utc)
 
 
 # ----------------- IN-MEMORY APPLICATION STATE -----------------
@@ -254,6 +269,21 @@ def parse_slots_from_text(
     slots: dict[str, Any] = {}
     text = normalize_money_for_slots(text)
     lower = text.lower()
+    user_note = re.sub(
+        r"^(?:(?:onis|trợ lý)\s*(?:ơi)?[,!:]?\s*)?(?:(?:ghi giùm|nhắc nè|note lại|làm ơn|bạn giúp mình)\s*[:,]?\s*)?",
+        "",
+        text,
+        flags=re.IGNORECASE,
+    ).strip()
+    finance_note = re.sub(
+        r"^(?:chi|mua|thanh toán|trả tiền|đã trả|vừa trả|mới trả(?: tiền)?|thay|thanh toán cho)\s*",
+        "",
+        user_note,
+        flags=re.IGNORECASE,
+    )
+    finance_note = re.sub(r"\b\d+(?:[.,]\d+)?\b", " ", finance_note)
+    finance_note = re.sub(r"\b(?:giùm|với|nhé|nha|nè|giúp mình|hết)\b", " ", finance_note, flags=re.IGNORECASE)
+    finance_note = re.sub(r"\s+", " ", finance_note).strip(" .,:;?!")
 
     # 1. Amount extraction (e.g., 45k, 45.000, 2 củ, 5 lít, 2 xị, 1tr, 500 ngàn)
     match_k = re.search(r"\b(\d+(?:[.,]\d+)?)\s*(?:k\b|nghìn\b|ngàn\b|d\b|đ\b|vnd\b)", lower)
@@ -280,10 +310,16 @@ def parse_slots_from_text(
             slots["target_amount"] = slots["amount"]
         elif "budget_plan" in intent or "update_budget" in intent:
             slots["limit_amount"] = slots["amount"]
+        elif "cross.plan_expense_task" in intent:
+            slots["budget"] = slots["amount"]
 
     term_match = re.search(r"\b(\d+)\s*(?:tháng|thang|thg)\b", lower)
-    if term_match and ("loan" in intent or "installment" in intent):
-        slots["term_months"] = int(term_match.group(1))
+    year_match = re.search(r"\b(\d+)\s*(?:năm|nam|year)\b", lower)
+    if "loan" in intent or "installment" in intent:
+        if term_match:
+            slots["term_months"] = int(term_match.group(1))
+        elif year_match:
+            slots["term_months"] = int(year_match.group(1)) * 12
     rate_match = re.search(r"(?:lãi|lai|rate)\s*(\d+(?:[.,]\d+)?)\s*%?", lower)
     if rate_match and ("loan" in intent or "installment" in intent):
         slots["annual_rate"] = Decimal(rate_match.group(1).replace(",", "."))
@@ -291,19 +327,25 @@ def parse_slots_from_text(
     # 2. Finance Category / Note heuristics
     if any(w in lower for w in ["trà sữa", "cà phê", "cafe", "ăn trưa", "ăn sáng", "ăn tối", "cơm", "phở", "bún", "bánh mì"]):
         slots["category"] = "Ăn uống"
-        slots["note"] = text
+        slots["note"] = finance_note
     elif any(w in lower for w in ["xăng", "grab", "be", "taxi", "gửi xe", "xe bus"]):
         slots["category"] = "Di chuyển"
-        slots["note"] = text
+        slots["note"] = finance_note
     elif any(w in lower for w in ["tiền điện", "tiền nước", "tiền mạng", "internet", "tiền nhà", "tiền trọ"]):
         slots["category"] = "Hóa đơn"
-        slots["note"] = text
+        slots["note"] = finance_note
     elif any(w in lower for w in ["shopee", "tiki", "lazada", "mua sắm", "quần áo"]):
         slots["category"] = "Mua sắm"
-        slots["note"] = text
+        slots["note"] = finance_note
+    elif any(w in lower for w in ["thuốc", "bệnh viện", "khám bệnh", "sức khỏe"]):
+        slots["category"] = "Sức khỏe"
+        slots["note"] = finance_note
+    elif any(w in lower for w in ["học phí", "tiếng anh", "khóa học", "sách giáo khoa"]):
+        slots["category"] = "Giáo dục"
+        slots["note"] = finance_note
 
     if "add_expense" in intent and slots.get("amount") is not None and not slots.get("category") and not slots.get("note"):
-        slots["note"] = text
+        slots["note"] = finance_note
 
     # 3. Source heuristic for income
     if "income" in intent:
@@ -313,6 +355,10 @@ def parse_slots_from_text(
             slots["source"] = "Tiền thưởng"
         elif "bán hàng" in lower:
             slots["source"] = "Bán hàng"
+        elif "cho thuê" in lower:
+            slots["source"] = "Cho thuê"
+        elif "bán đồ cũ" in lower:
+            slots["source"] = "Bán đồ cũ"
         elif "mẹ cho" in lower or "bố cho" in lower or "ba cho" in lower:
             slots["source"] = "Gia đình chu cấp"
 
@@ -331,11 +377,29 @@ def parse_slots_from_text(
                 break
 
     if any(key in intent for key in ("record_debt", "debt_repay")):
-        slots.setdefault("debt_type", "lend" if "record_debt" in intent else "borrow")
+        if any(phrase in lower for phrase in ("gửi lại", "trả lại cho tôi", "trả nợ cho tôi", "thu nợ", "vừa trả")):
+            slots["debt_type"] = "lend"
+        elif any(phrase in lower for phrase in ("tôi trả", "mình trả", "tôi thanh toán", "tôi trả nợ")):
+            slots["debt_type"] = "borrow"
+        elif "record_debt" in intent:
+            if re.search(r"\bcho\s+.+?\s+(?:vay|mượn)\b", lower):
+                slots["debt_type"] = "lend"
+            elif any(phrase in lower for phrase in ("tôi vay", "mình vay", "mượn thằng", "mượn anh", "mượn chị", "mượn bác")):
+                slots["debt_type"] = "borrow"
+            else:
+                slots.setdefault("debt_type", "lend")
         for name in ["tuấn", "hải", "lan", "nam", "huy", "hùng", "hằng", "phương", "thảo", "hoàng", "hương", "minh", "linh", "mẹ", "bố"]:
             if name in lower:
                 slots.setdefault("person", name.capitalize())
                 break
+        if not slots.get("person") and "record_debt" in intent:
+            person_match = re.search(
+                r"\bcho\s+(.+?)\s+(?:vay|mượn)\b",
+                text,
+                re.IGNORECASE,
+            )
+            if person_match:
+                slots["person"] = person_match.group(1).strip(" .?!")
 
     if "transfer" in intent:
         account_match = re.search(r"(?:từ|tu)\s+(.+?)\s+(?:sang|qua|vào|vao)\s+(.+?)(?:\s+(?:giúp|giup|nhé|nhe|đi|di)\b|$)", lower)
@@ -358,24 +422,110 @@ def parse_slots_from_text(
         known_category = next((value for value in ("ăn uống", "đi lại", "di chuyển", "mua sắm", "hóa đơn", "giáo dục") if value in lower), None)
         if known_category:
             slots["category"] = known_category
-        slots.setdefault("time_range", "today" if "hôm nay" in lower or "hom nay" in lower else "all")
-    elif any(key in intent for key in ("query_by_tag", "search")):
-        slots.setdefault("keyword", text)
+        time_range = (
+            "yesterday" if "hôm qua" in lower or "hom qua" in lower
+            else "today" if "hôm nay" in lower or "hom nay" in lower
+            else "week" if "tuần này" in lower or "tuan nay" in lower
+            else "all"
+        )
+        slots.setdefault("time_range", time_range)
+    elif "query_category_total" in intent:
+        known_category = next(
+            (value for value in ("ăn uống", "di chuyển", "mua sắm", "hóa đơn", "giáo dục", "sức khỏe", "giải trí") if value in lower),
+            None,
+        )
+        if known_category:
+            slots["category"] = known_category
+    if "transaction" in intent and any(
+        phrase in lower for phrase in ("vừa ghi", "khoản vừa ghi", "giao dịch này", "khoản này", "giao dịch gần nhất")
+    ):
+        slots["latest_transaction"] = True
+    if "categorize_transaction" in intent:
+        category_match = re.search(
+            r"(?:vào|thành|sang(?:\s+nhóm)?|danh mục)\s+(.+?)\s*$",
+            text,
+            re.IGNORECASE,
+        )
+        if category_match:
+            category_value = category_match.group(1).strip(" .?!").casefold()
+            slots["new_category"] = {
+                "tiền ăn": "Ăn uống",
+                "ăn uống": "Ăn uống",
+                "đồ ăn": "Ăn uống",
+                "di chuyển": "Di chuyển",
+                "mua sắm": "Mua sắm",
+                "hóa đơn": "Hóa đơn",
+                "sức khỏe": "Sức khỏe",
+                "giáo dục": "Giáo dục",
+            }.get(category_value, category_match.group(1).strip(" .?!"))
+    elif "query_by_tag" in intent:
+        tag = re.search(
+            r"(?:tag|nhãn|nhan|môn|mon|dự án|du an)\s+(.+?)(?:\s+(?:nào|nao|đi|di|nhé|nhe)|$)",
+            text,
+            re.IGNORECASE,
+        )
+        if tag:
+            slots["keyword"] = tag.group(1).strip(" .?!")
+    elif "search" in intent:
+        keyword = re.search(
+            r"(?:có chữ|chứa|từ khóa|từ khoá|tìm việc|tìm task)\s+(.+?)(?:\s+(?:không|đi|nhé)|$)",
+            text,
+            re.IGNORECASE,
+        )
+        if not keyword:
+            keyword = re.search(r"(?:ghi việc|ghi task|việc)\s+(.+?)(?:\s+không|$)", text, re.IGNORECASE)
+        slots["keyword"] = keyword.group(1).strip(" .?!") if keyword else text
 
     if "budget" in intent:
         slots.setdefault("category", "all")
     if "bill_due_reminder" in intent:
-        slots.setdefault("bill_name", text)
-        slots.setdefault("due_date", "ngày mai" if "mai" in lower else "chưa xác định")
+        bill_name = re.sub(
+            r"^(?:tạo lịch nhắc|tạo nhắc|nhắc hạn|nhắc tôi|nhắc)\s*",
+            "",
+            text,
+            flags=re.IGNORECASE,
+        )
+        bill_name = re.sub(r"\b\d{3,}\b", " ", bill_name)
+        bill_name = re.sub(
+            r"\s+(?:vào\s+)?(?:ngày mai|mai|hôm nay|cuối tháng|trước ngày\s+\d{1,2}|ngày\s+\d{1,2}).*$",
+            "",
+            bill_name,
+            flags=re.IGNORECASE,
+        ).strip(" .?!")
+        if bill_name:
+            slots["bill_name"] = bill_name
+        due_date = resolve_relative_deadline(text, current_date)
+        if due_date:
+            slots["due_date"] = due_date.isoformat()
 
     # 5. Task title extraction
     if intent.startswith("task."):
+        text = re.sub(
+            r"^(?:onis(?:\s+ơi)?|trợ lý(?:\s+ơi)?)\s*[,!:]?\s*",
+            "",
+            text,
+            flags=re.IGNORECASE,
+        )
+        text = re.sub(
+            r"^(?:ghi giùm|nhắc nè|note lại|làm ơn|giúp tôi|bạn giúp mình)\s*[:,]?\s*",
+            "",
+            text,
+            flags=re.IGNORECASE,
+        )
+        lower = text.lower()
         title = re.sub(
-            r"^(tạo task|tạo việc|nhắc tôi|lên lịch|cần làm|thêm việc|hoàn thành|xóa task|hủy|huỷ|dời|lùi|tìm|tìm kiếm)\s*",
+            r"^(?:tạo(?:\s+(?:task|việc|deadline|nhắc nhở))?|thêm(?:\s+(?:việc|task|thói quen|lịch(?: hẹn)?))?|nhắc tôi|đặt lịch(?: hẹn)?|lên lịch|cần làm|hoàn thành|xóa task|delete task|hủy|huỷ|đổi hạn|đổi lịch|dời lịch|lùi lịch|dời|lùi|hoãn|tìm|tìm kiếm)\s*",
             "",
             text,
             flags=re.IGNORECASE,
         ).strip()
+        title = re.sub(
+            r"\s+(?:lại sang|lúc|vào|sang|thành)\s+(?:(?:\d{1,2}(?::\d{2})?\s*(?:h|giờ))|(?:thứ\s*[2-7]|chủ nhật)).*$",
+            "",
+            title,
+            flags=re.IGNORECASE,
+        ).strip()
+        title = re.sub(r"\s+(?:nha|nhé|nhe|giùm|giup minh)$", "", title, flags=re.IGNORECASE).strip()
         title = re.sub(
             r"\s+(?:trước|vào|lúc|ngày|hạn)\s+(?:(?:\d{1,2}(?::\d{2})?\s*(?:h|giờ))\s+)?"
             r"(?:hôm nay|ngày mai|mai|ngày mốt|ngày kia|mốt|tuần sau|tuần tới)\s*$",
@@ -385,20 +535,163 @@ def parse_slots_from_text(
         ).strip()
         if title:
             slots["title"] = title
+        assignment = re.search(
+            r"phân việc\s+(.+?)\s+cho\s+([^\s,.!?]+)",
+            text,
+            flags=re.IGNORECASE,
+        )
+        if intent == "task.assign" and assignment:
+            slots["title"] = assignment.group(1).strip(" .?!")
+            slots["task_query"] = slots["title"]
+            slots["assignee"] = assignment.group(2).strip()
+            slots["create_task"] = True
         deadline = resolve_relative_deadline(text, current_date)
         if deadline:
             slots["deadline"] = deadline.isoformat()
 
-    if intent == "task.schedule_event":
-        slots.setdefault("start_time", text)
-    if intent in {"task.reschedule", "task.cancel"}:
-        slots.setdefault("new_deadline", text if "reschedule" in intent else None)
+    if intent in {"task.schedule_event", "task.update_event", "task.detect_schedule_conflict"} and slots.get("deadline"):
+        slots.setdefault("start_time", slots["deadline"])
+    if intent == "task.reschedule" and slots.get("deadline"):
+        slots["new_deadline"] = slots["deadline"]
     if intent == "task.create_recurring":
         slots.setdefault("recurrence", "theo lịch người dùng nói")
     if intent == "task.plan_schedule":
         slots.setdefault("time_frame", "hôm nay" if "hôm nay" in lower or "hom nay" in lower else "tuần này")
     if intent == "finance.savings_goal":
         slots.setdefault("goal_name", text)
+    if intent == "cross.plan_expense_task":
+        plan_name = re.search(
+            r"(?:lập kế hoạch|lập plan|plan|kế hoạch)\s+(?:tổ chức\s+)?(.+?)(?:\s+(?:ngân sách|kinh phí|dự chi|chi phí|budget)\b|$)",
+            text,
+            re.IGNORECASE,
+        )
+        if plan_name:
+            slots["event_name"] = plan_name.group(1).strip(" .?!")
+        else:
+            activity = re.search(
+                r"(?:đi|tổ chức|chuyển)\s+(.+?)(?:\s+(?:ngân sách|kinh phí|dự chi|chi phí|budget)\b|$)",
+                text,
+                re.IGNORECASE,
+            )
+            if activity:
+                slots["event_name"] = activity.group(1).strip(" .?!")
+
+    record_id = re.search(
+        r"\b(?:mã|id)\s*(?:giao dịch|công việc|mục tiêu|ngân sách|lời nhắc)?\s*[:#]?\s*([a-z0-9_-]{4,})\b",
+        lower,
+    )
+    if record_id:
+        slots["record_id"] = record_id.group(1)
+        if intent.startswith("finance.") and "transaction" in intent:
+            slots["transaction_id"] = record_id.group(1)
+        if intent.startswith("task."):
+            slots["task_id"] = record_id.group(1)
+
+    if intent in {"finance.update_transaction", "finance.delete_transaction", "finance.categorize_transaction"}:
+        if any(cue in lower for cue in ("gần nhất", "vừa rồi", "vừa ghi", "mới ghi")):
+            slots["latest_transaction"] = True
+        query = re.search(
+            r"(?:giao dịch|khoản chi|khoản thu|khoản)\s+(.+?)(?:\s+(?:thành|sang nhóm|vừa rồi|gần nhất|mới nhất)|$)",
+            lower,
+        )
+        if query:
+            slots["transaction_query"] = query.group(1).strip(" .?!")
+        category_match = re.search(
+            r"(?:sang nhóm|thành danh mục|danh mục)\s+(.+?)(?:\s+(?:giúp|nhé|đi)|$)",
+            text,
+            flags=re.IGNORECASE,
+        )
+        if category_match:
+            slots["new_category"] = category_match.group(1).strip(" .?!")
+        elif "ăn uống" in lower:
+            slots["new_category"] = "Ăn uống"
+
+    if intent.startswith("finance.") and any(
+        key in intent for key in ("budget", "saving_goal", "savings", "saving_contribution", "withdraw_savings")
+    ):
+        category = next(
+            (item for item in ("ăn uống", "mua sắm", "sinh hoạt", "nhà ở", "đi lại", "di chuyển", "giáo dục", "giải trí", "học tập")
+             if item in lower),
+            None,
+        )
+        if category:
+            slots["category"] = category.title()
+        threshold = re.search(r"(\d{1,3})\s*(?:phần trăm|%)", lower)
+        if threshold and intent == "finance.set_budget_alert":
+            slots["threshold_percent"] = int(threshold.group(1))
+        if "saving" in intent or "savings" in intent:
+            name = re.search(r"(?:quỹ|mục tiêu)\s+(.+?)(?:\s+(?:là|đã đạt|thành|với|số tiền)|$)", text, re.IGNORECASE)
+            if name:
+                goal_name = re.sub(r"^\s*tiết kiệm\s+", "", name.group(1), flags=re.IGNORECASE)
+                goal_name = re.sub(r"\s+\d{4,}\s*$", "", goal_name)
+                slots["goal_name"] = goal_name.strip(" .?!")
+
+    if intent == "finance.calculate_saving_interest":
+        rate = re.search(r"(?:lãi suất|lãi|rate)\s*(\d+(?:[.,]\d+)?)", lower)
+        term_years = re.search(r"(\d+(?:[.,]\d+)?)\s*(?:năm|nam|year)", lower)
+        term_months = re.search(r"(\d+)\s*tháng", lower)
+        if rate:
+            slots["annual_rate"] = Decimal(rate.group(1).replace(",", "."))
+        if term_years:
+            slots["years"] = Decimal(term_years.group(1).replace(",", "."))
+        elif term_months:
+            slots["years"] = Decimal(term_months.group(1)) / Decimal(12)
+        else:
+            # A request without an explicit term must be clarified, not guessed.
+            slots.pop("years", None)
+        if slots.get("amount") is not None:
+            slots["principal"] = slots["amount"]
+
+    if intent.startswith("task."):
+        task_ref = re.search(
+            r"(?:task|công việc|việc)\s+(?:tên\s+)?(.+?)(?:\s+(?:sang|thành|cho|vào|lúc|ngày|trước)|$)",
+            text,
+            re.IGNORECASE,
+        )
+        if task_ref:
+            slots["task_query"] = task_ref.group(1).strip(" .?!")
+        if any(cue in lower for cue in ("cao", "khẩn cấp", "ưu tiên cao")):
+            slots["priority"] = "high"
+        elif "thấp" in lower:
+            slots["priority"] = "low"
+        assignee = re.search(r"(?:giao|phân việc|phân công).+?\s+cho\s+([^\s,.!?]+)", text, re.IGNORECASE)
+        if assignee:
+            slots["assignee"] = assignee.group(1).strip()
+        duration = re.search(
+            r"(\d+(?:[.,]\d+)?|một|mot|hai|ba|bốn|bon|năm|nam|sáu|sau|bảy|bay|tám|tam|chín|chin)\s*(tiếng|giờ|phút)",
+            lower,
+        )
+        if duration and intent == "task.record_work_session":
+            spoken_numbers = {
+                "một": 1, "mot": 1, "hai": 2, "ba": 3, "bốn": 4, "bon": 4,
+                "năm": 5, "nam": 5, "sáu": 6, "sau": 6, "bảy": 7, "bay": 7,
+                "tám": 8, "tam": 8, "chín": 9, "chin": 9,
+            }
+            number = duration.group(1)
+            minutes = Decimal(str(spoken_numbers.get(number, number)).replace(",", "."))
+            slots["duration_minutes"] = int(minutes * (60 if duration.group(2) in {"tiếng", "giờ"} else 1))
+        step = re.search(r"(?:thêm bước|bước con)\s+(.+?)\s+(?:vào|cho)\s+(?:task|công việc)", text, re.IGNORECASE)
+        if step:
+            slots["subtask_title"] = step.group(1).strip(" .?!")
+        reminder_name = re.search(r"(?:nhắc nhở|lời nhắc)\s+(.+?)(?:\s+(?:đi|lại|sau|nhé|nữa)|$)", text, re.IGNORECASE)
+        if reminder_name:
+            slots["reminder_name"] = reminder_name.group(1).strip(" .?!")
+        if intent == "task.snooze_reminder":
+            snooze = re.search(r"(\d+)\s*(phút|giờ)", lower)
+            if snooze:
+                slots["snooze_minutes"] = int(snooze.group(1)) * (60 if snooze.group(2) == "giờ" else 1)
+
+    if intent.startswith("system."):
+        memory = re.search(r"(?:nhớ rằng|ghi nhớ|nhớ|lưu thông tin)\s+(.+)", text, re.IGNORECASE)
+        if memory:
+            slots["memory"] = memory.group(1).strip(" .?!")
+        elif intent in {"system.forget_information", "system.recall_information"}:
+            slots["memory"] = re.sub(
+                r"^(?:quên|xóa|xoa|hãy quên|tôi từng nói|mình từng nói|tôi đã nói)\s*",
+                "",
+                text,
+                flags=re.IGNORECASE,
+            ).strip(" .?!")
 
     return slots
 
@@ -475,6 +768,12 @@ class TaskRequest(BaseModel):
     priority: str = "medium"
     category: str = "Chung"
     is_important: bool = False
+    is_event: bool = False
+    start_time: str | None = None
+    location: str | None = None
+    recurrence: str | None = None
+    parent_id: str | None = None
+    assignee: str | None = None
 
 
 class RecordRequest(BaseModel):
@@ -490,7 +789,11 @@ class CorrectionRequest(BaseModel):
 
 class HitlApprovalRequest(BaseModel):
     idempotency_key: str = Field(..., min_length=1, max_length=200)
-    action: str = Field(..., pattern="^(task_delete|savings_create|loan_apply|transfer|balance_override|bulk_delete)$")
+    user_id: str = "default_user"
+    action: str = Field(
+        ...,
+        pattern="^(task_delete|savings_create|loan_apply|transfer|transaction_delete|budget_delete|savings_delete|event_delete|reminder_delete)$",
+    )
     payload: dict[str, Any] = Field(default_factory=dict)
 
 
@@ -666,6 +969,75 @@ def create_debt(request: RecordRequest, authorization: str | None = Header(defau
     return {"debt": item}
 
 
+DOMAIN_RECORD_COLLECTIONS = {
+    "budgets",
+    "debts",
+    "debt_repayments",
+    "savings_goals",
+    "reminders",
+    "plans",
+    "work_sessions",
+    "savings_contributions",
+    "budget_alerts",
+    "user_memories",
+}
+
+
+@app.get("/api/v1/records/{collection}", tags=["Domain records"])
+def list_domain_records(collection: str, authorization: str | None = Header(default=None)):
+    if collection not in DOMAIN_RECORD_COLLECTIONS:
+        raise HTTPException(status_code=404, detail="Không tìm thấy nhóm dữ liệu.")
+    user = _resolve_user(authorization)
+    user_id = user["id"] if user else "default_user"
+    return {"records": storage.list_records(collection, user_id)}
+
+
+@app.post("/api/v1/records/{collection}", status_code=status.HTTP_201_CREATED, tags=["Domain records"])
+def create_domain_record(
+    collection: str,
+    request: RecordRequest,
+    authorization: str | None = Header(default=None),
+):
+    if collection not in DOMAIN_RECORD_COLLECTIONS:
+        raise HTTPException(status_code=404, detail="Không tìm thấy nhóm dữ liệu.")
+    user = _resolve_user(authorization)
+    user_id = user["id"] if user else "default_user"
+    return {"record": storage.add_record(collection, user_id, request.values)}
+
+
+@app.patch("/api/v1/records/{collection}/{record_id}", tags=["Domain records"])
+def update_domain_record(
+    collection: str,
+    record_id: str,
+    request: RecordRequest,
+    authorization: str | None = Header(default=None),
+):
+    if collection not in DOMAIN_RECORD_COLLECTIONS:
+        raise HTTPException(status_code=404, detail="Không tìm thấy nhóm dữ liệu.")
+    user = _resolve_user(authorization)
+    user_id = user["id"] if user else "default_user"
+    record = storage.update_record(collection, user_id, record_id, request.values)
+    if record is None:
+        raise HTTPException(status_code=404, detail="Không tìm thấy dữ liệu.")
+    return {"record": record}
+
+
+@app.delete("/api/v1/records/{collection}/{record_id}", tags=["Domain records"])
+def delete_domain_record(
+    collection: str,
+    record_id: str,
+    authorization: str | None = Header(default=None),
+):
+    if collection not in DOMAIN_RECORD_COLLECTIONS:
+        raise HTTPException(status_code=404, detail="Không tìm thấy nhóm dữ liệu.")
+    user = _resolve_user(authorization)
+    user_id = user["id"] if user else "default_user"
+    record = storage.delete_record(collection, user_id, record_id)
+    if record is None:
+        raise HTTPException(status_code=404, detail="Không tìm thấy dữ liệu.")
+    return {"record": record}
+
+
 @app.post("/api/v1/transactions/corrections", status_code=status.HTTP_201_CREATED, tags=["Corrections"])
 def add_transaction_correction(request: CorrectionRequest, authorization: str | None = Header(default=None)):
     user = _resolve_user(authorization)
@@ -685,14 +1057,18 @@ def add_transaction_correction(request: CorrectionRequest, authorization: str | 
 @app.post("/api/v1/hitl/approve", tags=["HITL"])
 def approve_hitl(request: HitlApprovalRequest, authorization: str | None = Header(default=None)):
     user = _resolve_user(authorization)
-    user_id = user["id"] if user else "default_user"
+    user_id = user["id"] if user else request.user_id
+    existing = storage.get_approval(user_id, request.idempotency_key)
+    if existing is not None:
+        return {"ok": True, "approval": existing}
+    payload = request.payload
     if request.action == "transfer":
         try:
-            amount = Decimal(str(request.payload.get("amount")))
+            amount = Decimal(str(payload.get("amount")))
         except (InvalidOperation, TypeError, ValueError):
             raise HTTPException(status_code=422, detail="Số tiền chuyển không hợp lệ.")
-        from_account = request.payload.get("from_account")
-        to_account = request.payload.get("to_account")
+        from_account = payload.get("from_account")
+        to_account = payload.get("to_account")
         if (
             not amount.is_finite()
             or amount <= 0
@@ -702,10 +1078,55 @@ def approve_hitl(request: HitlApprovalRequest, authorization: str | None = Heade
             or not to_account.strip()
         ):
             raise HTTPException(status_code=422, detail="Thông tin chuyển khoản không hợp lệ.")
-        request.payload["from_account"] = from_account.strip()
-        request.payload["to_account"] = to_account.strip()
+        payload["from_account"] = from_account.strip()
+        payload["to_account"] = to_account.strip()
+    elif request.action == "task_delete":
+        tasks = storage.list_tasks(user_id, status="all")
+        matches = [
+            task for task in tasks
+            if (payload.get("task_id") and task["id"] == payload["task_id"])
+            or (
+                payload.get("title")
+                and str(payload["title"]).casefold() in task["title"].casefold()
+            )
+        ]
+        if not matches:
+            raise HTTPException(status_code=404, detail="Không tìm thấy công việc cần xóa.")
+    elif request.action == "event_delete":
+        if not any(
+            task["id"] == payload.get("task_id") and task.get("is_event") is True
+            for task in storage.list_tasks(user_id, status="all")
+        ):
+            raise HTTPException(status_code=404, detail="Không tìm thấy sự kiện cần xóa.")
+    elif request.action == "transaction_delete":
+        if not storage.get_transaction(user_id, str(payload.get("transaction_id", ""))):
+            raise HTTPException(status_code=404, detail="Không tìm thấy giao dịch cần xóa.")
+    elif request.action in {"budget_delete", "savings_delete", "reminder_delete"}:
+        collection = {
+            "budget_delete": "budgets",
+            "savings_delete": "savings_goals",
+            "reminder_delete": "reminders",
+        }[request.action]
+        if not storage.get_record(collection, user_id, str(payload.get("record_id", ""))):
+            raise HTTPException(status_code=404, detail="Không tìm thấy dữ liệu cần xóa.")
+    elif request.action == "savings_create":
+        try:
+            target = Decimal(str(payload.get("target_amount")))
+        except (InvalidOperation, TypeError, ValueError):
+            raise HTTPException(status_code=422, detail="Số tiền mục tiêu không hợp lệ.")
+        if not target.is_finite() or target <= 0 or not (payload.get("goal_name") or payload.get("title")):
+            raise HTTPException(status_code=422, detail="Tên và số tiền mục tiêu tiết kiệm là bắt buộc.")
+    elif request.action == "loan_apply":
+        try:
+            principal = Decimal(str(payload.get("principal")))
+            months = int(payload.get("term_months"))
+            rate = Decimal(str(payload.get("annual_rate")))
+        except (InvalidOperation, TypeError, ValueError):
+            raise HTTPException(status_code=422, detail="Thông tin kế hoạch vay không hợp lệ.")
+        if not principal.is_finite() or principal <= 0 or months <= 0 or not rate.is_finite() or rate < 0:
+            raise HTTPException(status_code=422, detail="Thông tin kế hoạch vay không hợp lệ.")
     approval = storage.approve_and_execute(
-        user_id, request.idempotency_key, request.action, request.payload,
+        user_id, request.idempotency_key, request.action, payload,
     )
 
     return {"ok": True, "approval": approval}
@@ -767,17 +1188,28 @@ def execute_fast_path_action(intent: str, slots: dict[str, Any], user_id: str = 
     # 1. Task Domain Templates
     if intent in {"task.query_today", "task.query"}:
         tasks = storage.list_tasks(user_id, status="pending")
+        task_names = "; ".join(task.get("title", "Công việc") for task in tasks[:5]) or "không có việc đang chờ"
         return (
-            f"📅 **Danh sách công việc hôm nay của bạn:** {len(tasks)} công việc đang chờ xử lý.",
+            f"📅 **Danh sách công việc hôm nay của bạn:** {len(tasks)} việc đang chờ: {task_names}.",
             {"count": len(tasks), "tasks": tasks},
             ["Thêm việc mới", "Xem deadline tuần"],
         )
 
     if intent == "task.query_deadline":
         tasks = storage.list_tasks(user_id, status="pending")
+        now = datetime.now(timezone.utc)
+        deadlines = [
+            task for task in tasks
+            if (due := _task_due_datetime(task)) is not None
+            and now <= due <= now + timedelta(hours=48)
+        ]
+        deadline_names = "; ".join(
+            f"{task.get('title', 'Công việc')} ({task.get('deadline') or task.get('due_date')})"
+            for task in deadlines[:5]
+        ) or "không có việc đến hạn trong khoảng này"
         return (
-            f"⏰ **Cảnh báo hạn chót (Deadline):** Có {len(tasks)} công việc đang chờ kiểm tra.",
-            {"count": len(tasks), "deadlines": tasks},
+            f"⏰ **Cảnh báo hạn chót (Deadline):** Có {len(deadlines)} việc đến hạn trong 48 giờ tới: {deadline_names}.",
+            {"count": len(deadlines), "deadlines": deadlines},
             ["Đã làm xong", "Dời hạn chót", "Xem việc hôm nay"],
         )
 
@@ -802,16 +1234,18 @@ def execute_fast_path_action(intent: str, slots: dict[str, Any], user_id: str = 
     if intent == "task.query_by_tag":
         keyword = clean_slots.get("keyword", clean_slots.get("title", "nhãn đã chọn"))
         tasks = storage.list_tasks(user_id, status="all", keyword=keyword)
+        task_names = "; ".join(task.get("title", "Công việc") for task in tasks[:5]) or "không có việc phù hợp"
         return (
-            f"📋 Tìm thấy {len(tasks)} công việc theo nhãn/từ khóa '{keyword}'.",
+            f"📋 Tìm thấy {len(tasks)} công việc theo nhãn/từ khóa '{keyword}': {task_names}.",
             {"filter": "tag", "keyword": keyword, "tasks": tasks},
             ["Xem tất cả việc", "Tạo việc mới"],
         )
 
     if intent == "task.query_completed":
         tasks = storage.list_tasks(user_id, status="completed")
+        task_names = "; ".join(task.get("title", "Công việc") for task in tasks[:5]) or "chưa có việc hoàn thành"
         return (
-            f"✅ Có {len(tasks)} công việc đã hoàn thành.",
+            f"✅ Có {len(tasks)} công việc đã hoàn thành: {task_names}.",
             {"filter": "completed", "tasks": tasks},
             ["Xem việc hôm nay", "Xem việc đang chờ"],
         )
@@ -825,7 +1259,7 @@ def execute_fast_path_action(intent: str, slots: dict[str, Any], user_id: str = 
         )
 
     if intent == "task.reschedule":
-        deadline = clean_slots.get("deadline")
+        deadline = clean_slots.get("deadline") or clean_slots.get("new_deadline")
         if not deadline:
             return "Chưa dời lịch: vui lòng cho biết hạn chót mới cụ thể.", {"implemented": False}, []
         updates = {key: value for key, value in clean_slots.items() if key != "new_deadline"}
@@ -850,8 +1284,9 @@ def execute_fast_path_action(intent: str, slots: dict[str, Any], user_id: str = 
     if intent == "task.search":
         keyword = clean_slots.get("keyword", clean_slots.get("title", ""))
         tasks = storage.list_tasks(user_id, status="all", keyword=keyword)
+        task_names = "; ".join(task.get("title", "Công việc") for task in tasks[:5]) or "không có việc phù hợp"
         return (
-            f"🔎 Tìm thấy {len(tasks)} công việc theo từ khóa '{keyword}'.",
+            f"🔎 Tìm thấy {len(tasks)} công việc theo từ khóa '{keyword}': {task_names}.",
             {"filter": "search", "keyword": keyword, "tasks": tasks},
             ["Xem việc hôm nay", "Tìm từ khóa khác"],
         )
@@ -876,6 +1311,9 @@ def execute_fast_path_action(intent: str, slots: dict[str, Any], user_id: str = 
 
     if intent == "finance.query_debt":
         debts = storage.list_records("debts", user_id)
+        debt_type = clean_slots.get("debt_type")
+        if debt_type in {"lend", "borrow"}:
+            debts = [debt for debt in debts if debt.get("debt_type") == debt_type]
         person = clean_slots.get("person")
         if person:
             person_lower = str(person).casefold()
@@ -884,17 +1322,21 @@ def execute_fast_path_action(intent: str, slots: dict[str, Any], user_id: str = 
                 if person_lower in str(debt.get("person", "")).casefold()
             ]
             if matches:
-                message = f"🧾 Hiện có {len(matches)} khoản nợ liên quan đến {person}."
+                balance = sum(
+                    (Decimal(str(debt.get("remaining_amount", debt.get("amount", "0")))) for debt in matches),
+                    Decimal("0"),
+                )
+                message = f"🧾 Hiện có {len(matches)} khoản nợ liên quan đến {person}, còn {format_currency(balance)}."
             else:
                 message = f"🤝 Hiện tại bạn và **{person}** không có khoản nợ nào trong sổ."
             return message, {"debts": matches, "filter": clean_slots, "count": len(matches)}, ["Xem ai nợ tôi", "Xem tôi nợ ai", "Ghi nợ mới", "Đã trả nợ"]
 
         total_lend = sum(
-            (Decimal(str(debt.get("amount", "0"))) for debt in debts if debt.get("debt_type") == "lend"),
+            (Decimal(str(debt.get("remaining_amount", debt.get("amount", "0")))) for debt in debts if debt.get("debt_type") == "lend"),
             Decimal("0"),
         )
         total_borrow = sum(
-            (Decimal(str(debt.get("amount", "0"))) for debt in debts if debt.get("debt_type") == "borrow"),
+            (Decimal(str(debt.get("remaining_amount", debt.get("amount", "0")))) for debt in debts if debt.get("debt_type") == "borrow"),
             Decimal("0"),
         )
         return (
@@ -948,27 +1390,93 @@ def execute_fast_path_action(intent: str, slots: dict[str, Any], user_id: str = 
         )
 
     if intent == "finance.debt_repay":
-        repayment = storage.add_record("debts", user_id, {**clean_slots, "amount": storage._money(slots.get("amount", 0)), "status": "repaid"})
+        amount = slots.get("amount")
+        person = clean_slots.get("person")
+        debt_type = clean_slots.get("debt_type")
+        if amount is None:
+            return "Bạn muốn trả bao nhiêu tiền?", {"needs_clarification": True, "missing_slot": "amount"}, []
+        if not person:
+            return "Bạn đang trả nợ cho ai?", {"needs_clarification": True, "missing_slot": "person"}, []
+        if debt_type not in {"lend", "borrow"}:
+            return "Đây là khoản bạn cho người đó vay hay bạn vay của họ?", {"needs_clarification": True, "missing_slot": "debt_type"}, []
+        result = storage.repay_debt(user_id, str(person), str(debt_type), amount)
+        if result is None:
+            return (
+                f"Không tìm thấy duy nhất một khoản nợ đang mở với {person}; chưa ghi nhận khoản trả.",
+                {"needs_clarification": True, "missing_slot": "debt_type"},
+                ["Người đó nợ tôi", "Tôi nợ người đó"],
+            )
+        if result.get("error") == "repayment_exceeds_balance":
+            return (
+                f"Số tiền trả vượt dư nợ còn lại {format_currency(Decimal(result['remaining_amount']))}; chưa ghi nhận.",
+                {"implemented": False, "debt": result},
+                [],
+            )
         return (
-            f"✅ Đã ghi nhận khoản trả nợ {format_currency(slots.get('amount', 0))} cho '{clean_slots.get('person', 'người liên quan')}'.",
-            {"debt_repayment": repayment},
+            f"✅ Đã ghi nhận trả {format_currency(amount)}; dư nợ còn {format_currency(Decimal(result['debt']['amount']))}.",
+            {"debt_repayment": result["repayment"], "debt": result["debt"]},
             ["Xem sổ nợ", "Ghi khoản trả khác"],
         )
 
     if intent == "finance.query_transactions":
         transactions = storage.list_transactions(user_id, category=clean_slots.get("category"), keyword=clean_slots.get("keyword"))
+        time_range = str(clean_slots.get("time_range", "all"))
+        now = datetime.now(timezone.utc)
+        if time_range in {"today", "yesterday", "week"}:
+            if time_range == "today":
+                start = now.replace(hour=0, minute=0, second=0, microsecond=0)
+                end = start + timedelta(days=1)
+            elif time_range == "yesterday":
+                end = now.replace(hour=0, minute=0, second=0, microsecond=0)
+                start = end - timedelta(days=1)
+            else:
+                start = (now - timedelta(days=now.weekday())).replace(hour=0, minute=0, second=0, microsecond=0)
+                end = start + timedelta(days=7)
+            transactions = [
+                transaction for transaction in transactions
+                if start <= datetime.fromisoformat(transaction["created_at"].replace("Z", "+00:00")).astimezone(timezone.utc) < end
+            ]
+        transaction_summary = "; ".join(
+            f"{item.get('description', 'Giao dịch')} ({format_currency(Decimal(item['amount']))})"
+            for item in transactions[:5]
+        ) or "không có giao dịch phù hợp"
         return (
-            f"📊 Tìm thấy {len(transactions)} giao dịch.",
+            f"📊 Tìm thấy {len(transactions)} giao dịch: {transaction_summary}.",
             {"filter": "transactions", "query": clean_slots, "transactions": transactions},
             ["Xem số dư", "Lọc khoảng thời gian khác"],
         )
 
     if intent in {"finance.budget_plan", "finance.update_budget"}:
+        limit_amount = slots.get("limit_amount", slots.get("amount"))
+        if limit_amount is None:
+            return (
+                "Bạn muốn đặt hạn mức ngân sách là bao nhiêu?",
+                {"needs_clarification": True, "missing_slot": "limit_amount"},
+                [],
+            )
+        category = str(clean_slots.get("category") or "all")
+        existing = next(
+            (
+                item for item in storage.list_records("budgets", user_id)
+                if str(item.get("category", "")).casefold() == category.casefold()
+            ),
+            None,
+        )
+        values = {
+            **clean_slots,
+            "category": category,
+            "limit_amount": storage._money(limit_amount),
+            "status": "active",
+        }
+        budget = (
+            storage.update_record("budgets", user_id, existing["id"], values)
+            if existing is not None
+            else storage.add_record("budgets", user_id, values)
+        )
         action = "thiết lập" if intent == "finance.budget_plan" else "cập nhật"
-        budget = storage.add_record("budgets", user_id, {**clean_slots, "limit_amount": storage._money(slots.get("limit_amount", slots.get("amount", 0)))})
         return (
             f"📌 Đã {action} ngân sách {format_currency(slots.get('limit_amount', slots.get('amount', 0)))} cho '{clean_slots.get('category', 'tất cả danh mục')}'.",
-            {"budget": budget, "requires_confirmation": True},
+            {"budget": budget},
             ["Xem ngân sách", "Điều chỉnh ngân sách"],
         )
 
@@ -989,30 +1497,36 @@ def execute_fast_path_action(intent: str, slots: dict[str, Any], user_id: str = 
         )
 
     if intent in {"finance.loan_installment_plan", "finance.loan.calculate"}:
-        principal = slots.get("principal", 0)
-        term_months = slots.get("term_months", 12)
-        annual_rate = slots.get("annual_rate", 10.0)
-        try:
-            amortization = calculate_loan_amortization(
-                principal=Decimal(str(principal)),
-                annual_interest_rate=Decimal(str(annual_rate)),
-                months=int(term_months),
-            )
-            monthly_payment = amortization.get("monthly_payment", 0)
-            formatted_principal = format_currency(principal)
-            formatted_monthly = format_currency(monthly_payment)
-            msg = (
-                f"Kế hoạch trả góp gói vay {formatted_principal} trong {term_months} tháng "
-                f"(lãi suất {annual_rate}%/năm): Trả hàng tháng khoảng {formatted_monthly}."
-            )
-            clean_amortization = {
-                k: float(v) if isinstance(v, Decimal) else v
-                for k, v in amortization.items()
-                if k != "schedule"
-            }
-            return msg, {"loan_plan": clean_amortization}, ["Xem bảng khấu hao", "Tính gói vay khác"]
-        except Exception:
-            return f"Đã lập kế hoạch vay {principal} trong {term_months} tháng.", {"loan": clean_slots}, []
+        principal = Decimal(str(slots["principal"]))
+        term_months = int(slots["term_months"])
+        annual_rate = Decimal(str(slots["annual_rate"]))
+        annual_rate_percent = annual_rate * 100 if annual_rate <= 1 else annual_rate
+        amortization = calculate_loan_amortization(
+            principal=principal,
+            annual_interest_rate=annual_rate,
+            months=term_months,
+        )
+        clean_amortization = {
+            key: float(value) if isinstance(value, Decimal) else value
+            for key, value in amortization.items()
+            if key != "schedule"
+        }
+        plan = storage.add_record(
+            "plans",
+            user_id,
+            {
+                "kind": "loan_installment",
+                "title": "Kế hoạch trả góp",
+                **clean_amortization,
+                "status": "calculated",
+            },
+        )
+        msg = (
+            f"Kế hoạch trả góp gói vay {format_currency(principal)} trong {term_months} tháng "
+            f"(lãi suất {annual_rate_percent}%/năm): Trả hàng tháng khoảng "
+            f"{format_currency(amortization['monthly_payment'])}."
+        )
+        return msg, {"loan_plan": clean_amortization, "saved_plan": plan}, ["Xem kế hoạch", "Tính gói vay khác"]
 
     # 3. System Domain Templates
     if intent == "system.greeting_summary":
@@ -1028,16 +1542,48 @@ def execute_fast_path_action(intent: str, slots: dict[str, Any], user_id: str = 
         return template_system_help()
 
     if intent == "system.undo":
+        transactions = storage.list_transactions(user_id)
+        if not transactions:
+            return "Chưa có giao dịch nào có thể hoàn tác.", {"undo": False}, []
+        latest = transactions[-1]
         return (
-            "↩️ Đã tìm thao tác gần nhất và sẵn sàng hoàn tác sau khi bạn xác nhận.",
-            {"undo": True, "requires_confirmation": True},
+            f"Xác nhận hoàn tác giao dịch “{latest['description']}” trị giá {latest['amount']}?",
+            {
+                "undo": True,
+                "requires_confirmation": True,
+                "hitl_action": "transaction_delete",
+                "hitl_payload": {"transaction_id": latest["id"]},
+            },
             ["Xác nhận hoàn tác", "Giữ nguyên"],
         )
 
     if intent == "cross.plan_expense_task":
+        budget = slots.get("budget", slots.get("amount"))
+        if budget is None:
+            return (
+                "Bạn dự kiến chi bao nhiêu cho kế hoạch này?",
+                {"needs_clarification": True, "missing_slot": "budget"},
+                [],
+            )
+        title = str(
+            clean_slots.get("event_name")
+            or clean_slots.get("title")
+            or "Kế hoạch chi tiêu"
+        )
+        plan = storage.add_record(
+            "plans",
+            user_id,
+            {
+                "kind": "expense_task",
+                "title": title,
+                "event_name": title,
+                "budget": storage._money(budget),
+                "status": "draft",
+            },
+        )
         return (
-            "🧭 Đã nhận kế hoạch công việc kèm ngân sách và chuyển sang Reasoning Path để lập phương án chi tiết.",
-            {"plan": clean_slots},
+            f"🧭 Đã lưu kế hoạch “{title}” với ngân sách {format_currency(budget)}.",
+            {"plan": plan},
             ["Lưu kế hoạch", "Tạo ngân sách"],
         )
 
@@ -1124,8 +1670,6 @@ def classify_intent(request: ClassifyRequest, authorization: str | None = Header
     REASONING_INTENTS = {
         "finance.financial_report",
         "task.plan_schedule",
-        "cross.plan_expense_task",
-        "finance.budget_plan",
         "system.general_chat",
     }
     is_reasoning_intent = (intent in REASONING_INTENTS)
@@ -1213,7 +1757,11 @@ def chat(request: ChatRequest, authorization: str | None = Header(default=None))
 
     # If the session is actively waiting for clarification and confidence is borderline,
     # respect the pending intent
-    if session.waiting_for_slot and confidence < 0.60:
+    if (
+        session.waiting_for_slot
+        and len(normalized_text.split()) <= 5
+        and normalized_text not in {"hủy", "hủy bỏ", "bỏ qua", "thôi"}
+    ):
         active_intent = session.current_intent or detected_intent
     else:
         active_intent = detected_intent
@@ -1222,8 +1770,6 @@ def chat(request: ChatRequest, authorization: str | None = Header(default=None))
     REASONING_INTENTS = {
         "finance.financial_report",
         "task.plan_schedule",
-        "cross.plan_expense_task",
-        "finance.budget_plan",
         "system.general_chat",
     }
     is_reasoning_intent = (active_intent in REASONING_INTENTS)
@@ -1236,8 +1782,40 @@ def chat(request: ChatRequest, authorization: str | None = Header(default=None))
 
     # 2. Extract raw slots from user input
     extracted_slots = parse_slots_from_text(normalized_text, active_intent)
-    if "note" in extracted_slots:
-        extracted_slots["note"] = request.text
+    if session.waiting_for_slot:
+        missing_slot = session.waiting_for_slot
+        parsed_amount = extracted_slots.get("amount")
+        if missing_slot in {"amount", "limit_amount", "target_amount", "principal"} and parsed_amount is not None:
+            extracted_slots[missing_slot] = parsed_amount
+        elif missing_slot == "duration_minutes":
+            duration_match = re.search(r"(\d+(?:[.,]\d+)?)\s*(tiếng|giờ|phút)", normalized_text)
+            if duration_match:
+                duration = Decimal(duration_match.group(1).replace(",", "."))
+                extracted_slots[missing_slot] = int(
+                    duration * (60 if duration_match.group(2) in {"tiếng", "giờ"} else 1)
+                )
+        elif missing_slot == "threshold_percent":
+            threshold_match = re.search(r"(\d{1,3})\s*(?:phần trăm|%)", normalized_text)
+            if threshold_match:
+                extracted_slots[missing_slot] = int(threshold_match.group(1))
+        elif missing_slot == "debt_type":
+            if any(phrase in normalized_text for phrase in ("người đó nợ tôi", "họ nợ tôi", "nợ tôi")):
+                extracted_slots[missing_slot] = "lend"
+            elif any(phrase in normalized_text for phrase in ("tôi nợ", "mình nợ", "tôi vay", "mình vay")):
+                extracted_slots[missing_slot] = "borrow"
+        elif missing_slot not in extracted_slots and missing_slot != "update_fields":
+            answer = request.text.strip()
+            aliases = {
+                "transaction_name": ("transaction_query", "keyword", "description", "note", "title"),
+                "budget_name": ("category", "name"),
+                "goal_name": ("goal_name", "title", "name"),
+                "parent_title": ("title", "parent_title"),
+                "steps": ("steps_text",),
+                "memory": ("memory",),
+            }
+            extracted_slots[missing_slot] = answer
+            for alias in aliases.get(missing_slot, ()):
+                extracted_slots[alias] = answer
     if request.slots:
         extracted_slots.update(request.slots)
 
@@ -1330,8 +1908,6 @@ def chat(request: ChatRequest, authorization: str | None = Header(default=None))
         )
 
     hitl_intents = {
-        "finance.loan_installment_plan",
-        "finance.loan.calculate",
         "finance.savings_goal",
         "finance.transfer",
     }
@@ -1382,10 +1958,6 @@ def chat(request: ChatRequest, authorization: str | None = Header(default=None))
                 user_id,
             )
 
-        if active_intent == "finance.budget_plan":
-            storage.add_record("budgets", user_id, {**serializable_slots, "status": "pending_confirmation"})
-        elif active_intent == "cross.plan_expense_task":
-            storage.add_record("plans", user_id, {**serializable_slots, "status": "draft"})
         summary = storage.summary(user_id)
         pending_tasks = storage.list_tasks(user_id, status="pending")
         debts = storage.list_records("debts", user_id)
@@ -1401,14 +1973,7 @@ def chat(request: ChatRequest, authorization: str | None = Header(default=None))
         }
 
         custom_system_prompt = None
-        if active_intent == "cross.plan_expense_task":
-            custom_system_prompt = (
-                "Lập gợi ý công việc cho kế hoạch người dùng. Chỉ nêu ngân sách hoặc số liệu do backend cung cấp; "
-                "không ước tính chi phí, tự cộng trừ, tạo task hay ghi dữ liệu. Nếu thiếu số liệu, hỏi người dùng."
-            )
-            reasoning_chips = ["Lưu kế hoạch", "Tạo ngân sách", "Thêm việc cần chuẩn bị"]
-        else:
-            reasoning_chips = ["Xem báo cáo chi tiết", "Lập kế hoạch hành động", "Đặt mục tiêu tài chính"]
+        reasoning_chips = ["Xem báo cáo chi tiết", "Lập kế hoạch hành động", "Đặt mục tiêu tài chính"]
 
         llm_reply = ollama_client.generate_reasoning_response(
             prompt=request.text,
@@ -1441,6 +2006,16 @@ def chat(request: ChatRequest, authorization: str | None = Header(default=None))
 
     # Status is READY -> Execute deterministic action
     reply_msg, reply_data, action_chips = execute_fast_path_action(action_res.intent, action_res.slots, user_id)
+    if reply_data and reply_data.get("needs_clarification") is True:
+        missing_slot = str(reply_data.get("missing_slot", ""))
+        if missing_slot:
+            state.session_manager.save_pending_intent(
+                request.session_id,
+                user_id,
+                action_res.intent,
+                action_res.slots,
+                missing_slot,
+            )
 
     return _record_chat_response(
         ChatResponse(
@@ -1448,13 +2023,22 @@ def chat(request: ChatRequest, authorization: str | None = Header(default=None))
             intent=action_res.intent,
             confidence=round(confidence, 4),
             route=route,
-            status="FAILED" if reply_data and reply_data.get("implemented") is False else "READY",
+            status=(
+                "NEED_CLARIFICATION"
+                if reply_data and reply_data.get("needs_clarification") is True
+                else "BLOCKED"
+                if reply_data and reply_data.get("requires_confirmation") is True
+                else "FAILED"
+                if reply_data and reply_data.get("implemented") is False
+                else "READY"
+            ),
             message=reply_msg,
             reply=reply_msg,
             quick_replies=action_chips,
             slots=serializable_slots,
             data=reply_data,
-            requires_hitl=action_res.requires_hitl,
+            requires_hitl=action_res.requires_hitl
+            or bool(reply_data and reply_data.get("requires_confirmation") is True),
             latency_ms=latency_ms,
         ),
         request.session_id,

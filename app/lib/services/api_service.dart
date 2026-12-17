@@ -382,6 +382,7 @@ class ApiService {
     String priority = 'medium',
     String category = 'Chung',
     bool isImportant = false,
+    Map<String, dynamic> extraValues = const {},
   }) async {
     final response = await _client.post(
       _uri('/api/v1/tasks'),
@@ -393,6 +394,7 @@ class ApiService {
         'priority': priority,
         'category': category,
         'is_important': isImportant,
+        ...extraValues,
       }),
     );
     if (response.statusCode != 201) throw _apiError('create task', response);
@@ -506,6 +508,62 @@ class ApiService {
     );
     if (response.statusCode != 201) throw _apiError('create debt', response);
     return jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
+  }
+
+  Future<List<dynamic>> listDomainRecords(String collection) async {
+    final response = await _client.get(
+      _uri('/api/v1/records/$collection'),
+      headers: _headers,
+    );
+    if (response.statusCode != 200) {
+      throw _apiError('load $collection', response);
+    }
+    return (_decodeObject(response)['records'] as List<dynamic>?) ?? [];
+  }
+
+  Future<Map<String, dynamic>> createDomainRecord(
+    String collection,
+    Map<String, dynamic> values,
+  ) async {
+    final response = await _client.post(
+      _uri('/api/v1/records/$collection'),
+      headers: _headers,
+      body: jsonEncode({'values': values}),
+    );
+    if (response.statusCode != 201) {
+      throw _apiError('create $collection record', response);
+    }
+    return _decodeObject(response);
+  }
+
+  Future<Map<String, dynamic>> updateDomainRecord(
+    String collection,
+    String id,
+    Map<String, dynamic> values,
+  ) async {
+    final response = await _client.patch(
+      _uri('/api/v1/records/$collection/$id'),
+      headers: _headers,
+      body: jsonEncode({'values': values}),
+    );
+    if (response.statusCode != 200) {
+      throw _apiError('update $collection record', response);
+    }
+    return _decodeObject(response);
+  }
+
+  Future<Map<String, dynamic>> deleteDomainRecord(
+    String collection,
+    String id,
+  ) async {
+    final response = await _client.delete(
+      _uri('/api/v1/records/$collection/$id'),
+      headers: _headers,
+    );
+    if (response.statusCode != 200) {
+      throw _apiError('delete $collection record', response);
+    }
+    return _decodeObject(response);
   }
 
   // ------------------ HITL APPROVAL ------------------

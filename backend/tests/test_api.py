@@ -111,17 +111,243 @@ def test_expanded_read_only_chat_and_unavailable_external_action(client):
     assert storage.list_records("budgets", "default_user") == []
 
 
-def test_100_intent_runtime_does_not_claim_unimplemented_edits(client):
-    edit = client.post("/api/v1/chat", json={"text": "Sửa số tiền giao dịch vừa ghi", "session_id": "edit-transaction"})
+def test_100_intent_updates_the_latest_transaction(client):
+    storage.add_transaction(
+        "default_user",
+        amount="35000",
+        transaction_type="expense",
+        description="Ăn sáng",
+        category="Ăn uống",
+    )
+    edit = client.post(
+        "/api/v1/chat",
+        json={
+            "text": "Sửa giao dịch vừa rồi thành 40 nghìn",
+            "session_id": "edit-transaction",
+        },
+    )
     assert edit.status_code == 200
     assert edit.json()["intent"] == "finance.update_transaction"
-    assert edit.json()["status"] == "FAILED"
-    assert storage.list_transactions("default_user") == []
+    assert edit.json()["status"] == "READY"
+    assert storage.list_transactions("default_user")[0]["amount"] == "40000"
 
     reminders = client.post("/api/v1/chat", json={"text": "Tôi có những nhắc nhở nào", "session_id": "list-reminders"})
     assert reminders.status_code == 200
     assert reminders.json()["intent"] == "task.list_reminders"
     assert reminders.json()["data"]["reminders"] == []
+
+
+def test_handler_clarification_is_persisted_across_chat_turns(client):
+    for description in ("Ăn sáng", "Cà phê"):
+        storage.add_transaction(
+            "default_user",
+            amount="25000",
+            transaction_type="expense",
+            description=description,
+            category="Ăn uống",
+        )
+
+    clarification = client.post(
+        "/api/v1/chat",
+        json={"text": "Bỏ giao dịch không đúng này", "session_id": "delete-clarification"},
+    )
+    assert clarification.json()["status"] == "NEED_CLARIFICATION"
+
+    proposal = client.post(
+        "/api/v1/chat",
+        json={"text": "Cà phê", "session_id": "delete-clarification"},
+    )
+    assert proposal.json()["intent"] == "finance.delete_transaction"
+    assert proposal.json()["status"] == "BLOCKED", (
+        proposal.json()["message"],
+        proposal.json()["slots"],
+    )
+    assert proposal.json()["data"]["hitl_payload"]["transaction_id"]
+
+
+def test_loan_plan_answers_and_persists_without_apply_confirmation(client):
+    response = client.post(
+        "/api/v1/chat",
+        json={
+            "text": "Vay mua xe 30 triệu, 6 tháng, lãi 12% năm, tính giúp mình",
+            "session_id": "loan-plan",
+        },
+    )
+
+    assert response.status_code == 200
+    data = response.json()
+    assert data["intent"] == "finance.loan_installment_plan"
+    assert data["status"] == "READY"
+    assert data["requires_hitl"] is False
+    assert data["data"]["loan_plan"]["monthly_payment"] > 0
+    assert storage.list_records("plans", "default_user")[0]["kind"] == "loan_installment"
+
+
+def test_budget_plan_and_update_persist_one_active_budget(client):
+    create = client.post(
+        "/api/v1/chat",
+        json={
+            "text": "Lập kế hoạch ngân sách giải trí 15 củ",
+            "session_id": "budget-create",
+        },
+    )
+    assert create.json()["intent"] == "finance.budget_plan"
+    assert create.json()["status"] == "READY"
+    assert create.json()["route"] == "FAST_PATH"
+
+    update = client.post(
+        "/api/v1/chat",
+        json={
+            "text": "Tăng ngân sách giải trí lên 20 triệu",
+            "session_id": "budget-update",
+        },
+    )
+    budgets = storage.list_records("budgets", "default_user")
+    assert update.json()["intent"] == "finance.update_budget"
+    assert update.json()["status"] == "READY"
+    assert len(budgets) == 1
+    assert budgets[0]["limit_amount"] == "20000000"
+
+
+def test_expense_entry_stores_a_clean_description(client):
+    response = client.post(
+        "/api/v1/chat",
+        json={
+            "text": "Ghi giùm: Chi 35 nghìn thuốc tây đau đầu giùm với",
+            "session_id": "expense-clean-description",
+        },
+    )
+
+    transaction = storage.list_transactions("default_user")[-1]
+    assert response.json()["intent"] == "finance.add_expense"
+    assert transaction["description"] == "thuốc tây đau đầu"
+    assert "thuốc tây đau đầu" in response.json()["reply"]
+
+
+def test_categorize_latest_transaction_updates_and_reports_category(client):
+    transaction = storage.add_transaction(
+        "default_user",
+        amount=50000,
+        transaction_type="expense",
+        description="Trà sữa",
+        category="Ăn uống",
+    )
+
+    response = client.post(
+        "/api/v1/chat",
+        json={"text": "Cho khoản vừa ghi vào tiền ăn", "session_id": "categorize-latest"},
+    )
+
+    updated = storage.get_transaction("default_user", transaction["id"])
+    assert response.json()["intent"] == "finance.categorize_transaction"
+    assert response.json()["status"] == "READY"
+    assert updated["category"] == "Ăn uống"
+    assert "Ăn uống" in response.json()["reply"]
+
+
+def test_savings_projection_uses_persisted_goal_values(client):
+    storage.add_record(
+        "savings_goals",
+        "default_user",
+        {
+            "title": "Quỹ khẩn cấp",
+            "target_amount": "5000000",
+            "current_amount": "1000000",
+            "monthly_contribution": "500000",
+        },
+    )
+
+    response = client.post(
+        "/api/v1/chat",
+        json={"text": "Dự báo quỹ dự phòng sau một năm là bao nhiêu", "session_id": "savings-projection"},
+    )
+
+    assert response.json()["intent"] == "finance.savings_projection"
+    assert response.json()["status"] == "READY"
+    assert "8 tháng" in response.json()["reply"]
+
+
+def test_task_request_persists_event_fields(client):
+    response = client.post(
+        "/api/v1/tasks",
+        json={
+            "title": "Cà phê với Tuấn",
+            "is_event": True,
+            "start_time": "2026-04-04T14:00:00",
+            "location": "Quán gần văn phòng",
+        },
+    )
+
+    assert response.status_code == 201
+    event = response.json()["task"]
+    assert event["is_event"] is True
+    assert event["start_time"] == "2026-04-04T14:00:00"
+    assert event["location"] == "Quán gần văn phòng"
+
+
+def test_assigning_new_task_creates_it_for_assignee(client):
+    response = client.post(
+        "/api/v1/chat",
+        json={"text": "Phân việc làm slide cho Huy", "session_id": "assign-new-task"},
+    )
+
+    assert response.json()["intent"] == "task.assign"
+    assert response.json()["status"] == "READY"
+    assert response.json()["data"]["task"]["title"] == "làm slide"
+    assert response.json()["data"]["task"]["assignee"] == "Huy"
+
+
+def test_debt_repayment_reduces_balance_and_records_receipt(client):
+    debt = storage.add_record(
+        "debts",
+        "default_user",
+        {"person": "Nam", "debt_type": "lend", "amount": "75000", "status": "open"},
+    )
+
+    response = client.post(
+        "/api/v1/chat",
+        json={
+            "text": "Thằng Nam gửi lại 25k tiền mượn",
+            "session_id": "debt-repayment",
+        },
+    )
+
+    assert response.json()["intent"] == "finance.debt_repay"
+    assert response.json()["status"] == "READY"
+    assert response.json()["data"]["debt"]["id"] == debt["id"]
+    assert response.json()["data"]["debt"]["amount"] == "50000"
+    assert storage.list_records("debt_repayments", "default_user")[0]["amount"] == "25000"
+
+
+def test_transaction_delete_hitl_confirmation_executes_once(client):
+    transaction = storage.add_transaction(
+        "default_user",
+        amount="25000",
+        transaction_type="expense",
+        description="Cà phê",
+    )
+    response = client.post(
+        "/api/v1/chat",
+        json={
+            "text": "Bỏ giao dịch không đúng này",
+            "session_id": "delete-confirmation",
+            "slots": {"transaction_id": transaction["id"]},
+        },
+    )
+    data = response.json()
+    assert data["status"] == "BLOCKED"
+    assert data["data"]["hitl_action"] == "transaction_delete"
+
+    payload = {
+        "idempotency_key": "delete-transaction-approval",
+        "action": data["data"]["hitl_action"],
+        "payload": data["data"]["hitl_payload"],
+    }
+    first = client.post("/api/v1/hitl/approve", json=payload)
+    retry = client.post("/api/v1/hitl/approve", json=payload)
+
+    assert first.status_code == retry.status_code == 200
+    assert storage.list_transactions("default_user") == []
 
 
 def test_invalid_expense_is_not_persisted(client):
@@ -272,32 +498,23 @@ def test_chat_task_query_deadline(client):
     assert data["data"]["count"] == 0
 
 
-def test_chat_cross_plan_expense_task(client):
-    """Test cross.plan_expense_task routes to REASONING_PATH and returns action chips."""
+def test_chat_cross_plan_expense_task_persists_a_draft(client):
     res = client.post("/api/v1/chat", json={"text": "tính đi đà lạt 3 ngày dự chi khoảng 3 triệu"})
     assert res.status_code == 200
     data = res.json()
     assert data["intent"] == "cross.plan_expense_task"
-    assert data["route"] == "REASONING_PATH"
+    assert data["route"] == "FAST_PATH"
     assert data["status"] == "READY"
-    assert len(data["message"]) > 50
+    assert "3.000.000₫" in data["message"]
+    assert storage.list_records("plans", "default_user")[0]["budget"] == "3000000"
     assert "Lưu kế hoạch" in data["quick_replies"]
-    assert "Tạo ngân sách" in data["quick_replies"]
 
 
-def test_chat_voice_mode_uses_concise_ollama_response(client, monkeypatch):
-    observed = {}
+def test_cross_plan_voice_request_uses_deterministic_response(client, monkeypatch):
+    def unexpected_reasoning_call(**kwargs):
+        raise AssertionError("Cross-domain plans must use the deterministic handler.")
 
-    def generate_voice_reply(**kwargs):
-        observed.update(kwargs)
-        return "Kế hoạch đã sẵn sàng."
-
-    monkeypatch.setattr(
-        main.ollama_client,
-        "generate_reasoning_response",
-        generate_voice_reply,
-    )
-
+    monkeypatch.setattr(main.ollama_client, "generate_reasoning_response", unexpected_reasoning_call)
     response = client.post(
         "/api/v1/chat",
         json={
@@ -307,9 +524,8 @@ def test_chat_voice_mode_uses_concise_ollama_response(client, monkeypatch):
     )
 
     assert response.status_code == 200
-    assert response.json()["message"] == "Kế hoạch đã sẵn sàng."
-    assert observed["voice_mode"] is True
-    assert observed["context"]["intent"] == "cross.plan_expense_task"
+    assert response.json()["intent"] == "cross.plan_expense_task"
+    assert "3.000.000₫" in response.json()["message"]
 
 
 def test_chat_rejects_unknown_response_mode(client):

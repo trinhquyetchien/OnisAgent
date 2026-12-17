@@ -17,6 +17,7 @@ Tài liệu này mô tả mã nguồn trong repository tại thời điểm cậ
 | [Đánh giá AI](ai-evaluation.md) | 43 câu thử intent/chat, sáu phản hồi Qwen và ưu tiên sửa |
 | [Huấn luyện Kev mở rộng](kev-training-expansion.md) | 26 intent mới, dữ liệu train, số đo và giới hạn |
 | [Huấn luyện Kev 100 intent](kev-training-100.md) | 41 nhãn bổ sung, đối chiếu danh sách tham khảo và kết quả train |
+| [Danh mục intent hiện tại](backend/intent-catalog-current.md) | Đủ 100 nhãn checkpoint và trạng thái xử lý runtime |
 
 ## Tài liệu tham khảo chi tiết
 

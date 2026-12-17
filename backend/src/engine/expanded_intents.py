@@ -34,6 +34,22 @@ def _date(value: Any) -> datetime | None:
         return None
 
 
+def _task_lines(tasks: list[dict[str, Any]], limit: int = 5) -> str:
+    lines = []
+    for task in tasks[:limit]:
+        due = task.get("deadline") or task.get("due_date")
+        lines.append(f"{task.get('title', 'Công việc')}" + (f" (hạn {due})" if due else ""))
+    return "; ".join(lines) if lines else "không có mục phù hợp"
+
+
+def _transaction_lines(transactions: list[dict[str, Any]], limit: int = 5) -> str:
+    lines = [
+        f"{row.get('description', 'Giao dịch')}: {format_currency(Decimal(row['amount']))}"
+        for row in transactions[:limit]
+    ]
+    return "; ".join(lines) if lines else "không có giao dịch phù hợp"
+
+
 def execute_expanded_intent(
     intent: str, slots: dict[str, Any], user_id: str, storage: DomainStorage
 ) -> tuple[str, dict[str, Any] | None, list[str]]:
@@ -60,28 +76,82 @@ def execute_expanded_intent(
             selected = income if intent == "finance.query_income" else expenses
             total = sum((Decimal(row["amount"]) for row in selected), Decimal(0))
             label = "thu nhập" if selected is income else "chi tiêu"
-            return f"Tổng {label} đã ghi: {format_currency(total)} ({len(selected)} giao dịch).", {"total": str(total), "transactions": selected}, []
+            return f"Tổng {label} đã ghi: {format_currency(total)} ({len(selected)} giao dịch). {_transaction_lines(selected)}.", {"total": str(total), "transactions": selected}, []
         if intent == "finance.top_expenses":
             selected = sorted(expenses, key=lambda row: Decimal(row["amount"]), reverse=True)[:5]
-            return f"Có {len(selected)} khoản chi lớn nhất trong dữ liệu đã ghi.", {"transactions": selected}, []
+            return f"Các khoản chi lớn nhất: {_transaction_lines(selected)}.", {"transactions": selected}, []
         if intent == "finance.query_category_total":
             category = str(slots.get("category", "")).strip()
             if not category:
-                return "Bạn muốn xem tổng chi của danh mục nào?", None, []
+                return "Bạn muốn xem tổng chi của danh mục nào?", {"needs_clarification": True, "missing_slot": "category"}, []
             selected = [row for row in expenses if category.casefold() in row["category"].casefold()]
             total = sum((Decimal(row["amount"]) for row in selected), Decimal(0))
-            return f"Tổng chi cho {category}: {format_currency(total)}.", {"category": category, "total": str(total), "transactions": selected}, []
+            return f"Tổng chi cho {category}: {format_currency(total)}. {_transaction_lines(selected)}.", {"category": category, "total": str(total), "transactions": selected}, []
         if intent == "finance.affordability_check":
             amount = slots.get("amount")
             if amount is None:
-                return "Bạn định chi bao nhiêu?", None, []
+                return "Bạn định chi bao nhiêu?", {"needs_clarification": True, "missing_slot": "amount"}, []
             balance = storage.summary(user_id)["balance"]
             enough = balance >= Decimal(str(amount))
             return ("Số dư đã ghi đủ cho khoản chi này." if enough else "Số dư đã ghi chưa đủ cho khoản chi này."), {"recorded_balance": str(balance), "requested_amount": str(amount), "affordable": enough}, []
         if intent == "finance.savings_projection":
-            return "Để dự tính tiết kiệm, hãy cho biết số tiền mục tiêu, số tiền đã có và mức góp mỗi tháng.", None, []
+            goals = storage.list_records("savings_goals", user_id)
+            if not goals:
+                return "Bạn chưa lưu mục tiêu tiết kiệm nào để dự báo.", {"goals": []}, []
+            projections = []
+            for goal in goals:
+                target = Decimal(str(goal.get("target_amount", "0")))
+                current = Decimal(str(goal.get("current_amount", "0")))
+                monthly = Decimal(str(goal.get("monthly_contribution", "0")))
+                remaining = max(target - current, Decimal(0))
+                months = (
+                    int((remaining / monthly).to_integral_value(rounding="ROUND_CEILING"))
+                    if monthly > 0 else None
+                )
+                projections.append({
+                    "goal": goal,
+                    "remaining_amount": str(remaining),
+                    "months_remaining": months,
+                })
+            first = projections[0]
+            remaining = Decimal(first["remaining_amount"])
+            if first["months_remaining"] is None:
+                reply = (
+                    f"Mục tiêu “{first['goal'].get('title', first['goal'].get('goal_name', 'tiết kiệm'))}” "
+                    f"còn thiếu {format_currency(remaining)}. Chưa có mức góp hàng tháng để ước tính thời gian."
+                )
+            else:
+                reply = (
+                    f"Mục tiêu “{first['goal'].get('title', first['goal'].get('goal_name', 'tiết kiệm'))}” "
+                    f"còn thiếu {format_currency(remaining)}, dự kiến đạt sau khoảng {first['months_remaining']} tháng."
+                )
+            return reply, {"projections": projections}, []
         if intent == "finance.compare_periods":
-            return "Bạn muốn so sánh hai khoảng thời gian nào?", None, []
+            now = datetime.now(timezone.utc)
+            current_start = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+            previous_start = (current_start - timedelta(days=1)).replace(day=1)
+            def totals(start: datetime, end: datetime) -> dict[str, Decimal]:
+                selected = [
+                    row for row in transactions
+                    if (created := _date(row.get("created_at"))) is not None
+                    and start <= created < end
+                ]
+                return {
+                    kind: sum((Decimal(row["amount"]) for row in selected if row["type"] == kind), Decimal(0))
+                    for kind in ("income", "expense")
+                }
+            current = totals(current_start, now + timedelta(microseconds=1))
+            previous = totals(previous_start, current_start)
+            data = {
+                "current_period": {"start": current_start.isoformat(), **{key: str(value) for key, value in current.items()}},
+                "previous_period": {"start": previous_start.isoformat(), **{key: str(value) for key, value in previous.items()}},
+            }
+            return (
+                f"Tháng này: thu {format_currency(current['income'])}, chi {format_currency(current['expense'])}; "
+                f"tháng trước: thu {format_currency(previous['income'])}, chi {format_currency(previous['expense'])}.",
+                data,
+                [],
+            )
         collection = {
             "finance.query_budget": "budgets",
             "finance.query_savings_progress": "savings_goals",
@@ -90,7 +160,33 @@ def execute_expanded_intent(
         records = storage.list_records(collection, user_id) if collection else []
         if intent == "finance.query_recurring_bills":
             records = [record for record in records if record.get("recurrence") or record.get("bill_name")]
-        return f"Có {len(records)} mục đã lưu.", {"records": records}, []
+        if intent == "finance.query_savings_progress":
+            progress = []
+            for record in records:
+                target = Decimal(str(record.get("target_amount", "0")))
+                current = Decimal(str(record.get("current_amount", "0")))
+                progress.append({
+                    "goal": record,
+                    "remaining_amount": str(max(target - current, Decimal(0))),
+                    "progress_percent": float(current / target * 100) if target > 0 else 0,
+                })
+            summary = "; ".join(
+                f"{item['goal'].get('title', item['goal'].get('goal_name', 'Mục tiêu'))}: "
+                f"{item['progress_percent']:.0f}% (còn {format_currency(Decimal(item['remaining_amount']))})"
+                for item in progress[:5]
+            ) or "chưa có mục tiêu tiết kiệm"
+            return f"Tiến độ {len(progress)} mục tiêu: {summary}.", {"records": records, "progress": progress}, []
+        if intent == "finance.query_budget":
+            summary = "; ".join(
+                f"{record.get('category', record.get('title', 'Ngân sách'))}: "
+                f"{format_currency(Decimal(str(record.get('limit_amount', record.get('amount', 0)))))}"
+                for record in records[:5]
+            ) or "chưa có ngân sách nào được lưu"
+            return f"Ngân sách đã lưu ({len(records)}): {summary}.", {"records": records}, []
+        summary = "; ".join(
+            str(record.get("bill_name", record.get("title", "Nhắc nhở"))) for record in records[:5]
+        ) or "chưa có hóa đơn định kỳ"
+        return f"Hóa đơn định kỳ đã lưu ({len(records)}): {summary}.", {"records": records}, []
 
     tasks = storage.list_tasks(user_id, status="all")
     pending = [task for task in tasks if task["status"] == "pending"]
@@ -101,23 +197,31 @@ def execute_expanded_intent(
             due = _date(task.get("deadline") or task.get("due_date"))
             if due and ((due < now) if intent == "task.query_overdue" else (now <= due <= now + timedelta(days=7))):
                 selected.append(task)
-        return f"Có {len(selected)} công việc {'quá hạn' if intent == 'task.query_overdue' else 'sắp đến hạn trong 7 ngày'}.", {"tasks": selected}, []
+        return f"Có {len(selected)} công việc {'quá hạn' if intent == 'task.query_overdue' else 'sắp đến hạn trong 7 ngày'}: {_task_lines(selected)}.", {"tasks": selected}, []
     if intent == "task.query_priority":
         selected = [task for task in pending if str(task.get("priority", "")).casefold() in {"high", "urgent", "cao", "khẩn cấp"}]
-        return f"Có {len(selected)} công việc ưu tiên cao.", {"tasks": selected}, []
+        return f"Có {len(selected)} công việc ưu tiên cao: {_task_lines(selected)}.", {"tasks": selected}, []
     if intent == "task.query_recurring":
         selected = [task for task in tasks if task.get("recurrence")]
-        return f"Có {len(selected)} công việc lặp lại.", {"tasks": selected}, []
+        return f"Có {len(selected)} công việc lặp lại: {_task_lines(selected)}.", {"tasks": selected}, []
     if intent == "task.query_project":
         project = str(slots.get("project", "")).strip()
         if not project:
-            return "Bạn muốn xem công việc của dự án nào?", None, []
+            projects = sorted({
+                str(task["project"]).strip()
+                for task in tasks
+                if task.get("project") and str(task["project"]).strip()
+            })
+            if not projects:
+                return "Chưa có dự án nào được gắn với công việc đã lưu.", {"projects": [], "tasks": []}, []
+            selected = [task for task in tasks if task.get("project")]
+            return f"Có {len(projects)} dự án: {', '.join(projects[:5])}.", {"projects": projects, "tasks": selected}, []
         selected = [task for task in tasks if project.casefold() in str(task.get("project", "")).casefold()]
-        return f"Dự án {project} có {len(selected)} công việc.", {"project": project, "tasks": selected}, []
+        return f"Dự án {project} có {len(selected)} công việc: {_task_lines(selected)}.", {"project": project, "tasks": selected}, []
     if intent == "task.summary":
         completed = sum(task["status"] == "completed" for task in tasks)
         return f"Bạn có {len(tasks)} công việc: {completed} đã xong, {len(pending)} đang chờ.", {"total": len(tasks), "completed": completed, "pending": len(pending)}, []
     if intent == "task.prioritize":
         ordered = sorted(pending, key=lambda task: (str(task.get("priority", "")).casefold() not in {"high", "urgent", "cao", "khẩn cấp"}, _date(task.get("deadline") or task.get("due_date")) or datetime.max.replace(tzinfo=timezone.utc)))
-        return f"Gợi ý thứ tự xử lý {len(ordered)} công việc theo mức ưu tiên đã lưu và hạn chót.", {"tasks": ordered}, []
+        return f"Gợi ý thứ tự xử lý: {_task_lines(ordered)}.", {"tasks": ordered}, []
     return "Chưa có ước lượng thời lượng cho các công việc đã lưu để tính tổng khối lượng.", None, []

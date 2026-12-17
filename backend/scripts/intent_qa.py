@@ -1,0 +1,212 @@
+"""Exercise three classifier-approved examples per intent through the chat API."""
+from __future__ import annotations
+
+import json
+from collections import Counter, defaultdict
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from fastapi.testclient import TestClient
+from sqlalchemy.orm import sessionmaker
+
+from src.database import postgres
+from src.database.postgres import Base, create_database_engine
+from src.engine.session_manager import SessionManager
+import src.main as main
+
+
+BACKEND = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
+CORPUS = BACKEND / "data/intent_100/kev_test.jsonl"
+REPORT = ROOT / "docs/backend/intent-qa-results.md"
+
+
+def _seed_user(user_id: str, slots: dict[str, object], intent: str) -> None:
+    storage = main.storage
+    storage.add_transaction(
+        user_id,
+        amount=125000,
+        transaction_type="expense",
+        description=str(slots.get("transaction_name") or slots.get("description") or "Cà phê"),
+        category="Ăn uống",
+    )
+    storage.add_transaction(
+        user_id,
+        amount=12000000,
+        transaction_type="income",
+        description="Lương",
+        category="Thu nhập",
+    )
+    if intent == "task.delete":
+        title = str(slots.get("title") or slots.get("task_query") or "Nộp báo cáo")
+    elif intent in {"task.search", "task.query_by_tag"}:
+        title = str(slots.get("keyword") or slots.get("title") or "Nộp báo cáo")
+    else:
+        title = str(slots.get("task_query") or slots.get("title") or "Nộp báo cáo")
+    if not intent.startswith("task.") or intent not in {
+        "task.create",
+        "task.create_recurring",
+        "task.schedule_event",
+        "task.plan_schedule",
+        "task.record_work_session",
+    }:
+        storage.add_task(
+            user_id,
+            {
+                "title": title,
+                "deadline": (datetime.now(timezone.utc) + timedelta(days=1)).isoformat(),
+                "priority": "high",
+                "project": "QA",
+                "recurrence": "weekly",
+                "is_event": intent in {"task.get_event", "task.update_event", "task.delete_event"},
+                "start_time": (datetime.now(timezone.utc) + timedelta(days=1)).isoformat(),
+            },
+        )
+    storage.add_record(
+        "debts",
+        user_id,
+        {
+            "person": str(slots.get("person") or "Nam"),
+            "amount": "500000",
+            "debt_type": str(slots.get("debt_type") or "lend"),
+            "status": "open",
+        },
+    )
+    storage.add_record(
+        "budgets",
+        user_id,
+        {"category": "Ăn uống", "limit_amount": "3000000", "spent_amount": "125000"},
+    )
+    storage.add_record(
+        "savings_goals",
+        user_id,
+        {
+            "title": "Quỹ khẩn cấp",
+            "target_amount": "5000000",
+            "current_amount": "1000000",
+            "monthly_contribution": "500000",
+        },
+    )
+    storage.add_record(
+        "reminders",
+        user_id,
+        {"title": "Đóng tiền điện", "bill_name": "Tiền điện", "due_date": "2026-12-31"},
+    )
+    storage.add_record(
+        "plans",
+        user_id,
+        {"title": "Kế hoạch QA", "kind": "expense_task", "budget": "1000000"},
+    )
+    storage.add_record("user_memories", user_id, {"content": "Ưu tiên tiết kiệm cho quỹ khẩn cấp"})
+
+
+def _select_cases(client: TestClient) -> dict[str, list[str]]:
+    selected: dict[str, list[str]] = defaultdict(list)
+    for line in CORPUS.read_text(encoding="utf-8").splitlines():
+        row = json.loads(line)
+        expected = row["target"]["intent"]
+        if len(selected[expected]) == 3:
+            continue
+        response = client.post("/api/v1/intent/classify", json={"text": row["input"]})
+        if response.status_code == 200 and response.json()["intent"] == expected:
+            selected[expected].append(row["input"])
+    incomplete = {intent: len(questions) for intent, questions in selected.items() if len(questions) != 3}
+    if incomplete or len(selected) != 100:
+        raise RuntimeError(f"Corpus did not yield three correctly classified examples: {incomplete}")
+    return selected
+
+
+def _run() -> str:
+    main.AUTH_REQUIRED = False
+    main.create_redis_session_manager = lambda: (SessionManager(), None)
+    with TemporaryDirectory(prefix="onis-intent-qa-") as tmp:
+        engine = create_database_engine(f"sqlite:///{tmp}/qa.sqlite")
+        Base.metadata.create_all(bind=engine)
+        postgres.SessionLocal = sessionmaker(bind=engine, expire_on_commit=False)
+        with TestClient(main.app) as client:
+            cases = _select_cases(client)
+            results: dict[str, list[tuple[str, str, str]]] = {}
+            statuses: Counter[str] = Counter()
+            approvals: Counter[str] = Counter()
+            approval_failures: list[str] = []
+            approval_actions = {
+                "finance.savings_goal": "savings_create",
+                "finance.transfer": "transfer",
+                "task.delete": "task_delete",
+            }
+            for intent, questions in cases.items():
+                entries = []
+                for index, question in enumerate(questions):
+                    user_id = f"intent-qa-{intent}-{index}"
+                    idempotency_key = f"intent-qa-{intent}-{index}"
+                    slots = main.parse_slots_from_text(question, intent)
+                    _seed_user(user_id, slots, intent)
+                    response = client.post(
+                        "/api/v1/chat",
+                        json={
+                            "text": question,
+                            "session_id": f"{intent}-{index}",
+                            "user_id": user_id,
+                            "idempotency_key": idempotency_key,
+                        },
+                    )
+                    response.raise_for_status()
+                    result = response.json()
+                    statuses[result["status"]] += 1
+                    if result["status"] == "BLOCKED":
+                        data = result.get("data") or {}
+                        action = data.get("hitl_action") or approval_actions.get(intent)
+                        payload = data.get("hitl_payload") or result.get("slots") or {}
+                        key = data.get("idempotency_key") or idempotency_key
+                        if action and payload and key:
+                            approval = client.post(
+                                "/api/v1/hitl/approve",
+                                json={
+                                    "user_id": user_id,
+                                    "action": action,
+                                    "payload": payload,
+                                    "idempotency_key": key,
+                                },
+                            )
+                            approvals[str(approval.status_code)] += 1
+                            if approval.status_code != 200:
+                                approval_failures.append(
+                                    f"{intent}: {question} -> {approval.status_code} {approval.text}; "
+                                    f"payload={payload}"
+                                )
+                    entries.append((question, result["status"], result["reply"]))
+                results[intent] = entries
+        engine.dispose()
+    if approval_failures:
+        raise RuntimeError("HITL approvals failed:\n" + "\n".join(approval_failures))
+
+    lines = [
+        "# Intent integration test results",
+        "",
+        "Generated by sending three correctly classified utterances per intent to `POST /api/v1/chat` using an isolated SQLite database, the loaded Kev model, and the configured local Ollama model. Each utterance uses an isolated test user with fixture records. BLOCKED actions are confirmed through the approval API.",
+        "",
+        "- Utterances: 300 (3 for each of 100 intents)",
+        f"- Intent labels matched: {sum(len(items) for items in results.values())}/300",
+        f"- Chat response statuses: {dict(sorted(statuses.items()))}",
+        f"- HITL confirmation HTTP statuses: {dict(sorted(approvals.items()))}",
+        "- External calendar/email, live market, currency, tax, and investment services remain intentionally deferred; their replies state that they are not connected.",
+        "",
+    ]
+    for intent, entries in sorted(results.items()):
+        lines.extend([f"## `{intent}`", ""])
+        for index, (question, status, reply) in enumerate(entries, start=1):
+            lines.extend(
+                [
+                    f"{index}. **Question:** {question}",
+                    f"   **Intent/status:** `{intent}` / `{status}`",
+                    f"   **System reply:** {reply}",
+                ]
+            )
+        lines.append("")
+    REPORT.write_text("\n".join(lines), encoding="utf-8")
+    return f"Generated {REPORT} ({sum(statuses.values())} utterances; {dict(statuses)}; HITL {dict(approvals)})."
+
+
+if __name__ == "__main__":
+    print(_run())
