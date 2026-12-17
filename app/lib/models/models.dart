@@ -112,6 +112,9 @@ class TaskItem {
   bool isCompleted;
   final String category;
   final bool isImportant;
+  final String? assignee;
+  final String? recurrence;
+  final String? parentId;
 
   TaskItem({
     required this.id,
@@ -122,6 +125,9 @@ class TaskItem {
     this.isCompleted = false,
     this.category = 'Chung',
     this.isImportant = false,
+    this.assignee,
+    this.recurrence,
+    this.parentId,
   });
 
   factory TaskItem.fromJson(Map<String, dynamic> json) {
@@ -149,6 +155,9 @@ class TaskItem {
       isCompleted: isDone,
       category: json['category']?.toString() ?? 'Chung',
       isImportant: json['is_important'] == true,
+      assignee: json['assignee']?.toString(),
+      recurrence: json['recurrence']?.toString(),
+      parentId: json['parent_id']?.toString(),
     );
   }
 
@@ -161,6 +170,9 @@ class TaskItem {
     'status': isCompleted ? 'completed' : 'pending',
     'category': category,
     'is_important': isImportant,
+    'assignee': assignee,
+    'recurrence': recurrence,
+    'parent_id': parentId,
   };
 
   // Eisenhower Matrix quadrants
@@ -211,7 +223,8 @@ class SavingsGoal {
     'deadline_date': deadlineDate.toIso8601String(),
   };
 
-  double get progress => (currentAmount / targetAmount).clamp(0.0, 1.0);
+  double get progress =>
+      targetAmount <= 0 ? 0 : (currentAmount / targetAmount).clamp(0.0, 1.0);
   bool get isCompleted => currentAmount >= targetAmount;
 }
 

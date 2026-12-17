@@ -21,6 +21,7 @@ from src.main import app, storage
 
 @pytest.fixture
 def client(tmp_path, monkeypatch):
+    monkeypatch.setattr(main, "MODEL_PATH", main._DEFAULT_MODEL)
     monkeypatch.setattr(main, "AUTH_REQUIRED", False)
     monkeypatch.setattr(main, "CONFIDENCE_THRESHOLD", 0.0)
     monkeypatch.setattr(
@@ -37,9 +38,19 @@ def client(tmp_path, monkeypatch):
     engine = create_database_engine(f"sqlite:///{tmp_path / 'health-test.db'}")
     Base.metadata.create_all(bind=engine)
     monkeypatch.setattr(postgres, "SessionLocal", postgres.sessionmaker(bind=engine))
+    monkeypatch.setattr(postgres, "init_db", lambda: None)
     with TestClient(app) as test_client:
         yield test_client
     engine.dispose()
+
+
+def test_expanded_checkpoint_can_be_loaded(monkeypatch):
+    if not main._EXPANDED_MODEL.exists():
+        pytest.skip("Expanded checkpoint is not present in this checkout")
+    monkeypatch.setattr(main, "MODEL_PATH", main._EXPANDED_MODEL)
+    model = main.load_kev_model()
+    assert len(model.classes_) == 111
+    assert "finance.delete_debt" in model.classes_
 
 
 def test_health_endpoints(client):
@@ -90,6 +101,30 @@ def test_classify_intent_endpoint(client):
     assert data["route"] == "FAST_PATH"
     assert data["latency_ms"] >= 0.0
     assert "amount" in data["raw_slots"]
+
+
+def test_new_lexical_intent_works_when_checkpoint_does_not_have_its_label(client, monkeypatch):
+    class LegacyModel:
+        classes_ = [f"legacy.intent.{index}" for index in range(100)]
+
+        def predict_proba(self, texts):
+            return [[0.01] * len(self.classes_) for _ in texts]
+
+    monkeypatch.setattr(main.state, "kev_model", LegacyModel())
+    question = "Xóa khoản nợ của Nam khỏi sổ nợ"
+
+    classified = client.post("/api/v1/intent/classify", json={"text": question})
+    chat = client.post(
+        "/api/v1/chat",
+        json={"text": question, "session_id": "new-intent-with-legacy-model"},
+    )
+
+    assert classified.status_code == 200
+    assert classified.json()["intent"] == "finance.delete_debt"
+    assert classified.json()["confidence"] == 1.0
+    assert classified.json()["route"] == "FAST_PATH"
+    assert chat.status_code == 200
+    assert chat.json()["intent"] == "finance.delete_debt"
 
 
 def test_expanded_read_only_chat_and_unavailable_external_action(client):
@@ -596,6 +631,64 @@ def test_savings_goal_and_debt_api_routes(client):
     assert debt.status_code == 201
     assert debt.json()["debt"]["person"] == "An"
     assert len(client.get("/api/v1/debts").json()["debts"]) == 1
+
+
+def test_manual_savings_and_debt_actions_keep_balances_in_sync(client):
+    goal = client.post(
+        "/api/v1/savings-goals",
+        json={"values": {"title": "Quỹ dự phòng", "target_amount": "100000", "current_amount": "0"}},
+    ).json()["savings_goal"]
+    goal_id = goal["id"]
+    contribution = client.post(
+        f"/api/v1/savings-goals/{goal_id}/contributions",
+        json={"values": {"amount": "25000"}},
+    )
+    assert contribution.status_code == 201
+    assert contribution.json()["goal"]["current_amount"] == "25000"
+    assert len(client.get("/api/v1/records/savings_contributions").json()["records"]) == 1
+    excess_withdrawal = client.post(
+        f"/api/v1/savings-goals/{goal_id}/contributions",
+        json={"values": {"amount": "-30000"}},
+    )
+    assert excess_withdrawal.status_code == 409
+    assert client.get("/api/v1/savings-goals").json()["savings_goals"][0]["current_amount"] == "25000"
+
+    debt = client.post(
+        "/api/v1/debts",
+        json={"values": {"person": "An", "amount": "50000", "debt_type": "lend", "status": "open"}},
+    ).json()["debt"]
+    other_debt = client.post(
+        "/api/v1/debts",
+        json={"values": {"person": "An", "amount": "12000", "debt_type": "lend", "status": "open"}},
+    ).json()["debt"]
+    repayment = client.post(
+        f"/api/v1/debts/{debt['id']}/repayments",
+        json={"values": {"amount": "20000"}},
+    )
+    assert repayment.status_code == 201
+    assert repayment.json()["debt"]["amount"] == "30000"
+    assert client.get("/api/v1/debts").json()["debts"][1]["id"] == other_debt["id"]
+    assert client.get("/api/v1/debts").json()["debts"][1]["amount"] == "12000"
+    assert len(client.get("/api/v1/records/debt_repayments").json()["records"]) == 1
+    assert client.post(
+        f"/api/v1/debts/{debt['id']}/repayments",
+        json={"values": {"amount": "40000"}},
+    ).status_code == 409
+
+
+def test_manual_task_edit_keeps_completed_status(client):
+    created = client.post("/api/v1/tasks", json={"title": "Bản nháp"}).json()["task"]
+    task_id = created["id"]
+    assert client.patch(f"/api/v1/tasks/{task_id}", json={"status": "completed"}).status_code == 200
+    edited = client.patch(
+        f"/api/v1/tasks/{task_id}",
+        json={"title": "Đã sửa", "priority": "high", "location": "Phòng họp"},
+    )
+    assert edited.status_code == 200
+    assert edited.json()["task"]["title"] == "Đã sửa"
+    assert edited.json()["task"]["priority"] == "high"
+    assert edited.json()["task"]["location"] == "Phòng họp"
+    assert edited.json()["task"]["status"] == "completed"
 
 
 def test_hitl_delete_is_blocked_until_explicit_approval(client):

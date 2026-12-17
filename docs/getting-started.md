@@ -58,5 +58,5 @@ Android emulator dùng `http://10.0.2.2:8000`; điện thoại thật cần đ�
 - `GET /health` trả 503 khi PostgreSQL/schema chưa sẵn sàng; response báo `model_loaded` khi checkpoint Kev có sẵn.
 - Nếu khởi động lỗi Redis, kiểm tra `REDIS_URL` và tình trạng service `redis`.
 - Nếu email không đến, mở Mailpit ở cổng 8025 và kiểm tra cấu hình SMTP.
-- Nếu chat trả 503, kiểm tra file checkpoint tại `backend/models/checkpoints/kev/kev_intent_model.joblib`.
+- Nếu chat trả 503, kiểm tra `KEV_MODEL_PATH` hoặc checkpoint mặc định `backend/models/checkpoints/kev/kev_intent_model_query_delete_111_aug3.joblib` (dự phòng: `kev_intent_model.joblib`).
 - Nếu nhánh suy luận không trả lời, kiểm tra `docker compose exec ollama ollama list`; model mặc định là `qwen2.5:3b`.

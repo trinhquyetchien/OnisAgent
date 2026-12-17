@@ -38,8 +38,11 @@ class _TasksScreenState extends State<TasksScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Header & Add Task Button
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              Wrap(
+                spacing: 12,
+                runSpacing: 12,
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -112,26 +115,29 @@ class _TasksScreenState extends State<TasksScreen> {
                 _buildEisenhowerMatrixView(context, allTasks, dataService)
               else ...[
                 // Filter chips for List View
-                Row(
-                  children: [
-                    _buildFilterChip(
-                      context,
-                      'Tất cả (${allTasks.length})',
-                      'all',
-                    ),
-                    const SizedBox(width: 8),
-                    _buildFilterChip(
-                      context,
-                      'Chưa xong (${dataService.pendingTasksCount})',
-                      'pending',
-                    ),
-                    const SizedBox(width: 8),
-                    _buildFilterChip(
-                      context,
-                      'Đã xong (${dataService.completedTasksCount})',
-                      'completed',
-                    ),
-                  ],
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      _buildFilterChip(
+                        context,
+                        'Tất cả (${allTasks.length})',
+                        'all',
+                      ),
+                      const SizedBox(width: 8),
+                      _buildFilterChip(
+                        context,
+                        'Chưa xong (${dataService.pendingTasksCount})',
+                        'pending',
+                      ),
+                      const SizedBox(width: 8),
+                      _buildFilterChip(
+                        context,
+                        'Đã xong (${dataService.completedTasksCount})',
+                        'completed',
+                      ),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 16),
 
@@ -278,7 +284,9 @@ class _TasksScreenState extends State<TasksScreen> {
                     ),
                   ],
                   const SizedBox(height: 10),
-                  Row(
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
                     children: [
                       // Priority Badge
                       Container(
@@ -306,7 +314,6 @@ class _TasksScreenState extends State<TasksScreen> {
                           ),
                         ),
                       ),
-                      const SizedBox(width: 8),
                       // Category Tag
                       Container(
                         padding: const EdgeInsets.symmetric(
@@ -330,7 +337,6 @@ class _TasksScreenState extends State<TasksScreen> {
                         ),
                       ),
                       if (task.deadline != null) ...[
-                        const Spacer(),
                         Icon(
                           Icons.schedule_rounded,
                           size: 13,
@@ -355,17 +361,32 @@ class _TasksScreenState extends State<TasksScreen> {
                 ],
               ),
             ),
-            IconButton(
-              icon: Icon(
-                Icons.close_rounded,
-                size: 16,
-                color: isDark
-                    ? const Color(0xFF64748B)
-                    : const Color(0xFF94A3B8),
-              ),
-              onPressed: () => service.deleteTask(task.id),
-              padding: EdgeInsets.zero,
-              constraints: const BoxConstraints(),
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  tooltip: 'Sửa công việc',
+                  icon: const Icon(Icons.edit_outlined, size: 18),
+                  onPressed: () =>
+                      _showAddTaskBottomSheet(context, service, task),
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints(),
+                ),
+                const SizedBox(height: 12),
+                IconButton(
+                  tooltip: 'Xóa công việc',
+                  icon: Icon(
+                    Icons.close_rounded,
+                    size: 16,
+                    color: isDark
+                        ? const Color(0xFF64748B)
+                        : const Color(0xFF94A3B8),
+                  ),
+                  onPressed: () => service.deleteTask(task.id),
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints(),
+                ),
+              ],
             ),
           ],
         ),
@@ -565,17 +586,34 @@ class _TasksScreenState extends State<TasksScreen> {
     );
   }
 
-  void _showAddTaskBottomSheet(BuildContext context, AppDataService service) {
+  Future<void> _showAddTaskBottomSheet(
+    BuildContext context,
+    AppDataService service, [
+    TaskItem? editing,
+  ]) async {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    final titleController = TextEditingController();
-    final descController = TextEditingController();
-    Priority priority = Priority.high;
-    bool isImportant = true;
-    DateTime? selectedDeadline = DateTime.now().add(const Duration(hours: 12));
-    String category = 'Cuộc thi';
+    final titleController = TextEditingController(text: editing?.title);
+    final descController = TextEditingController(text: editing?.description);
+    final categoryController = TextEditingController(
+      text: editing?.category ?? 'Chung',
+    );
+    final assigneeController = TextEditingController(text: editing?.assignee);
+    final recurrenceController = TextEditingController(
+      text: editing?.recurrence,
+    );
+    Priority priority = editing?.priority ?? Priority.medium;
+    bool isImportant = editing?.isImportant ?? false;
+    DateTime? selectedDeadline = editing?.deadline;
+    final parentTasks = service.tasks
+        .where((task) => task.id != editing?.id)
+        .toList();
+    String? selectedParentId =
+        parentTasks.any((task) => task.id == editing?.parentId)
+        ? editing?.parentId
+        : null;
 
-    showModalBottomSheet(
+    await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       builder: (ctx) => StatefulBuilder(
@@ -587,170 +625,224 @@ class _TasksScreenState extends State<TasksScreen> {
               top: 16,
               bottom: MediaQuery.of(context).viewInsets.bottom + 24,
             ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Tạo công việc mới',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: theme.colorScheme.onSurface,
-                  ),
-                ),
-                const SizedBox(height: 16),
-
-                // Title
-                TextField(
-                  controller: titleController,
-                  decoration: const InputDecoration(
-                    labelText: 'Tiêu đề công việc',
-                    prefixIcon: Icon(
-                      Icons.task_alt_rounded,
-                      color: AppColors.primary,
-                    ),
-                    hintText: 'Ví dụ: Hoàn tất slide thuyết trình',
-                  ),
-                ),
-                const SizedBox(height: 12),
-
-                // Description
-                TextField(
-                  controller: descController,
-                  maxLines: 2,
-                  decoration: const InputDecoration(
-                    labelText: 'Mô tả chi tiết (tùy chọn)',
-                    prefixIcon: Icon(
-                      Icons.notes_rounded,
-                      color: AppColors.primary,
-                    ),
-                    hintText: 'Ghi chú thêm về yêu cầu, checklist...',
-                  ),
-                ),
-                const SizedBox(height: 16),
-
-                // Priority Selector M3
-                Text(
-                  'Mức độ ưu tiên:',
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: isDark
-                        ? const Color(0xFF94A3B8)
-                        : const Color(0xFF64748B),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  children: Priority.values.map((p) {
-                    final isSel = priority == p;
-                    return Padding(
-                      padding: const EdgeInsets.only(right: 6),
-                      child: ChoiceChip(
-                        label: Text(
-                          p.label,
-                          style: TextStyle(
-                            fontSize: 11,
-                            color: isSel
-                                ? Colors.white
-                                : (isDark
-                                      ? const Color(0xFF94A3B8)
-                                      : const Color(0xFF475569)),
-                          ),
-                        ),
-                        selected: isSel,
-                        selectedColor: p.color,
-                        backgroundColor: isDark
-                            ? const Color(0xFF0F172A)
-                            : const Color(0xFFF1F5F9),
-                        onSelected: (_) => setModalState(() => priority = p),
-                      ),
-                    );
-                  }).toList(),
-                ),
-                const SizedBox(height: 12),
-
-                // Importance switch (Eisenhower)
-                SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(
-                    'Tính chất Quan trọng (Eisenhower)',
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    editing == null ? 'Tạo công việc mới' : 'Sửa công việc',
                     style: TextStyle(
-                      fontSize: 13,
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
                       color: theme.colorScheme.onSurface,
                     ),
                   ),
-                  subtitle: Text(
-                    'Đánh dấu việc có tác động dài hạn',
+                  const SizedBox(height: 16),
+
+                  // Title
+                  TextField(
+                    controller: titleController,
+                    decoration: const InputDecoration(
+                      labelText: 'Tiêu đề công việc',
+                      prefixIcon: Icon(
+                        Icons.task_alt_rounded,
+                        color: AppColors.primary,
+                      ),
+                      hintText: 'Ví dụ: Hoàn tất slide thuyết trình',
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+
+                  // Description
+                  TextField(
+                    controller: descController,
+                    maxLines: 2,
+                    decoration: const InputDecoration(
+                      labelText: 'Mô tả chi tiết (tùy chọn)',
+                      prefixIcon: Icon(
+                        Icons.notes_rounded,
+                        color: AppColors.primary,
+                      ),
+                      hintText: 'Ghi chú thêm về yêu cầu, checklist...',
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+
+                  TextField(
+                    controller: categoryController,
+                    decoration: const InputDecoration(
+                      labelText: 'Danh mục / dự án',
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: assigneeController,
+                    decoration: const InputDecoration(
+                      labelText: 'Người phụ trách (tùy chọn)',
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: recurrenceController,
+                    decoration: const InputDecoration(
+                      labelText: 'Lặp lại (tùy chọn)',
+                      hintText: 'Ví dụ: daily, weekly',
+                    ),
+                  ),
+                  if (parentTasks.isNotEmpty) ...[
+                    const SizedBox(height: 12),
+                    DropdownButtonFormField<String?>(
+                      initialValue: selectedParentId,
+                      decoration: const InputDecoration(
+                        labelText: 'Công việc cha',
+                      ),
+                      items: [
+                        const DropdownMenuItem<String?>(
+                          value: null,
+                          child: Text('Không có'),
+                        ),
+                        for (final task in parentTasks)
+                          DropdownMenuItem<String?>(
+                            value: task.id,
+                            child: Text(
+                              task.title,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                      ],
+                      onChanged: (value) =>
+                          setModalState(() => selectedParentId = value),
+                    ),
+                  ],
+                  const SizedBox(height: 16),
+
+                  // Priority Selector M3
+                  Text(
+                    'Mức độ ưu tiên:',
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 13,
                       color: isDark
                           ? const Color(0xFF94A3B8)
                           : const Color(0xFF64748B),
                     ),
                   ),
-                  value: isImportant,
-                  thumbColor: const WidgetStatePropertyAll(AppColors.primary),
-                  onChanged: (val) => setModalState(() => isImportant = val),
-                ),
-                const SizedBox(height: 8),
-
-                // Deadline Picker Button
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: const Icon(
-                    Icons.calendar_month_rounded,
-                    color: AppColors.warning,
-                  ),
-                  title: Text(
-                    selectedDeadline != null
-                        ? 'Hạn chót: ${DateFormat('dd/MM/yyyy HH:mm', 'vi').format(selectedDeadline!)}'
-                        : 'Chưa đặt hạn chót',
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: theme.colorScheme.onSurface,
-                    ),
-                  ),
-                  trailing: TextButton(
-                    onPressed: () async {
-                      final pickedDate = await showDatePicker(
-                        context: context,
-                        initialDate: selectedDeadline ?? DateTime.now(),
-                        firstDate: DateTime.now().subtract(
-                          const Duration(days: 1),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: Priority.values.map((p) {
+                      final isSel = priority == p;
+                      return Padding(
+                        padding: EdgeInsets.zero,
+                        child: ChoiceChip(
+                          label: Text(
+                            p.label,
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: isSel
+                                  ? Colors.white
+                                  : (isDark
+                                        ? const Color(0xFF94A3B8)
+                                        : const Color(0xFF475569)),
+                            ),
+                          ),
+                          selected: isSel,
+                          selectedColor: p.color,
+                          backgroundColor: isDark
+                              ? const Color(0xFF0F172A)
+                              : const Color(0xFFF1F5F9),
+                          onSelected: (_) => setModalState(() => priority = p),
                         ),
-                        lastDate: DateTime.now().add(const Duration(days: 365)),
                       );
-                      if (pickedDate != null) {
-                        setModalState(() {
-                          selectedDeadline = DateTime(
-                            pickedDate.year,
-                            pickedDate.month,
-                            pickedDate.day,
-                            18,
-                            0,
-                          );
-                        });
-                      }
-                    },
-                    child: const Text(
-                      'Chọn ngày',
-                      style: TextStyle(color: AppColors.primary),
+                    }).toList(),
+                  ),
+                  const SizedBox(height: 12),
+
+                  // Importance switch (Eisenhower)
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(
+                      'Tính chất Quan trọng (Eisenhower)',
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: theme.colorScheme.onSurface,
+                      ),
+                    ),
+                    subtitle: Text(
+                      'Đánh dấu việc có tác động dài hạn',
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: isDark
+                            ? const Color(0xFF94A3B8)
+                            : const Color(0xFF64748B),
+                      ),
+                    ),
+                    value: isImportant,
+                    thumbColor: const WidgetStatePropertyAll(AppColors.primary),
+                    onChanged: (val) => setModalState(() => isImportant = val),
+                  ),
+                  const SizedBox(height: 8),
+
+                  // Deadline Picker Button
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(
+                      Icons.calendar_month_rounded,
+                      color: AppColors.warning,
+                    ),
+                    title: Text(
+                      selectedDeadline != null
+                          ? 'Hạn chót: ${DateFormat('dd/MM/yyyy HH:mm', 'vi').format(selectedDeadline!)}'
+                          : 'Chưa đặt hạn chót',
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: theme.colorScheme.onSurface,
+                      ),
+                    ),
+                    trailing: TextButton(
+                      onPressed: () async {
+                        final pickedDate = await showDatePicker(
+                          context: context,
+                          initialDate: selectedDeadline ?? DateTime.now(),
+                          firstDate: DateTime.now().subtract(
+                            const Duration(days: 1),
+                          ),
+                          lastDate: DateTime.now().add(
+                            const Duration(days: 365),
+                          ),
+                        );
+                        if (pickedDate != null) {
+                          setModalState(() {
+                            selectedDeadline = DateTime(
+                              pickedDate.year,
+                              pickedDate.month,
+                              pickedDate.day,
+                              18,
+                              0,
+                            );
+                          });
+                        }
+                      },
+                      child: const Text(
+                        'Chọn ngày',
+                        style: TextStyle(color: AppColors.primary),
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(height: 16),
+                  const SizedBox(height: 16),
 
-                // Submit Button
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton(
-                    onPressed: () async {
-                      final title = titleController.text.trim();
-                      if (title.isNotEmpty) {
-                        await service.addTask(
-                          TaskItem(
-                            id: 't_${DateTime.now().millisecondsSinceEpoch}',
+                  // Submit Button
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton(
+                      onPressed: () async {
+                        final title = titleController.text.trim();
+                        if (title.isNotEmpty) {
+                          final item = TaskItem(
+                            id:
+                                editing?.id ??
+                                't_${DateTime.now().millisecondsSinceEpoch}',
                             title: title,
                             description: descController.text.trim().isEmpty
                                 ? null
@@ -758,22 +850,43 @@ class _TasksScreenState extends State<TasksScreen> {
                             deadline: selectedDeadline,
                             priority: priority,
                             isImportant: isImportant,
-                            category: category,
-                          ),
-                        );
-                        if (service.errorMessage == null && ctx.mounted) {
-                          Navigator.pop(ctx);
+                            category: categoryController.text.trim().isEmpty
+                                ? 'Chung'
+                                : categoryController.text.trim(),
+                            assignee: assigneeController.text.trim().isEmpty
+                                ? null
+                                : assigneeController.text.trim(),
+                            recurrence: recurrenceController.text.trim().isEmpty
+                                ? null
+                                : recurrenceController.text.trim(),
+                            parentId: selectedParentId,
+                          );
+                          if (editing == null) {
+                            await service.addTask(item);
+                          } else {
+                            await service.editTask(item);
+                          }
+                          if (service.errorMessage == null && ctx.mounted) {
+                            Navigator.pop(ctx);
+                          }
                         }
-                      }
-                    },
-                    child: const Text('Lưu công việc'),
+                      },
+                      child: Text(
+                        editing == null ? 'Lưu công việc' : 'Lưu thay đổi',
+                      ),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           );
         },
       ),
     );
+    titleController.dispose();
+    descController.dispose();
+    categoryController.dispose();
+    assigneeController.dispose();
+    recurrenceController.dispose();
   }
 }

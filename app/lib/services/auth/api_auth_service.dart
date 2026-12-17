@@ -31,6 +31,7 @@ class ApiAuthService implements IAuthService {
   AuthSession? _cachedSession;
   String? _accessToken;
   String? _refreshToken;
+  Future<AuthSession?>? _refreshInFlight;
   static const _refreshStorageKey = 'onis_refresh_token';
 
   ApiAuthService({
@@ -39,7 +40,12 @@ class ApiAuthService implements IAuthService {
     FlutterSecureStorage? storage,
   }) : baseUrl = baseUrl ?? ApiService.defaultBaseUrl,
        _client = client ?? http.Client(),
-       _storage = storage ?? const FlutterSecureStorage();
+       _storage = storage ?? const FlutterSecureStorage() {
+    ApiService.refreshAccessToken = ({bool force = false}) async {
+      final session = await _refreshSession(force: force);
+      return session?.token.accessToken;
+    };
+  }
 
   static Stream<GoogleSignInAccount?> get googleSignInEvents =>
       _googleSignIn.onCurrentUserChanged;
@@ -64,12 +70,28 @@ class ApiAuthService implements IAuthService {
   }
 
   @override
-  Future<AuthSession?> getCurrentSession() async {
-    if (_cachedSession != null && !_cachedSession!.token.isExpired) {
+  Future<AuthSession?> getCurrentSession() => _refreshSession();
+
+  Future<AuthSession?> _refreshSession({bool force = false}) async {
+    if (!force && _cachedSession != null && !_cachedSession!.token.isExpired) {
       return _cachedSession;
     }
-    final refreshToken = await _storage.read(key: _refreshStorageKey);
+    final pending = _refreshInFlight;
+    if (pending != null) return pending;
+    final refreshFuture = _performRefresh();
+    _refreshInFlight = refreshFuture;
+    try {
+      return await refreshFuture;
+    } finally {
+      if (identical(_refreshInFlight, refreshFuture)) _refreshInFlight = null;
+    }
+  }
+
+  Future<AuthSession?> _performRefresh() async {
+    final refreshToken =
+        _refreshToken ?? await _storage.read(key: _refreshStorageKey);
     if (refreshToken == null || refreshToken.isEmpty) {
+      await _clearSession();
       return null;
     }
     final response = await _request(
@@ -87,8 +109,9 @@ class ApiAuthService implements IAuthService {
       throw _responseError(response, 'Không thể khôi phục phiên đăng nhập.');
     }
     final data = _decodeObject(response);
-    final session = _sessionFromAuthResponse(data);
-    await _persistRefreshToken(data, rememberMe: true);
+    final rememberMe = _cachedSession?.rememberMe ?? true;
+    final session = _sessionFromAuthResponse(data, rememberMe: rememberMe);
+    await _persistRefreshToken(data, rememberMe: rememberMe);
     return session;
   }
 

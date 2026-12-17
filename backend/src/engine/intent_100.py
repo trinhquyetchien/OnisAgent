@@ -1,4 +1,4 @@
-"""Database-backed handlers for the 41 labels added to the 100-intent model."""
+"""Database-backed handlers for the intent expansion beyond the legacy model."""
 
 from __future__ import annotations
 
@@ -16,6 +16,9 @@ FINANCE_100 = {
     "finance.check_budget_limit", "finance.allocate_budget", "finance.forecast_budget",
     "finance.set_budget_alert", "finance.update_saving_goal", "finance.delete_saving_goal",
     "finance.add_saving_contribution", "finance.withdraw_savings", "finance.calculate_saving_interest",
+    "finance.delete_debt", "finance.query_debt_repayments", "finance.delete_debt_repayment",
+    "finance.query_savings_contributions", "finance.delete_savings_contribution",
+    "finance.query_budget_alert", "finance.delete_budget_alert",
 }
 TASK_100 = {
     "task.update", "task.reopen", "task.get", "task.set_priority", "task.set_deadline",
@@ -23,12 +26,14 @@ TASK_100 = {
     "task.get_event", "task.detect_schedule_conflict", "task.update_reminder",
     "task.delete_reminder", "task.snooze_reminder", "task.complete_reminder",
     "task.break_down", "task.record_work_session", "task.list_reminders",
+    "task.query_work_session", "task.delete_work_session",
 }
+CROSS_100 = {"cross.query_plan", "cross.delete_plan"}
 SYSTEM_100 = {
     "system.remember_information", "system.forget_information", "system.recall_information",
     "system.confirm_action", "system.reject_action",
 }
-NEW_100_INTENTS = FINANCE_100 | TASK_100 | SYSTEM_100
+NEW_100_INTENTS = FINANCE_100 | TASK_100 | CROSS_100 | SYSTEM_100
 IMPLEMENTED_100 = NEW_100_INTENTS
 
 
@@ -133,6 +138,38 @@ def _match_record(
     return _pick(storage.list_records(collection, user_id), slots, ids=ids, names=names)
 
 
+def _pick_unique_record(
+    records: list[dict[str, Any]],
+    slots: dict[str, Any],
+    *,
+    ids: tuple[str, ...],
+    criteria: dict[str, tuple[str, ...]],
+) -> dict[str, Any] | None:
+    for key in ids:
+        value = slots.get(key)
+        if value:
+            return next((row for row in records if str(row.get("id")) == str(value)), None)
+    if slots.get("latest_record"):
+        return records[-1] if records else None
+    candidates = records
+    has_criteria = False
+    for slot, fields in criteria.items():
+        value = slots.get(slot)
+        if value is None or str(value).strip() == "":
+            continue
+        has_criteria = True
+        folded = str(value).casefold()
+        candidates = [
+            row for row in candidates
+            if any(folded in str(row.get(field, "")).casefold() for field in fields)
+        ]
+    if len(candidates) == 1:
+        return candidates[0]
+    if not has_criteria and len(records) == 1:
+        return records[0]
+    return None
+
+
 def _confirm(
     message: str, action: str, payload: dict[str, Any]
 ) -> tuple[str, dict[str, Any], list[str]]:
@@ -160,6 +197,107 @@ def execute_intent_100(
             f"{format_currency(Decimal(latest['amount']))}, danh mục {latest.get('category', 'chưa phân loại')}.",
             {"transaction": latest},
             [],
+        )
+
+    read_specs = {
+        "finance.query_debt_repayments": ("debt_repayments", "lịch sử trả nợ"),
+        "finance.query_savings_contributions": ("savings_contributions", "khoản đóng góp tiết kiệm"),
+        "finance.query_budget_alert": ("budget_alerts", "cảnh báo ngân sách"),
+        "cross.query_plan": ("plans", "kế hoạch"),
+        "task.query_work_session": ("work_sessions", "phiên làm việc"),
+    }
+    if intent in read_specs:
+        collection, label = read_specs[intent]
+        rows = storage.list_records(collection, user_id)
+        recent = rows[-10:]
+        summary = "; ".join(
+            str(
+                row.get("title")
+                or row.get("person")
+                or row.get("category")
+                or row.get("goal_name")
+                or row.get("kind")
+                or row.get("id")
+            )
+            for row in recent
+        ) or "chưa có dữ liệu"
+        data_key = {
+            "debt_repayments": "debt_repayments",
+            "savings_contributions": "contributions",
+            "budget_alerts": "alerts",
+            "plans": "plans",
+            "work_sessions": "work_sessions",
+        }[collection]
+        message = f"Có {len(rows)} {label} đã lưu: {summary}."
+        if collection == "work_sessions":
+            minutes = sum(int(row.get("duration_minutes", 0) or 0) for row in rows)
+            message += f" Tổng thời lượng đã ghi: {minutes} phút."
+        return message, {data_key: recent, "count": len(rows)}, []
+
+    delete_specs = {
+        "finance.delete_debt": (
+            "debts", "debt_delete", "debt_id",
+            {"person": ("person",), "debt_name": ("person", "title"), "keyword": ("person", "title")},
+            "khoản nợ",
+        ),
+        "finance.delete_debt_repayment": (
+            "debt_repayments", "debt_repayment_delete", "repayment_id",
+            {
+                "person": ("person",),
+                "amount": ("amount",),
+                "debt_type": ("debt_type",),
+                "keyword": ("person", "amount"),
+            },
+            "lần trả nợ",
+        ),
+        "finance.delete_savings_contribution": (
+            "savings_contributions", "savings_contribution_delete", "contribution_id",
+            {
+                "goal_name": ("goal_name",),
+                "goal_id": ("goal_id",),
+                "amount": ("amount",),
+                "keyword": ("goal_name", "amount"),
+            },
+            "khoản đóng góp tiết kiệm",
+        ),
+        "finance.delete_budget_alert": (
+            "budget_alerts", "budget_alert_delete", "alert_id",
+            {"category": ("category",), "threshold_percent": ("threshold_percent",), "keyword": ("category",)},
+            "cảnh báo ngân sách",
+        ),
+        "cross.delete_plan": (
+            "plans", "plan_delete", "plan_id",
+            {"plan_name": ("title", "event_name"), "title": ("title",), "keyword": ("title", "kind")},
+            "kế hoạch",
+        ),
+        "task.delete_work_session": (
+            "work_sessions", "work_session_delete", "work_session_id",
+            {"title": ("title",), "task_id": ("task_id",), "keyword": ("title", "task_id")},
+            "phiên làm việc",
+        ),
+    }
+    if intent in delete_specs:
+        collection, action, id_slot, criteria, label = delete_specs[intent]
+        rows = storage.list_records(collection, user_id)
+        record = _pick_unique_record(
+            rows,
+            slots,
+            ids=(id_slot, "record_id", "id"),
+            criteria=criteria,
+        )
+        if record is None:
+            return _clarify(
+                f"Hãy nêu tên hoặc mã duy nhất của {label} cần xóa.",
+                id_slot,
+            )
+        title = (
+            record.get("title") or record.get("person") or record.get("category")
+            or record.get("goal_name") or record.get("amount") or record["id"]
+        )
+        return _confirm(
+            f"Xác nhận xóa {label} “{title}”?",
+            action,
+            {"record_id": record["id"]},
         )
 
     if intent in {"finance.update_transaction", "finance.categorize_transaction"}:
@@ -359,18 +497,18 @@ def execute_intent_100(
         amount = _amount(slots, "amount", "contribution")
         if amount is None:
             return _clarify("Bạn muốn thêm hoặc rút bao nhiêu tiền?", "amount")
-        current = Decimal(str(goal.get("current_amount", "0")))
-        if intent == "finance.withdraw_savings" and amount > current:
-            return f"Số dư quỹ hiện tại là {current}, không đủ để rút {amount}.", {"withdrawn": False}, []
-        new_amount = current + amount if intent == "finance.add_saving_contribution" else current - amount
-        changed = storage.update_record(
-            "savings_goals", user_id, goal["id"], {"current_amount": str(new_amount)},
-        )
-        storage.add_record(
-            "savings_contributions", user_id,
-            {"goal_id": goal["id"], "goal_name": goal.get("title", goal.get("goal_name")),
-             "amount": str(amount if intent == "finance.add_saving_contribution" else -amount)},
-        )
+        signed_amount = amount if intent == "finance.add_saving_contribution" else -amount
+        result = storage.record_savings_contribution(user_id, goal["id"], signed_amount)
+        if result is None:
+            return _clarify("Mục tiêu tiết kiệm không còn tồn tại. Hãy chọn lại mục tiêu.", "goal_name")
+        if "error" in result:
+            return (
+                f"Số dư quỹ hiện tại là {result['current_amount']}, không đủ để rút {amount}.",
+                {"withdrawn": False},
+                [],
+            )
+        changed = result["goal"]
+        new_amount = changed["current_amount"]
         verb = "đã thêm vào" if intent == "finance.add_saving_contribution" else "đã rút khỏi"
         return f"Đã ghi nhận {amount} {verb} quỹ; số dư quỹ là {new_amount}.", {"goal": changed}, []
 

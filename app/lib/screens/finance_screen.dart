@@ -54,8 +54,11 @@ class _FinanceScreenState extends State<FinanceScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Header & Add Button
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              Wrap(
+                spacing: 12,
+                runSpacing: 12,
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -101,7 +104,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
               // Expense Breakdown Chart Section
               if (expenseByCategory.isNotEmpty) ...[
                 Text(
-                  'Cơ cấu chi tiêu tháng',
+                  'Cơ cấu chi tiêu',
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
@@ -414,14 +417,15 @@ class _FinanceScreenState extends State<FinanceScreen> {
         padding: const EdgeInsets.all(18),
         child: Column(
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            Wrap(
+              spacing: 22,
+              runSpacing: 16,
               children: [
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Tổng thu tháng',
+                      'Tổng thu',
                       style: TextStyle(
                         color: isDark
                             ? const Color(0xFF94A3B8)
@@ -440,16 +444,11 @@ class _FinanceScreenState extends State<FinanceScreen> {
                     ),
                   ],
                 ),
-                Container(
-                  height: 36,
-                  width: 1,
-                  color: theme.colorScheme.outline,
-                ),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Tổng chi tháng',
+                      'Tổng chi',
                       style: TextStyle(
                         color: isDark
                             ? const Color(0xFF94A3B8)
@@ -467,11 +466,6 @@ class _FinanceScreenState extends State<FinanceScreen> {
                       ),
                     ),
                   ],
-                ),
-                Container(
-                  height: 36,
-                  width: 1,
-                  color: theme.colorScheme.outline,
                 ),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'domain_records_screen.dart';
 import 'finance_screen.dart';
+import 'ledger_activity_screen.dart';
 
 class FinanceHubScreen extends StatelessWidget {
   const FinanceHubScreen({super.key});
@@ -10,7 +11,7 @@ class FinanceHubScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return DefaultTabController(
-      length: 5,
+      length: 7,
       child: Column(
         children: [
           Material(
@@ -22,7 +23,9 @@ class FinanceHubScreen extends StatelessWidget {
                 Tab(text: 'Ngân sách'),
                 Tab(text: 'Nợ'),
                 Tab(text: 'Tiết kiệm'),
+                Tab(text: 'Góp quỹ'),
                 Tab(text: 'Lịch sử trả nợ'),
+                Tab(text: 'Cảnh báo ngân sách'),
               ],
             ),
           ),
@@ -110,28 +113,30 @@ class FinanceHubScreen extends StatelessWidget {
                     ),
                   ],
                 ),
+                LedgerActivityScreen(savings: true),
+                LedgerActivityScreen(savings: false),
                 DomainRecordsScreen(
-                  collection: 'debt_repayments',
-                  title: 'Lịch sử trả nợ',
-                  primaryField: 'person',
+                  collection: 'budget_alerts',
+                  title: 'Cảnh báo ngân sách',
+                  primaryField: 'category',
                   fields: [
                     DomainRecordField(
-                      key: 'person',
-                      label: 'Người liên quan',
+                      key: 'category',
+                      label: 'Danh mục',
                       required: true,
                     ),
                     DomainRecordField(
-                      key: 'amount',
-                      label: 'Đã trả (đ)',
+                      key: 'threshold_percent',
+                      label: 'Ngưỡng cảnh báo (%)',
                       type: DomainFieldType.amount,
                       required: true,
                     ),
                     DomainRecordField(
-                      key: 'remaining_amount',
-                      label: 'Dư nợ sau khi trả (đ)',
-                      type: DomainFieldType.amount,
+                      key: 'enabled',
+                      label: 'Bật cảnh báo',
+                      type: DomainFieldType.choice,
+                      choices: ['true', 'false'],
                     ),
-                    DomainRecordField(key: 'debt_type', label: 'Loại khoản nợ'),
                   ],
                 ),
               ],

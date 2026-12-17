@@ -4,4 +4,4 @@ API FastAPI nằm trong `src/main.py` và `src/api_auth.py`. Dữ liệu ngườ
 
 Chạy từ gốc repository bằng `./run.sh --backend-only` sau khi tạo và cấu hình `backend/.env`. Cách chạy khác, migration và kiểm thử được mô tả trong [hướng dẫn bắt đầu](../docs/getting-started.md) và [tài liệu phát triển](../docs/development.md).
 
-Tài liệu chi tiết đã được gom vào [`../docs/`](../docs/README.md): [API](../docs/api.md), [kiến trúc](../docs/architecture.md), [dữ liệu](../docs/data.md), [tích hợp AI](../docs/backend/ai-integration.md), [xác thực](../docs/backend/architecture/authentication.md).
+Tài liệu chi tiết nằm trong [`../docs/`](../docs/README.md): [API và xác thực](../docs/api.md), [kiến trúc](../docs/architecture.md), [dữ liệu và migration](../docs/data.md), [AI](../docs/ai.md).

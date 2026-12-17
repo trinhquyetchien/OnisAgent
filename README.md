@@ -2,6 +2,8 @@
 
 OnisAgent là ứng dụng quản lý thu chi, công việc và hội thoại trợ lý bằng tiếng Việt. Repository gồm API FastAPI trong `backend/`, ứng dụng Flutter trong `app/` và toàn bộ tài liệu kỹ thuật trong [`docs/`](docs/README.md).
 
+Dự án do nhóm sinh viên VKU, Đại học Đà Nẵng, phát triển cho Da Nang AI4Life.
+
 ## Chạy nhanh
 
 Cần Docker + Docker Compose, Flutter SDK, Chrome và `curl`. Tạo `backend/.env` từ `backend/.env.example`, thay `POSTGRES_PASSWORD` và `AUTH_SECRET` bằng giá trị riêng, sau đó chạy:
@@ -17,11 +19,12 @@ Xem [hướng dẫn cài đặt chi tiết](docs/getting-started.md) trước kh
 ## Tài liệu
 
 - [Mục lục và trạng thái tài liệu](docs/README.md)
-- [Tổng quan sản phẩm và phạm vi đã triển khai](docs/overview.md)
 - [Kiến trúc và luồng dữ liệu](docs/architecture.md)
 - [API và xác thực](docs/api.md)
 - [PostgreSQL, Redis và migration](docs/data.md)
 - [Ứng dụng Flutter](docs/flutter.md)
 - [Phát triển và kiểm thử](docs/development.md)
+- [Kev, RAG và đánh giá AI](docs/ai.md)
+- [Danh mục 111 intent](docs/backend/intent-catalog-current.md)
 
-Các [ADR](docs/adr/README.md) ghi lại quyết định thiết kế theo thời điểm; mã nguồn và tài liệu vận hành trong `docs/` là căn cứ cho tính năng hiện có.
+Mã nguồn, migration và OpenAPI của bản chạy là căn cứ khi hành vi thay đổi.

@@ -430,6 +430,174 @@
 {"input": "Onis ơi, tính lãi của khoản tiền gửi có kỳ hạn", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}}
 {"input": "Bạn giúp mình: tính lãi của khoản tiền gửi có kỳ hạn", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}}
 {"input": "Làm ơn cho biết: tính lãi của khoản tiền gửi có kỳ hạn", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xóa khoản nợ của Nam khỏi sổ nợ", "target": {"intent": "finance.delete_debt", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xóa khoản nợ của Nam khỏi sổ nợ", "target": {"intent": "finance.delete_debt", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xóa khoản nợ của Nam khỏi sổ nợ", "target": {"intent": "finance.delete_debt", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xóa khoản nợ của Nam khỏi sổ nợ", "target": {"intent": "finance.delete_debt", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bỏ ghi nhận khoản tôi cho Lan vay", "target": {"intent": "finance.delete_debt", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, bỏ ghi nhận khoản tôi cho Lan vay", "target": {"intent": "finance.delete_debt", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: bỏ ghi nhận khoản tôi cho Lan vay", "target": {"intent": "finance.delete_debt", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: bỏ ghi nhận khoản tôi cho Lan vay", "target": {"intent": "finance.delete_debt", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xóa khoản vay của tôi với ngân hàng", "target": {"intent": "finance.delete_debt", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xóa khoản vay của tôi với ngân hàng", "target": {"intent": "finance.delete_debt", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xóa khoản vay của tôi với ngân hàng", "target": {"intent": "finance.delete_debt", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xóa khoản vay của tôi với ngân hàng", "target": {"intent": "finance.delete_debt", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xóa món nợ 500 nghìn của Nam", "target": {"intent": "finance.delete_debt", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xóa món nợ 500 nghìn của Nam", "target": {"intent": "finance.delete_debt", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xóa món nợ 500 nghìn của Nam", "target": {"intent": "finance.delete_debt", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xóa món nợ 500 nghìn của Nam", "target": {"intent": "finance.delete_debt", "route": "FAST_PATH", "slots": {}}}
+{"input": "Gỡ khoản nợ đã tất toán", "target": {"intent": "finance.delete_debt", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, gỡ khoản nợ đã tất toán", "target": {"intent": "finance.delete_debt", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: gỡ khoản nợ đã tất toán", "target": {"intent": "finance.delete_debt", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: gỡ khoản nợ đã tất toán", "target": {"intent": "finance.delete_debt", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi muốn xóa bản ghi nợ này", "target": {"intent": "finance.delete_debt", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi muốn xóa bản ghi nợ này", "target": {"intent": "finance.delete_debt", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi muốn xóa bản ghi nợ này", "target": {"intent": "finance.delete_debt", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi muốn xóa bản ghi nợ này", "target": {"intent": "finance.delete_debt", "route": "FAST_PATH", "slots": {}}}
+{"input": "Liệt kê lịch sử các khoản trả nợ", "target": {"intent": "finance.query_debt_repayments", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, liệt kê lịch sử các khoản trả nợ", "target": {"intent": "finance.query_debt_repayments", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: liệt kê lịch sử các khoản trả nợ", "target": {"intent": "finance.query_debt_repayments", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: liệt kê lịch sử các khoản trả nợ", "target": {"intent": "finance.query_debt_repayments", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi đã trả nợ bao nhiêu lần", "target": {"intent": "finance.query_debt_repayments", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi đã trả nợ bao nhiêu lần", "target": {"intent": "finance.query_debt_repayments", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi đã trả nợ bao nhiêu lần", "target": {"intent": "finance.query_debt_repayments", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi đã trả nợ bao nhiêu lần", "target": {"intent": "finance.query_debt_repayments", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xem các lần thu hồi nợ từ Nam", "target": {"intent": "finance.query_debt_repayments", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xem các lần thu hồi nợ từ Nam", "target": {"intent": "finance.query_debt_repayments", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xem các lần thu hồi nợ từ Nam", "target": {"intent": "finance.query_debt_repayments", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xem các lần thu hồi nợ từ Nam", "target": {"intent": "finance.query_debt_repayments", "route": "FAST_PATH", "slots": {}}}
+{"input": "Cho xem lịch sử thanh toán nợ", "target": {"intent": "finance.query_debt_repayments", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, cho xem lịch sử thanh toán nợ", "target": {"intent": "finance.query_debt_repayments", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: cho xem lịch sử thanh toán nợ", "target": {"intent": "finance.query_debt_repayments", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: cho xem lịch sử thanh toán nợ", "target": {"intent": "finance.query_debt_repayments", "route": "FAST_PATH", "slots": {}}}
+{"input": "Những khoản trả nợ đã ghi nhận là gì", "target": {"intent": "finance.query_debt_repayments", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, những khoản trả nợ đã ghi nhận là gì", "target": {"intent": "finance.query_debt_repayments", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: những khoản trả nợ đã ghi nhận là gì", "target": {"intent": "finance.query_debt_repayments", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: những khoản trả nợ đã ghi nhận là gì", "target": {"intent": "finance.query_debt_repayments", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tổng hợp lịch sử trả nợ của tôi", "target": {"intent": "finance.query_debt_repayments", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tổng hợp lịch sử trả nợ của tôi", "target": {"intent": "finance.query_debt_repayments", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tổng hợp lịch sử trả nợ của tôi", "target": {"intent": "finance.query_debt_repayments", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tổng hợp lịch sử trả nợ của tôi", "target": {"intent": "finance.query_debt_repayments", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xóa lần trả nợ 200 nghìn cho Nam", "target": {"intent": "finance.delete_debt_repayment", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xóa lần trả nợ 200 nghìn cho Nam", "target": {"intent": "finance.delete_debt_repayment", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xóa lần trả nợ 200 nghìn cho Nam", "target": {"intent": "finance.delete_debt_repayment", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xóa lần trả nợ 200 nghìn cho Nam", "target": {"intent": "finance.delete_debt_repayment", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bỏ biên nhận trả nợ vừa ghi", "target": {"intent": "finance.delete_debt_repayment", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, bỏ biên nhận trả nợ vừa ghi", "target": {"intent": "finance.delete_debt_repayment", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: bỏ biên nhận trả nợ vừa ghi", "target": {"intent": "finance.delete_debt_repayment", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: bỏ biên nhận trả nợ vừa ghi", "target": {"intent": "finance.delete_debt_repayment", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xóa khoản thanh toán nợ của Lan hôm qua", "target": {"intent": "finance.delete_debt_repayment", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xóa khoản thanh toán nợ của Lan hôm qua", "target": {"intent": "finance.delete_debt_repayment", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xóa khoản thanh toán nợ của Lan hôm qua", "target": {"intent": "finance.delete_debt_repayment", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xóa khoản thanh toán nợ của Lan hôm qua", "target": {"intent": "finance.delete_debt_repayment", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xóa lịch sử trả nợ có mã REP-001", "target": {"intent": "finance.delete_debt_repayment", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xóa lịch sử trả nợ có mã REP-001", "target": {"intent": "finance.delete_debt_repayment", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xóa lịch sử trả nợ có mã REP-001", "target": {"intent": "finance.delete_debt_repayment", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xóa lịch sử trả nợ có mã REP-001", "target": {"intent": "finance.delete_debt_repayment", "route": "FAST_PATH", "slots": {}}}
+{"input": "Loại lần thu hồi nợ này khỏi sổ", "target": {"intent": "finance.delete_debt_repayment", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, loại lần thu hồi nợ này khỏi sổ", "target": {"intent": "finance.delete_debt_repayment", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: loại lần thu hồi nợ này khỏi sổ", "target": {"intent": "finance.delete_debt_repayment", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: loại lần thu hồi nợ này khỏi sổ", "target": {"intent": "finance.delete_debt_repayment", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xóa khoản trả nợ bị ghi nhầm", "target": {"intent": "finance.delete_debt_repayment", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xóa khoản trả nợ bị ghi nhầm", "target": {"intent": "finance.delete_debt_repayment", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xóa khoản trả nợ bị ghi nhầm", "target": {"intent": "finance.delete_debt_repayment", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xóa khoản trả nợ bị ghi nhầm", "target": {"intent": "finance.delete_debt_repayment", "route": "FAST_PATH", "slots": {}}}
+{"input": "Liệt kê các khoản đóng góp vào quỹ tiết kiệm", "target": {"intent": "finance.query_savings_contributions", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, liệt kê các khoản đóng góp vào quỹ tiết kiệm", "target": {"intent": "finance.query_savings_contributions", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: liệt kê các khoản đóng góp vào quỹ tiết kiệm", "target": {"intent": "finance.query_savings_contributions", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: liệt kê các khoản đóng góp vào quỹ tiết kiệm", "target": {"intent": "finance.query_savings_contributions", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xem lịch sử nạp tiền vào mục tiêu", "target": {"intent": "finance.query_savings_contributions", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xem lịch sử nạp tiền vào mục tiêu", "target": {"intent": "finance.query_savings_contributions", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xem lịch sử nạp tiền vào mục tiêu", "target": {"intent": "finance.query_savings_contributions", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xem lịch sử nạp tiền vào mục tiêu", "target": {"intent": "finance.query_savings_contributions", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi đã góp tiết kiệm những lần nào", "target": {"intent": "finance.query_savings_contributions", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi đã góp tiết kiệm những lần nào", "target": {"intent": "finance.query_savings_contributions", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi đã góp tiết kiệm những lần nào", "target": {"intent": "finance.query_savings_contributions", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi đã góp tiết kiệm những lần nào", "target": {"intent": "finance.query_savings_contributions", "route": "FAST_PATH", "slots": {}}}
+{"input": "Hiển thị các khoản tích lũy đã ghi", "target": {"intent": "finance.query_savings_contributions", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, hiển thị các khoản tích lũy đã ghi", "target": {"intent": "finance.query_savings_contributions", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: hiển thị các khoản tích lũy đã ghi", "target": {"intent": "finance.query_savings_contributions", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: hiển thị các khoản tích lũy đã ghi", "target": {"intent": "finance.query_savings_contributions", "route": "FAST_PATH", "slots": {}}}
+{"input": "Cho xem lịch sử góp tiền vào quỹ", "target": {"intent": "finance.query_savings_contributions", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, cho xem lịch sử góp tiền vào quỹ", "target": {"intent": "finance.query_savings_contributions", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: cho xem lịch sử góp tiền vào quỹ", "target": {"intent": "finance.query_savings_contributions", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: cho xem lịch sử góp tiền vào quỹ", "target": {"intent": "finance.query_savings_contributions", "route": "FAST_PATH", "slots": {}}}
+{"input": "Các lần nạp quỹ dự phòng gồm gì", "target": {"intent": "finance.query_savings_contributions", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, các lần nạp quỹ dự phòng gồm gì", "target": {"intent": "finance.query_savings_contributions", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: các lần nạp quỹ dự phòng gồm gì", "target": {"intent": "finance.query_savings_contributions", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: các lần nạp quỹ dự phòng gồm gì", "target": {"intent": "finance.query_savings_contributions", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xóa khoản góp 500 nghìn vào quỹ du lịch", "target": {"intent": "finance.delete_savings_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xóa khoản góp 500 nghìn vào quỹ du lịch", "target": {"intent": "finance.delete_savings_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xóa khoản góp 500 nghìn vào quỹ du lịch", "target": {"intent": "finance.delete_savings_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xóa khoản góp 500 nghìn vào quỹ du lịch", "target": {"intent": "finance.delete_savings_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bỏ lần nạp tiền tiết kiệm vừa ghi", "target": {"intent": "finance.delete_savings_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, bỏ lần nạp tiền tiết kiệm vừa ghi", "target": {"intent": "finance.delete_savings_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: bỏ lần nạp tiền tiết kiệm vừa ghi", "target": {"intent": "finance.delete_savings_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: bỏ lần nạp tiền tiết kiệm vừa ghi", "target": {"intent": "finance.delete_savings_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xóa khoản đóng góp vào quỹ dự phòng", "target": {"intent": "finance.delete_savings_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xóa khoản đóng góp vào quỹ dự phòng", "target": {"intent": "finance.delete_savings_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xóa khoản đóng góp vào quỹ dự phòng", "target": {"intent": "finance.delete_savings_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xóa khoản đóng góp vào quỹ dự phòng", "target": {"intent": "finance.delete_savings_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xóa lịch sử góp tiền gần nhất", "target": {"intent": "finance.delete_savings_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xóa lịch sử góp tiền gần nhất", "target": {"intent": "finance.delete_savings_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xóa lịch sử góp tiền gần nhất", "target": {"intent": "finance.delete_savings_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xóa lịch sử góp tiền gần nhất", "target": {"intent": "finance.delete_savings_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Loại khoản tích lũy bị ghi nhầm", "target": {"intent": "finance.delete_savings_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, loại khoản tích lũy bị ghi nhầm", "target": {"intent": "finance.delete_savings_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: loại khoản tích lũy bị ghi nhầm", "target": {"intent": "finance.delete_savings_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: loại khoản tích lũy bị ghi nhầm", "target": {"intent": "finance.delete_savings_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xóa lần góp tiết kiệm của tôi", "target": {"intent": "finance.delete_savings_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xóa lần góp tiết kiệm của tôi", "target": {"intent": "finance.delete_savings_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xóa lần góp tiết kiệm của tôi", "target": {"intent": "finance.delete_savings_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xóa lần góp tiết kiệm của tôi", "target": {"intent": "finance.delete_savings_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xem cảnh báo ngân sách đang bật", "target": {"intent": "finance.query_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xem cảnh báo ngân sách đang bật", "target": {"intent": "finance.query_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xem cảnh báo ngân sách đang bật", "target": {"intent": "finance.query_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xem cảnh báo ngân sách đang bật", "target": {"intent": "finance.query_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Liệt kê ngưỡng cảnh báo chi tiêu", "target": {"intent": "finance.query_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, liệt kê ngưỡng cảnh báo chi tiêu", "target": {"intent": "finance.query_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: liệt kê ngưỡng cảnh báo chi tiêu", "target": {"intent": "finance.query_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: liệt kê ngưỡng cảnh báo chi tiêu", "target": {"intent": "finance.query_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi đã đặt những cảnh báo ngân sách nào", "target": {"intent": "finance.query_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi đã đặt những cảnh báo ngân sách nào", "target": {"intent": "finance.query_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi đã đặt những cảnh báo ngân sách nào", "target": {"intent": "finance.query_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi đã đặt những cảnh báo ngân sách nào", "target": {"intent": "finance.query_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Hiển thị thông báo ngân sách đã tạo", "target": {"intent": "finance.query_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, hiển thị thông báo ngân sách đã tạo", "target": {"intent": "finance.query_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: hiển thị thông báo ngân sách đã tạo", "target": {"intent": "finance.query_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: hiển thị thông báo ngân sách đã tạo", "target": {"intent": "finance.query_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Cho xem các cảnh báo hạn mức", "target": {"intent": "finance.query_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, cho xem các cảnh báo hạn mức", "target": {"intent": "finance.query_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: cho xem các cảnh báo hạn mức", "target": {"intent": "finance.query_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: cho xem các cảnh báo hạn mức", "target": {"intent": "finance.query_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Danh sách cảnh báo chi tiêu của tôi", "target": {"intent": "finance.query_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, danh sách cảnh báo chi tiêu của tôi", "target": {"intent": "finance.query_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: danh sách cảnh báo chi tiêu của tôi", "target": {"intent": "finance.query_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: danh sách cảnh báo chi tiêu của tôi", "target": {"intent": "finance.query_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xóa cảnh báo ngân sách ăn uống", "target": {"intent": "finance.delete_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xóa cảnh báo ngân sách ăn uống", "target": {"intent": "finance.delete_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xóa cảnh báo ngân sách ăn uống", "target": {"intent": "finance.delete_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xóa cảnh báo ngân sách ăn uống", "target": {"intent": "finance.delete_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bỏ ngưỡng cảnh báo chi tiêu vừa tạo", "target": {"intent": "finance.delete_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, bỏ ngưỡng cảnh báo chi tiêu vừa tạo", "target": {"intent": "finance.delete_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: bỏ ngưỡng cảnh báo chi tiêu vừa tạo", "target": {"intent": "finance.delete_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: bỏ ngưỡng cảnh báo chi tiêu vừa tạo", "target": {"intent": "finance.delete_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xóa thông báo khi vượt hạn mức", "target": {"intent": "finance.delete_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xóa thông báo khi vượt hạn mức", "target": {"intent": "finance.delete_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xóa thông báo khi vượt hạn mức", "target": {"intent": "finance.delete_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xóa thông báo khi vượt hạn mức", "target": {"intent": "finance.delete_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Loại cảnh báo ngân sách đã đặt", "target": {"intent": "finance.delete_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, loại cảnh báo ngân sách đã đặt", "target": {"intent": "finance.delete_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: loại cảnh báo ngân sách đã đặt", "target": {"intent": "finance.delete_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: loại cảnh báo ngân sách đã đặt", "target": {"intent": "finance.delete_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xóa cảnh báo chi tiêu có mã ALERT-001", "target": {"intent": "finance.delete_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xóa cảnh báo chi tiêu có mã ALERT-001", "target": {"intent": "finance.delete_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xóa cảnh báo chi tiêu có mã ALERT-001", "target": {"intent": "finance.delete_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xóa cảnh báo chi tiêu có mã ALERT-001", "target": {"intent": "finance.delete_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Hủy cảnh báo khi chạm 80 phần trăm", "target": {"intent": "finance.delete_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, hủy cảnh báo khi chạm 80 phần trăm", "target": {"intent": "finance.delete_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: hủy cảnh báo khi chạm 80 phần trăm", "target": {"intent": "finance.delete_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: hủy cảnh báo khi chạm 80 phần trăm", "target": {"intent": "finance.delete_budget_alert", "route": "FAST_PATH", "slots": {}}}
 {"input": "Đổi nội dung task học Java", "target": {"intent": "task.update", "route": "FAST_PATH", "slots": {}}}
 {"input": "Onis ơi, đổi nội dung task học Java", "target": {"intent": "task.update", "route": "FAST_PATH", "slots": {}}}
 {"input": "Bạn giúp mình: đổi nội dung task học Java", "target": {"intent": "task.update", "route": "FAST_PATH", "slots": {}}}
@@ -838,6 +1006,54 @@
 {"input": "Onis ơi, ghi phiên làm việc vừa xong", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}}
 {"input": "Bạn giúp mình: ghi phiên làm việc vừa xong", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}}
 {"input": "Làm ơn cho biết: ghi phiên làm việc vừa xong", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Liệt kê các phiên làm việc đã ghi", "target": {"intent": "task.query_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, liệt kê các phiên làm việc đã ghi", "target": {"intent": "task.query_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: liệt kê các phiên làm việc đã ghi", "target": {"intent": "task.query_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: liệt kê các phiên làm việc đã ghi", "target": {"intent": "task.query_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tổng hợp thời gian làm việc của tôi", "target": {"intent": "task.query_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tổng hợp thời gian làm việc của tôi", "target": {"intent": "task.query_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tổng hợp thời gian làm việc của tôi", "target": {"intent": "task.query_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tổng hợp thời gian làm việc của tôi", "target": {"intent": "task.query_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xem lịch sử phiên tập trung", "target": {"intent": "task.query_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xem lịch sử phiên tập trung", "target": {"intent": "task.query_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xem lịch sử phiên tập trung", "target": {"intent": "task.query_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xem lịch sử phiên tập trung", "target": {"intent": "task.query_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Cho xem các buổi làm việc gần đây", "target": {"intent": "task.query_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, cho xem các buổi làm việc gần đây", "target": {"intent": "task.query_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: cho xem các buổi làm việc gần đây", "target": {"intent": "task.query_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: cho xem các buổi làm việc gần đây", "target": {"intent": "task.query_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Những phiên làm việc nào đã lưu", "target": {"intent": "task.query_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, những phiên làm việc nào đã lưu", "target": {"intent": "task.query_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: những phiên làm việc nào đã lưu", "target": {"intent": "task.query_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: những phiên làm việc nào đã lưu", "target": {"intent": "task.query_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Đọc danh sách thời gian làm việc", "target": {"intent": "task.query_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, đọc danh sách thời gian làm việc", "target": {"intent": "task.query_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: đọc danh sách thời gian làm việc", "target": {"intent": "task.query_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: đọc danh sách thời gian làm việc", "target": {"intent": "task.query_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xóa phiên làm việc gần nhất", "target": {"intent": "task.delete_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xóa phiên làm việc gần nhất", "target": {"intent": "task.delete_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xóa phiên làm việc gần nhất", "target": {"intent": "task.delete_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xóa phiên làm việc gần nhất", "target": {"intent": "task.delete_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bỏ bản ghi phiên tập trung hôm qua", "target": {"intent": "task.delete_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, bỏ bản ghi phiên tập trung hôm qua", "target": {"intent": "task.delete_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: bỏ bản ghi phiên tập trung hôm qua", "target": {"intent": "task.delete_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: bỏ bản ghi phiên tập trung hôm qua", "target": {"intent": "task.delete_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xóa buổi làm việc của task báo cáo", "target": {"intent": "task.delete_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xóa buổi làm việc của task báo cáo", "target": {"intent": "task.delete_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xóa buổi làm việc của task báo cáo", "target": {"intent": "task.delete_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xóa buổi làm việc của task báo cáo", "target": {"intent": "task.delete_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Loại phiên làm việc bị ghi nhầm", "target": {"intent": "task.delete_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, loại phiên làm việc bị ghi nhầm", "target": {"intent": "task.delete_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: loại phiên làm việc bị ghi nhầm", "target": {"intent": "task.delete_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: loại phiên làm việc bị ghi nhầm", "target": {"intent": "task.delete_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xóa lịch sử phiên làm việc này", "target": {"intent": "task.delete_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xóa lịch sử phiên làm việc này", "target": {"intent": "task.delete_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xóa lịch sử phiên làm việc này", "target": {"intent": "task.delete_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xóa lịch sử phiên làm việc này", "target": {"intent": "task.delete_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Gỡ phiên làm việc 60 phút khỏi danh sách", "target": {"intent": "task.delete_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, gỡ phiên làm việc 60 phút khỏi danh sách", "target": {"intent": "task.delete_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: gỡ phiên làm việc 60 phút khỏi danh sách", "target": {"intent": "task.delete_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: gỡ phiên làm việc 60 phút khỏi danh sách", "target": {"intent": "task.delete_work_session", "route": "FAST_PATH", "slots": {}}}
 {"input": "Tôi có những nhắc nhở nào", "target": {"intent": "task.list_reminders", "route": "FAST_PATH", "slots": {}}}
 {"input": "Onis ơi, tôi có những nhắc nhở nào", "target": {"intent": "task.list_reminders", "route": "FAST_PATH", "slots": {}}}
 {"input": "Bạn giúp mình: tôi có những nhắc nhở nào", "target": {"intent": "task.list_reminders", "route": "FAST_PATH", "slots": {}}}
@@ -982,6 +1198,54 @@
 {"input": "Onis ơi, thôi không cần làm nữa", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}}
 {"input": "Bạn giúp mình: thôi không cần làm nữa", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}}
 {"input": "Làm ơn cho biết: thôi không cần làm nữa", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xem các kế hoạch chi tiêu đã lưu", "target": {"intent": "cross.query_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xem các kế hoạch chi tiêu đã lưu", "target": {"intent": "cross.query_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xem các kế hoạch chi tiêu đã lưu", "target": {"intent": "cross.query_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xem các kế hoạch chi tiêu đã lưu", "target": {"intent": "cross.query_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Liệt kê kế hoạch tổ chức sinh nhật của tôi", "target": {"intent": "cross.query_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, liệt kê kế hoạch tổ chức sinh nhật của tôi", "target": {"intent": "cross.query_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: liệt kê kế hoạch tổ chức sinh nhật của tôi", "target": {"intent": "cross.query_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: liệt kê kế hoạch tổ chức sinh nhật của tôi", "target": {"intent": "cross.query_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Cho tôi xem kế hoạch cùng ngân sách", "target": {"intent": "cross.query_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, cho tôi xem kế hoạch cùng ngân sách", "target": {"intent": "cross.query_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: cho tôi xem kế hoạch cùng ngân sách", "target": {"intent": "cross.query_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: cho tôi xem kế hoạch cùng ngân sách", "target": {"intent": "cross.query_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Kế hoạch chi tiêu trước đây gồm gì", "target": {"intent": "cross.query_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, kế hoạch chi tiêu trước đây gồm gì", "target": {"intent": "cross.query_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: kế hoạch chi tiêu trước đây gồm gì", "target": {"intent": "cross.query_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: kế hoạch chi tiêu trước đây gồm gì", "target": {"intent": "cross.query_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tra cứu plan đã tạo cho chuyến du lịch", "target": {"intent": "cross.query_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tra cứu plan đã tạo cho chuyến du lịch", "target": {"intent": "cross.query_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tra cứu plan đã tạo cho chuyến du lịch", "target": {"intent": "cross.query_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tra cứu plan đã tạo cho chuyến du lịch", "target": {"intent": "cross.query_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tìm lại các kế hoạch có ngân sách", "target": {"intent": "cross.query_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tìm lại các kế hoạch có ngân sách", "target": {"intent": "cross.query_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tìm lại các kế hoạch có ngân sách", "target": {"intent": "cross.query_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tìm lại các kế hoạch có ngân sách", "target": {"intent": "cross.query_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xóa kế hoạch chi tiêu chuyến đi", "target": {"intent": "cross.delete_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xóa kế hoạch chi tiêu chuyến đi", "target": {"intent": "cross.delete_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xóa kế hoạch chi tiêu chuyến đi", "target": {"intent": "cross.delete_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xóa kế hoạch chi tiêu chuyến đi", "target": {"intent": "cross.delete_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xóa plan ngân sách sinh nhật", "target": {"intent": "cross.delete_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xóa plan ngân sách sinh nhật", "target": {"intent": "cross.delete_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xóa plan ngân sách sinh nhật", "target": {"intent": "cross.delete_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xóa plan ngân sách sinh nhật", "target": {"intent": "cross.delete_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bỏ kế hoạch dự chi đã tạo", "target": {"intent": "cross.delete_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, bỏ kế hoạch dự chi đã tạo", "target": {"intent": "cross.delete_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: bỏ kế hoạch dự chi đã tạo", "target": {"intent": "cross.delete_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: bỏ kế hoạch dự chi đã tạo", "target": {"intent": "cross.delete_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Loại kế hoạch tổ chức tiệc khỏi danh sách", "target": {"intent": "cross.delete_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, loại kế hoạch tổ chức tiệc khỏi danh sách", "target": {"intent": "cross.delete_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: loại kế hoạch tổ chức tiệc khỏi danh sách", "target": {"intent": "cross.delete_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: loại kế hoạch tổ chức tiệc khỏi danh sách", "target": {"intent": "cross.delete_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xóa kế hoạch chi tiêu có mã PLAN-001", "target": {"intent": "cross.delete_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xóa kế hoạch chi tiêu có mã PLAN-001", "target": {"intent": "cross.delete_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xóa kế hoạch chi tiêu có mã PLAN-001", "target": {"intent": "cross.delete_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xóa kế hoạch chi tiêu có mã PLAN-001", "target": {"intent": "cross.delete_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xóa kế hoạch vừa lưu", "target": {"intent": "cross.delete_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xóa kế hoạch vừa lưu", "target": {"intent": "cross.delete_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xóa kế hoạch vừa lưu", "target": {"intent": "cross.delete_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xóa kế hoạch vừa lưu", "target": {"intent": "cross.delete_plan", "route": "FAST_PATH", "slots": {}}}
 {"input": "Điều chỉnh số tiền giao dịch này", "target": {"intent": "finance.update_transaction", "route": "FAST_PATH", "slots": {}}}
 {"input": "Onis ơi, điều chỉnh số tiền giao dịch này", "target": {"intent": "finance.update_transaction", "route": "FAST_PATH", "slots": {}}}
 {"input": "Bạn giúp mình: điều chỉnh số tiền giao dịch này", "target": {"intent": "finance.update_transaction", "route": "FAST_PATH", "slots": {}}}
@@ -1054,6 +1318,34 @@
 {"input": "Onis ơi, ước tính tiền lãi tiết kiệm 12 tháng", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}}
 {"input": "Bạn giúp mình: ước tính tiền lãi tiết kiệm 12 tháng", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}}
 {"input": "Làm ơn cho biết: ước tính tiền lãi tiết kiệm 12 tháng", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xóa khoản nợ của mẹ trong danh sách", "target": {"intent": "finance.delete_debt", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xóa khoản nợ của mẹ trong danh sách", "target": {"intent": "finance.delete_debt", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xóa khoản nợ của mẹ trong danh sách", "target": {"intent": "finance.delete_debt", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xóa khoản nợ của mẹ trong danh sách", "target": {"intent": "finance.delete_debt", "route": "FAST_PATH", "slots": {}}}
+{"input": "Hiển thị các lần trả nợ gần đây", "target": {"intent": "finance.query_debt_repayments", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, hiển thị các lần trả nợ gần đây", "target": {"intent": "finance.query_debt_repayments", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: hiển thị các lần trả nợ gần đây", "target": {"intent": "finance.query_debt_repayments", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: hiển thị các lần trả nợ gần đây", "target": {"intent": "finance.query_debt_repayments", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xóa khoản đã trả cho Nam khỏi lịch sử", "target": {"intent": "finance.delete_debt_repayment", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xóa khoản đã trả cho Nam khỏi lịch sử", "target": {"intent": "finance.delete_debt_repayment", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xóa khoản đã trả cho Nam khỏi lịch sử", "target": {"intent": "finance.delete_debt_repayment", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xóa khoản đã trả cho Nam khỏi lịch sử", "target": {"intent": "finance.delete_debt_repayment", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xem khoản đóng góp tiết kiệm gần đây", "target": {"intent": "finance.query_savings_contributions", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xem khoản đóng góp tiết kiệm gần đây", "target": {"intent": "finance.query_savings_contributions", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xem khoản đóng góp tiết kiệm gần đây", "target": {"intent": "finance.query_savings_contributions", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xem khoản đóng góp tiết kiệm gần đây", "target": {"intent": "finance.query_savings_contributions", "route": "FAST_PATH", "slots": {}}}
+{"input": "Gỡ khoản nạp quỹ khỏi danh sách", "target": {"intent": "finance.delete_savings_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, gỡ khoản nạp quỹ khỏi danh sách", "target": {"intent": "finance.delete_savings_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: gỡ khoản nạp quỹ khỏi danh sách", "target": {"intent": "finance.delete_savings_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: gỡ khoản nạp quỹ khỏi danh sách", "target": {"intent": "finance.delete_savings_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tra cứu ngưỡng cảnh báo ngân sách", "target": {"intent": "finance.query_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tra cứu ngưỡng cảnh báo ngân sách", "target": {"intent": "finance.query_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tra cứu ngưỡng cảnh báo ngân sách", "target": {"intent": "finance.query_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tra cứu ngưỡng cảnh báo ngân sách", "target": {"intent": "finance.query_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xóa ngưỡng báo động ngân sách", "target": {"intent": "finance.delete_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xóa ngưỡng báo động ngân sách", "target": {"intent": "finance.delete_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xóa ngưỡng báo động ngân sách", "target": {"intent": "finance.delete_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xóa ngưỡng báo động ngân sách", "target": {"intent": "finance.delete_budget_alert", "route": "FAST_PATH", "slots": {}}}
 {"input": "Cập nhật nội dung công việc dự án", "target": {"intent": "task.update", "route": "FAST_PATH", "slots": {}}}
 {"input": "Onis ơi, cập nhật nội dung công việc dự án", "target": {"intent": "task.update", "route": "FAST_PATH", "slots": {}}}
 {"input": "Bạn giúp mình: cập nhật nội dung công việc dự án", "target": {"intent": "task.update", "route": "FAST_PATH", "slots": {}}}
@@ -1122,6 +1414,14 @@
 {"input": "Onis ơi, theo dõi hai giờ làm slide", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}}
 {"input": "Bạn giúp mình: theo dõi hai giờ làm slide", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}}
 {"input": "Làm ơn cho biết: theo dõi hai giờ làm slide", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xem các lần ghi nhận làm việc", "target": {"intent": "task.query_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xem các lần ghi nhận làm việc", "target": {"intent": "task.query_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xem các lần ghi nhận làm việc", "target": {"intent": "task.query_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xem các lần ghi nhận làm việc", "target": {"intent": "task.query_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xóa thời gian làm việc đã ghi", "target": {"intent": "task.delete_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xóa thời gian làm việc đã ghi", "target": {"intent": "task.delete_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xóa thời gian làm việc đã ghi", "target": {"intent": "task.delete_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xóa thời gian làm việc đã ghi", "target": {"intent": "task.delete_work_session", "route": "FAST_PATH", "slots": {}}}
 {"input": "Tôi đã tạo những nhắc nhở nào", "target": {"intent": "task.list_reminders", "route": "FAST_PATH", "slots": {}}}
 {"input": "Onis ơi, tôi đã tạo những nhắc nhở nào", "target": {"intent": "task.list_reminders", "route": "FAST_PATH", "slots": {}}}
 {"input": "Bạn giúp mình: tôi đã tạo những nhắc nhở nào", "target": {"intent": "task.list_reminders", "route": "FAST_PATH", "slots": {}}}
@@ -1146,6 +1446,14 @@
 {"input": "Onis ơi, từ chối hành động này", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}}
 {"input": "Bạn giúp mình: từ chối hành động này", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}}
 {"input": "Làm ơn cho biết: từ chối hành động này", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xem toàn bộ kế hoạch dự chi", "target": {"intent": "cross.query_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xem toàn bộ kế hoạch dự chi", "target": {"intent": "cross.query_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xem toàn bộ kế hoạch dự chi", "target": {"intent": "cross.query_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xem toàn bộ kế hoạch dự chi", "target": {"intent": "cross.query_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xóa kế hoạch mua xe khỏi danh sách", "target": {"intent": "cross.delete_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xóa kế hoạch mua xe khỏi danh sách", "target": {"intent": "cross.delete_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xóa kế hoạch mua xe khỏi danh sách", "target": {"intent": "cross.delete_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xóa kế hoạch mua xe khỏi danh sách", "target": {"intent": "cross.delete_plan", "route": "FAST_PATH", "slots": {}}}
 {"input": "Tôi muốn sửa lại khoản tiền đã ghi", "target": {"intent": "finance.update_transaction", "route": "FAST_PATH", "slots": {}}}
 {"input": "Onis ơi, tôi muốn sửa lại khoản tiền đã ghi", "target": {"intent": "finance.update_transaction", "route": "FAST_PATH", "slots": {}}}
 {"input": "Bạn giúp mình: tôi muốn sửa lại khoản tiền đã ghi", "target": {"intent": "finance.update_transaction", "route": "FAST_PATH", "slots": {}}}
@@ -1218,6 +1526,34 @@
 {"input": "Onis ơi, gửi 10 triệu lãi suất 7 phần trăm được mấy đồng", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}}
 {"input": "Bạn giúp mình: gửi 10 triệu lãi suất 7 phần trăm được mấy đồng", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}}
 {"input": "Làm ơn cho biết: gửi 10 triệu lãi suất 7 phần trăm được mấy đồng", "target": {"intent": "finance.calculate_saving_interest", "route": "FAST_PATH", "slots": {}}}
+{"input": "Loại khoản vay cũ khỏi sổ theo dõi", "target": {"intent": "finance.delete_debt", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, loại khoản vay cũ khỏi sổ theo dõi", "target": {"intent": "finance.delete_debt", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: loại khoản vay cũ khỏi sổ theo dõi", "target": {"intent": "finance.delete_debt", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: loại khoản vay cũ khỏi sổ theo dõi", "target": {"intent": "finance.delete_debt", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xem lại biên nhận thanh toán nợ", "target": {"intent": "finance.query_debt_repayments", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xem lại biên nhận thanh toán nợ", "target": {"intent": "finance.query_debt_repayments", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xem lại biên nhận thanh toán nợ", "target": {"intent": "finance.query_debt_repayments", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xem lại biên nhận thanh toán nợ", "target": {"intent": "finance.query_debt_repayments", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xóa biên nhận hoàn trả nợ cũ", "target": {"intent": "finance.delete_debt_repayment", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xóa biên nhận hoàn trả nợ cũ", "target": {"intent": "finance.delete_debt_repayment", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xóa biên nhận hoàn trả nợ cũ", "target": {"intent": "finance.delete_debt_repayment", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xóa biên nhận hoàn trả nợ cũ", "target": {"intent": "finance.delete_debt_repayment", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tổng hợp những lần góp quỹ tiết kiệm", "target": {"intent": "finance.query_savings_contributions", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tổng hợp những lần góp quỹ tiết kiệm", "target": {"intent": "finance.query_savings_contributions", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tổng hợp những lần góp quỹ tiết kiệm", "target": {"intent": "finance.query_savings_contributions", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tổng hợp những lần góp quỹ tiết kiệm", "target": {"intent": "finance.query_savings_contributions", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xóa khoản đóng góp có mã CONT-001", "target": {"intent": "finance.delete_savings_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xóa khoản đóng góp có mã CONT-001", "target": {"intent": "finance.delete_savings_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xóa khoản đóng góp có mã CONT-001", "target": {"intent": "finance.delete_savings_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xóa khoản đóng góp có mã CONT-001", "target": {"intent": "finance.delete_savings_contribution", "route": "FAST_PATH", "slots": {}}}
+{"input": "Có cảnh báo ngân sách nào đang hoạt động", "target": {"intent": "finance.query_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, có cảnh báo ngân sách nào đang hoạt động", "target": {"intent": "finance.query_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: có cảnh báo ngân sách nào đang hoạt động", "target": {"intent": "finance.query_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: có cảnh báo ngân sách nào đang hoạt động", "target": {"intent": "finance.query_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bỏ cảnh báo budget đã lưu", "target": {"intent": "finance.delete_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, bỏ cảnh báo budget đã lưu", "target": {"intent": "finance.delete_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: bỏ cảnh báo budget đã lưu", "target": {"intent": "finance.delete_budget_alert", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: bỏ cảnh báo budget đã lưu", "target": {"intent": "finance.delete_budget_alert", "route": "FAST_PATH", "slots": {}}}
 {"input": "Sửa chi tiết task học tiếng Anh", "target": {"intent": "task.update", "route": "FAST_PATH", "slots": {}}}
 {"input": "Onis ơi, sửa chi tiết task học tiếng Anh", "target": {"intent": "task.update", "route": "FAST_PATH", "slots": {}}}
 {"input": "Bạn giúp mình: sửa chi tiết task học tiếng Anh", "target": {"intent": "task.update", "route": "FAST_PATH", "slots": {}}}
@@ -1286,6 +1622,14 @@
 {"input": "Onis ơi, tôi đã làm việc ba tiếng hôm nay", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}}
 {"input": "Bạn giúp mình: tôi đã làm việc ba tiếng hôm nay", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}}
 {"input": "Làm ơn cho biết: tôi đã làm việc ba tiếng hôm nay", "target": {"intent": "task.record_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Tôi đã làm việc những phiên nào", "target": {"intent": "task.query_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, tôi đã làm việc những phiên nào", "target": {"intent": "task.query_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: tôi đã làm việc những phiên nào", "target": {"intent": "task.query_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: tôi đã làm việc những phiên nào", "target": {"intent": "task.query_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Xóa phiên làm việc có mã WORK-001", "target": {"intent": "task.delete_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, xóa phiên làm việc có mã WORK-001", "target": {"intent": "task.delete_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: xóa phiên làm việc có mã WORK-001", "target": {"intent": "task.delete_work_session", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: xóa phiên làm việc có mã WORK-001", "target": {"intent": "task.delete_work_session", "route": "FAST_PATH", "slots": {}}}
 {"input": "Hiện các reminder đang hoạt động", "target": {"intent": "task.list_reminders", "route": "FAST_PATH", "slots": {}}}
 {"input": "Onis ơi, hiện các reminder đang hoạt động", "target": {"intent": "task.list_reminders", "route": "FAST_PATH", "slots": {}}}
 {"input": "Bạn giúp mình: hiện các reminder đang hoạt động", "target": {"intent": "task.list_reminders", "route": "FAST_PATH", "slots": {}}}
@@ -1310,3 +1654,11 @@
 {"input": "Onis ơi, không xác nhận, hủy đi", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}}
 {"input": "Bạn giúp mình: không xác nhận, hủy đi", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}}
 {"input": "Làm ơn cho biết: không xác nhận, hủy đi", "target": {"intent": "system.reject_action", "route": "FAST_PATH", "slots": {}}}
+{"input": "Plan chi tiêu đang lưu là gì", "target": {"intent": "cross.query_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, plan chi tiêu đang lưu là gì", "target": {"intent": "cross.query_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: plan chi tiêu đang lưu là gì", "target": {"intent": "cross.query_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: plan chi tiêu đang lưu là gì", "target": {"intent": "cross.query_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Hủy kế hoạch ngân sách cũ", "target": {"intent": "cross.delete_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Onis ơi, hủy kế hoạch ngân sách cũ", "target": {"intent": "cross.delete_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Bạn giúp mình: hủy kế hoạch ngân sách cũ", "target": {"intent": "cross.delete_plan", "route": "FAST_PATH", "slots": {}}}
+{"input": "Làm ơn cho biết: hủy kế hoạch ngân sách cũ", "target": {"intent": "cross.delete_plan", "route": "FAST_PATH", "slots": {}}}

@@ -113,9 +113,10 @@ class ApiService {
   static final String defaultBaseUrl = resolveDefaultBaseUrl();
   final String baseUrl;
   final String sessionId;
-  final http.Client _client;
+  late final http.Client _client;
   String? token;
   static String? authToken;
+  static Future<String?> Function({bool force})? refreshAccessToken;
 
   ApiService({
     String? baseUrl,
@@ -123,9 +124,14 @@ class ApiService {
     String? sessionId,
     http.Client? client,
   }) : baseUrl = baseUrl ?? defaultBaseUrl,
-       _client = client ?? http.Client(),
        sessionId =
-           sessionId ?? 'session_${DateTime.now().millisecondsSinceEpoch}';
+           sessionId ?? 'session_${DateTime.now().millisecondsSinceEpoch}' {
+    _client = _RefreshingClient(
+      client ?? http.Client(),
+      () => token ?? authToken,
+      () => token == null,
+    );
+  }
 
   /// Check backend health status
   Future<Map<String, dynamic>> checkHealth() async {
@@ -409,6 +415,8 @@ class ApiService {
     String? deadline,
     String? priority,
     bool? isImportant,
+    String? category,
+    Map<String, dynamic> extraValues = const {},
   }) async {
     final response = await _client.patch(
       _uri('/api/v1/tasks/$id'),
@@ -420,6 +428,8 @@ class ApiService {
         'deadline': ?deadline,
         'priority': ?priority,
         'is_important': ?isImportant,
+        'category': ?category,
+        ...extraValues,
       }),
     );
     if (response.statusCode != 200) throw _apiError('update task', response);
@@ -519,6 +529,40 @@ class ApiService {
       throw _apiError('load $collection', response);
     }
     return (_decodeObject(response)['records'] as List<dynamic>?) ?? [];
+  }
+
+  Future<Map<String, dynamic>> recordSavingsContribution(
+    String goalId,
+    String amount,
+  ) async {
+    final response = await _client.post(
+      _uri('/api/v1/savings-goals/$goalId/contributions'),
+      headers: _headers,
+      body: jsonEncode({
+        'values': {'amount': amount},
+      }),
+    );
+    if (response.statusCode != 201) {
+      throw _apiError('record savings contribution', response);
+    }
+    return _decodeObject(response);
+  }
+
+  Future<Map<String, dynamic>> recordDebtRepayment(
+    String debtId,
+    String amount,
+  ) async {
+    final response = await _client.post(
+      _uri('/api/v1/debts/$debtId/repayments'),
+      headers: _headers,
+      body: jsonEncode({
+        'values': {'amount': amount},
+      }),
+    );
+    if (response.statusCode != 201) {
+      throw _apiError('record debt repayment', response);
+    }
+    return _decodeObject(response);
   }
 
   Future<Map<String, dynamic>> createDomainRecord(
@@ -657,4 +701,55 @@ class ApiService {
   }
 
   void close() => _client.close();
+}
+
+class _RefreshingClient extends http.BaseClient {
+  final http.Client _inner;
+  final String? Function() _accessToken;
+  final bool Function() _canRefresh;
+
+  _RefreshingClient(this._inner, this._accessToken, this._canRefresh);
+
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) async {
+    if (!request.url.path.startsWith('/api/v1/') ||
+        request.url.path.startsWith('/api/v1/auth/') ||
+        request.url.path == '/api/v1/health') {
+      return _inner.send(request);
+    }
+
+    final refresh = ApiService.refreshAccessToken;
+    if (_canRefresh() && refresh != null && _accessToken() != null) {
+      await refresh(force: false);
+    }
+    final sentToken = _accessToken();
+    if (sentToken != null && sentToken.isNotEmpty) {
+      request.headers['Authorization'] = 'Bearer $sentToken';
+    } else {
+      request.headers.remove('Authorization');
+    }
+
+    if (request is! http.Request) return _inner.send(request);
+    final retry = http.Request(request.method, request.url)
+      ..headers.addAll(request.headers)
+      ..bodyBytes = request.bodyBytes;
+    final response = await _inner.send(request);
+    if (response.statusCode != 401 ||
+        !_canRefresh() ||
+        refresh == null ||
+        sentToken == null) {
+      return response;
+    }
+    final currentToken = _accessToken();
+    final newToken = currentToken != null && currentToken != sentToken
+        ? currentToken
+        : await refresh(force: true);
+    if (newToken == null || newToken.isEmpty) return response;
+    await response.stream.drain<void>();
+    retry.headers['Authorization'] = 'Bearer $newToken';
+    return _inner.send(retry);
+  }
+
+  @override
+  void close() => _inner.close();
 }

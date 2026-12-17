@@ -91,23 +91,23 @@ class DeadlinesScreen extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Row(
-                            children: [
-                              const Icon(
-                                Icons.track_changes_rounded,
-                                color: AppColors.primary,
-                                size: 20,
+                          const Icon(
+                            Icons.track_changes_rounded,
+                            color: AppColors.primary,
+                            size: 20,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              'Tiến độ giải quyết hạn chót',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 14,
+                                color: theme.colorScheme.onSurface,
                               ),
-                              const SizedBox(width: 8),
-                              Text(
-                                'Tiến độ giải quyết hạn chót',
-                                style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 14,
-                                  color: theme.colorScheme.onSurface,
-                                ),
-                              ),
-                            ],
+                            ),
                           ),
                           Text(
                             '${(completionRate * 100).toInt()}%',
@@ -134,8 +134,10 @@ class DeadlinesScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 12),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      Wrap(
+                        spacing: 12,
+                        runSpacing: 4,
+                        alignment: WrapAlignment.spaceBetween,
                         children: [
                           Text(
                             '${completed.length}/$totalTracked mốc đã hoàn tất',

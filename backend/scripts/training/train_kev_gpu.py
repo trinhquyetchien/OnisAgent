@@ -1,4 +1,4 @@
-"""Train a 100-intent linear softmax candidate on CUDA, without CPU fallback.
+"""Train a 111-intent linear softmax candidate on CUDA, without CPU fallback.
 
 TF-IDF extraction remains on CPU; the full optimization matrix, weights and
 gradient updates are on GPU. Exports a CPU-compatible joblib pipeline.
@@ -63,8 +63,8 @@ def main() -> None:
         train_y += ys
     val_x, val_y = load(DATA / "kev_val.jsonl")
     classes = sorted(set(train_y))
-    if len(classes) != 100 or set(val_y) != set(classes):
-        raise ValueError("Expected the complete 100-intent train and validation corpus")
+    if len(classes) != 111 or set(val_y) != set(classes):
+        raise ValueError("Expected the complete 111-intent train and validation corpus")
     labels = {label: index for index, label in enumerate(classes)}
     old_labels = {label for label, _ in Counter(load(ROOT / "data" / "splits" / "kev_train.jsonl")[1]).items()}
 

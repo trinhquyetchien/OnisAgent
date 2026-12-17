@@ -1,39 +1,35 @@
 # Kiến trúc hiện tại
 
-## Các thành phần
-
 ```mermaid
 flowchart LR
-    U[Flutter UI] -->|REST JSON + Bearer token| F[FastAPI]
-    U -->|STT/TTS trên thiết bị| V[Giọng nói]
-    F --> A[Auth router]
-    F --> C[Kev + slot parser + SessionManager]
-    C --> D[Handler xác định / Decimal tools]
-    C --> O[Ollama cục bộ]
-    A --> P[(PostgreSQL)]
-    D --> P
-    C --> R[(Redis: context tạm thời)]
+    UI[Flutter UI] -->|HTTP JSON + Bearer token| API[FastAPI]
+    UI -->|STT/TTS của thiết bị| Voice[Giọng nói]
+    API --> Auth[Xác thực]
+    API --> Kev[Kev + quy tắc intent]
+    Kev --> Slots[Parser + validator + Redis session]
+    Slots --> Handler[Handler và Decimal tools]
+    Slots --> Ollama[Ollama cục bộ]
+    Auth --> DB[(PostgreSQL)]
+    Handler --> DB
+    Slots --> Redis[(Redis tạm thời)]
 ```
 
-`src/main.py` khai báo route nghiệp vụ, health, classify và chat. `src/api_auth.py` khai báo route `/api/v1/auth/*`. `src/database/domain_storage.py` đọc/ghi giao dịch, công việc, record mở rộng và phê duyệt HITL. `src/models/*` định nghĩa bảng SQLAlchemy; Alembic áp schema. `src/engine/*` xử lý trạng thái phiên, kiểm tra slot và mẫu câu trả lời. `src/agents/ollama_client.py` gọi Ollama cho nhánh suy luận.
+`backend/src/main.py` chứa route nghiệp vụ, health, classify và chat; `api_auth.py` chứa route tài khoản. `domain_storage.py` truy cập dữ liệu theo user, `engine/` làm rõ slot và thực thi intent, `agents/` xử lý RAG/Ollama. Flutter dùng `AppDataService`/`ApiService` cho dữ liệu và `ApiAuthService` cho phiên đăng nhập. `mock_data_service.dart` và `ai_agent_engine.dart` phục vụ mock hoặc logic cục bộ, không phải nguồn dữ liệu chính của màn hình nghiệp vụ.
 
-## Luồng gọi chat
+## Luồng chat
 
-1. Client gửi `POST /api/v1/chat` với `text`, `session_id`, có thể kèm `slots`, `response_mode`, `user_confirmed` và `idempotency_key`. Khi bật auth, user ID lấy từ access token, không lấy từ body.
-2. Backend kiểm tra checkpoint Kev, xác thực người dùng, đọc lịch sử phiên và ghi lời nhắn user vào Redis.
-3. Văn bản được chuẩn hóa, Kev trả intent và confidence. Một số quy tắc nhận diện câu hỏi việc hôm nay, kế hoạch và tóm tắt có thể điều chỉnh intent. Ngưỡng `0.50` hoặc intent suy luận chọn `REASONING_PATH`; còn lại là `FAST_PATH`.
-4. Parser trích slot, merge với `slots` client và slot chờ trong phiên. `SessionManager` cùng `SlotValidator` trả `FAILED`, `NEED_CLARIFICATION`, `BLOCKED` hoặc sẵn sàng thực thi. `NEED_CLARIFICATION` trong Fast Path trả câu hỏi và `quick_replies`.
-5. Các intent nhạy cảm được chặn để xác nhận. Fast Path dùng handler xác định để truy vấn, ghi dữ liệu hoặc tính bằng `Decimal`. Reasoning Path dùng Ollama với ngữ cảnh giới hạn; một số intent lập kế hoạch cũng lưu record trạng thái draft/pending theo code.
-6. Backend ghi câu trả lời vào Redis và trả `ChatResponse`. Flutter hiển thị văn bản, trạng thái, intent và các lựa chọn nhanh; voice mode đọc câu trả lời bằng TTS ở client.
+1. Client gửi transcript hoặc text tới `POST /api/v1/chat`. Backend lấy user từ Bearer token khi bật xác thực, không tin `user_id` trong body.
+2. Kev phân loại, quy tắc có thể điều chỉnh intent; parser trích slot từ câu và body. Redis giữ lịch sử ngắn cùng slot đang hỏi theo user/session.
+3. Thiếu slot trả `NEED_CLARIFICATION`; thao tác cần duyệt trả `BLOCKED`; handler thành công trả `READY`; lỗi xử lý trả `FAILED`. Confidence thấp có thể chuyển sang RAG, còn các intent suy luận dùng Ollama. Nhãn và route không chứng minh hành động đã được thực hiện.
+4. Handler ghi/đọc PostgreSQL hoặc tính tiền bằng `Decimal`. Luồng HITL nhận `action`, `payload`, `idempotency_key` tại `/api/v1/hitl/approve`; key chỉ được thực thi một lần cho mỗi user. Một số endpoint CRUD vẫn ghi/xóa trực tiếp, nên client phải tuân theo hợp đồng của từng route.
+5. Backend trả văn bản; Flutter đọc bằng TTS khi ở voice mode. Không có upload audio hoặc lưu bền vững lịch sử chat.
 
-## Dữ liệu và an toàn
+PostgreSQL cần migration Alembic trước khi API phục vụ. Redis bắt buộc lúc startup. Checkpoint Kev bắt buộc cho classify/chat; Ollama chỉ cần cho nhánh suy luận. Giá thị trường, tỷ giá, lịch và email bên ngoài chưa được tích hợp. Xem [API](api.md), [dữ liệu](data.md) và [AI](ai.md) để biết chi tiết.
 
-- PostgreSQL là nguồn dữ liệu nghiệp vụ. Bảng `domain_records` chứa khoản nợ, quỹ tiết kiệm, ngân sách, nhắc việc, kế hoạch và lịch sử chỉnh sửa theo `collection`.
-- Redis giữ lịch sử ngắn và slot chờ theo user/session với TTL mặc định 1800 giây. Backend yêu cầu kết nối Redis khi khởi động. Lịch sử chat không được ghi bền vững trong PostgreSQL.
-- JWT access token được kiểm tra ở route nghiệp vụ. Auth router quản lý refresh session và OTP trong PostgreSQL.
-- `DELETE /tasks/{id}` chỉ báo `BLOCKED`; `/hitl/approve` nhận action và idempotency key. Xem [API](api.md) cho từng loại thao tác.
-- Health check truy vấn các bảng cốt lõi; migration chạy riêng qua Alembic, startup không tạo bảng.
+## Quyết định thiết kế còn áp dụng
 
-## Điều chưa hiện thực theo sơ đồ cũ
-
-ADR và tài liệu `backend/end_to_end_flow.md` mô tả thêm Bedrock/Strands, DynamoDB/S3, WebSocket và các độ trễ mục tiêu. Luồng ứng dụng chính hiện dùng Ollama, PostgreSQL và HTTP JSON. [Voice chat architecture](backend/voice-chat-architecture.md) còn đề xuất bảng `chat_messages`; migration hiện tại chưa tạo bảng đó.
+- Tính tiền bằng `Decimal` ở backend để tránh sai số nhị phân của `float`; giao dịch lưu `NUMERIC(20,4)`.
+- Dữ liệu nghiệp vụ và xác thực lưu PostgreSQL; Redis chỉ giữ ngữ cảnh phiên có TTL. Schema thay đổi bằng Alembic, tách khỏi startup.
+- Kev xử lý intent và slot trước khi gọi Ollama; handler xác định chịu trách nhiệm ghi dữ liệu. Thiếu thông tin thì hỏi lại thay vì tự đoán.
+- Thao tác cần xác nhận dùng HITL với idempotency key để tránh thực thi lặp. Danh sách action nằm trong [API](api.md).
+- STT/TTS chạy ở thiết bị hoặc trình duyệt; backend chỉ nhận transcript và trả văn bản. Khả năng nhận dạng phụ thuộc nền tảng và quyền micro.

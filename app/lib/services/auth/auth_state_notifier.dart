@@ -321,7 +321,7 @@ class AuthStateNotifier extends ChangeNotifier {
 
   void _setCurrentUser(AuthUser? user, {bool forceClear = false}) {
     if (forceClear || _currentUser?.id != user?.id) {
-      AppDataService().clearChatHistory();
+      AppDataService().clearUserData();
     }
     _currentUser = user;
   }

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:app/models/models.dart';
@@ -109,6 +110,95 @@ void main() {
 
     expect(service.transactions, isEmpty);
     expect(service.errorMessage, contains('database unavailable'));
+  });
+
+  test('clears every cached account value on account change', () async {
+    final service = AppDataService.forTesting(
+      ApiService(
+        baseUrl: 'https://api.example.test',
+        client: MockClient((request) async {
+          switch (request.url.path) {
+            case '/api/v1/transactions':
+              return _jsonResponse({
+                'transactions': [
+                  {'id': 'transaction-a', 'amount': 100, 'type': 'income'},
+                ],
+              }, 200);
+            case '/api/v1/tasks':
+              return _jsonResponse({
+                'tasks': [
+                  {'id': 'task-a', 'title': 'Private task'},
+                ],
+              }, 200);
+            case '/api/v1/savings-goals':
+              return _jsonResponse({
+                'savings_goals': [
+                  {'id': 'goal-a', 'target_amount': 1000},
+                ],
+              }, 200);
+            case '/api/v1/debts':
+              return _jsonResponse({
+                'debts': [
+                  {'id': 'debt-a', 'amount': 500},
+                ],
+              }, 200);
+          }
+          return _jsonResponse({'detail': 'Unexpected request'}, 404);
+        }),
+      ),
+    );
+
+    await service.refresh();
+    expect(service.transactions, hasLength(1));
+    expect(service.tasks, hasLength(1));
+    expect(service.savingsGoals, hasLength(1));
+    expect(service.debts, hasLength(1));
+    service.addChatMessage(
+      ChatMessage(text: 'Private message', isUser: true, time: DateTime.now()),
+    );
+
+    service.clearUserData();
+    expect(service.transactions, isEmpty);
+    expect(service.tasks, isEmpty);
+    expect(service.savingsGoals, isEmpty);
+    expect(service.debts, isEmpty);
+    expect(service.messages, isEmpty);
+    expect(service.totalIncome, 0);
+    expect(service.isLoading, isFalse);
+    expect(service.errorMessage, isNull);
+  });
+
+  test('discards a refresh response from the previous account', () async {
+    final response = Completer<http.Response>();
+    final service = AppDataService.forTesting(
+      ApiService(
+        baseUrl: 'https://api.example.test',
+        client: MockClient((request) {
+          if (request.url.path == '/api/v1/transactions') {
+            return response.future;
+          }
+          return Future.value(
+            _jsonResponse({'detail': 'Unexpected request'}, 404),
+          );
+        }),
+      ),
+    );
+
+    final refresh = service.refresh();
+    expect(service.isLoading, isTrue);
+    service.clearUserData();
+    response.complete(
+      _jsonResponse({
+        'transactions': [
+          {'id': 'transaction-a', 'amount': 100, 'type': 'income'},
+        ],
+      }, 200),
+    );
+    await refresh;
+
+    expect(service.transactions, isEmpty);
+    expect(service.isLoading, isFalse);
+    expect(service.errorMessage, isNull);
   });
 }
 

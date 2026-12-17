@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:app/models/auth_user.dart';
 import 'package:app/services/auth/api_auth_service.dart';
+import 'package:app/services/api_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -55,6 +56,11 @@ class _MemorySecureStorage extends FlutterSecureStorage {
 }
 
 void main() {
+  setUp(() {
+    ApiService.authToken = null;
+    ApiService.refreshAccessToken = null;
+  });
+
   test('Google sign-in reports unsupported Windows desktop', () async {
     debugDefaultTargetPlatformOverride = TargetPlatform.windows;
     addTearDown(() => debugDefaultTargetPlatformOverride = null);
@@ -180,5 +186,128 @@ void main() {
 
     expect(session.rememberMe, isFalse);
     expect(storage.values, isEmpty);
+  });
+
+  test(
+    'data requests refresh an expired access token before sending',
+    () async {
+      final requests = <http.Request>[];
+      final client = MockClient((request) async {
+        requests.add(request);
+        if (request.url.path == '/api/v1/auth/login') {
+          return http.Response(
+            jsonEncode({
+              'user': {
+                'id': 'user-1',
+                'email': 'user@example.test',
+                'display_name': 'User',
+                'is_verified': true,
+              },
+              'access_token': 'expired-access',
+              'refresh_token': 'refresh-1',
+              'expires_in': 0,
+            }),
+            200,
+          );
+        }
+        if (request.url.path == '/api/v1/auth/refresh') {
+          expect(jsonDecode(request.body)['refresh_token'], 'refresh-1');
+          return http.Response(
+            jsonEncode({
+              'user': {
+                'id': 'user-1',
+                'email': 'user@example.test',
+                'display_name': 'User',
+                'is_verified': true,
+              },
+              'access_token': 'fresh-access',
+              'refresh_token': 'refresh-2',
+              'expires_in': 900,
+            }),
+            200,
+          );
+        }
+        expect(request.headers['authorization'], 'Bearer fresh-access');
+        return http.Response('{"transactions":[]}', 200);
+      });
+      final auth = ApiAuthService(
+        client: client,
+        storage: _MemorySecureStorage(),
+      );
+      await auth.login(email: 'user@example.test', password: 'password');
+      final api = ApiService(client: client);
+
+      expect(await api.listTransactions(), isEmpty);
+      expect(requests.map((request) => request.url.path), [
+        '/api/v1/auth/login',
+        '/api/v1/auth/refresh',
+        '/api/v1/transactions',
+      ]);
+      expect(ApiService.authToken, 'fresh-access');
+    },
+  );
+
+  test('data requests retry once after a 401 with a rotated token', () async {
+    final requests = <http.Request>[];
+    final client = MockClient((request) async {
+      requests.add(request);
+      if (request.url.path == '/api/v1/auth/login') {
+        return http.Response(
+          jsonEncode({
+            'user': {
+              'id': 'user-1',
+              'email': 'user@example.test',
+              'display_name': 'User',
+              'is_verified': true,
+            },
+            'access_token': 'old-access',
+            'refresh_token': 'refresh-1',
+            'expires_in': 900,
+          }),
+          200,
+        );
+      }
+      if (request.url.path == '/api/v1/auth/refresh') {
+        return http.Response(
+          jsonEncode({
+            'user': {
+              'id': 'user-1',
+              'email': 'user@example.test',
+              'display_name': 'User',
+              'is_verified': true,
+            },
+            'access_token': 'new-access',
+            'refresh_token': 'refresh-2',
+            'expires_in': 900,
+          }),
+          200,
+        );
+      }
+      if (request.headers['authorization'] == 'Bearer old-access') {
+        return http.Response('{"detail":"expired"}', 401);
+      }
+      expect(request.headers['authorization'], 'Bearer new-access');
+      return http.Response('{"transactions":[]}', 200);
+    });
+    final auth = ApiAuthService(
+      client: client,
+      storage: _MemorySecureStorage(),
+    );
+    await auth.login(email: 'user@example.test', password: 'password');
+    final api = ApiService(client: client);
+
+    expect(await api.listTransactions(), isEmpty);
+    expect(
+      requests
+          .where((request) => request.url.path == '/api/v1/transactions')
+          .length,
+      2,
+    );
+    expect(
+      requests
+          .where((request) => request.url.path == '/api/v1/auth/refresh')
+          .length,
+      1,
+    );
   });
 }

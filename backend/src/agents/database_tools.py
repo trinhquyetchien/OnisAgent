@@ -17,6 +17,7 @@ COLLECTIONS = (
     "plans",
     "work_sessions",
     "savings_contributions",
+    "budget_alerts",
     "user_memories",
 )
 
@@ -211,7 +212,20 @@ TOOL_DEFINITIONS = [
                 "properties": {
                     "kind": {
                         "type": "string",
-                        "enum": ["task", "transaction", "budget", "savings_goal", "reminder", "event"],
+                        "enum": [
+                            "task",
+                            "transaction",
+                            "budget",
+                            "debt",
+                            "debt_repayment",
+                            "savings_goal",
+                            "savings_contribution",
+                            "budget_alert",
+                            "plan",
+                            "work_session",
+                            "reminder",
+                            "event",
+                        ],
                     },
                     "record_id": {"type": "string"},
                 },
@@ -547,7 +561,13 @@ def execute_database_tool(
         actions = {
             "transaction": ("transaction_delete", "transactions"),
             "budget": ("budget_delete", "budgets"),
+            "debt": ("debt_delete", "debts"),
+            "debt_repayment": ("debt_repayment_delete", "debt_repayments"),
             "savings_goal": ("savings_delete", "savings_goals"),
+            "savings_contribution": ("savings_contribution_delete", "savings_contributions"),
+            "budget_alert": ("budget_alert_delete", "budget_alerts"),
+            "plan": ("plan_delete", "plans"),
+            "work_session": ("work_session_delete", "work_sessions"),
             "reminder": ("reminder_delete", "reminders"),
         }
         action_collection = actions.get(kind)

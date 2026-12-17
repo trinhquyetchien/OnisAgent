@@ -23,6 +23,7 @@ COPY --chown=app:app alembic ./alembic
 COPY --chown=app:app alembic.ini ./
 COPY --chown=app:app data/intent_100/kev_train.jsonl ./data/intent_100/kev_train.jsonl
 COPY --chown=app:app models/checkpoints/kev/kev_intent_model.joblib ./models/checkpoints/kev/kev_intent_model.joblib
+COPY --chown=app:app models/checkpoints/kev/kev_intent_model_query_delete_111_aug3.joblib ./models/checkpoints/kev/kev_intent_model_query_delete_111_aug3.joblib
 
 USER app
 

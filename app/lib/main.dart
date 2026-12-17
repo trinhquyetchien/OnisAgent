@@ -173,19 +173,30 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
               children: [
                 Container(
                   decoration: BoxDecoration(
-                    color: theme.colorScheme.surface,
+                    color: AppColors.primaryDark,
                     border: Border(
-                      right: BorderSide(
-                        color: theme.colorScheme.outline,
-                        width: 1,
-                      ),
+                      right: BorderSide(color: AppColors.primaryDark, width: 1),
                     ),
                   ),
                   child: NavigationRail(
                     selectedIndex: _selectedIndex,
                     onDestinationSelected: (index) =>
                         setState(() => _selectedIndex = index),
-                    backgroundColor: theme.colorScheme.surface,
+                    backgroundColor: AppColors.primaryDark,
+                    indicatorColor: AppColors.primary,
+                    unselectedIconTheme: const IconThemeData(
+                      color: Color(0xFFB8D1C4),
+                    ),
+                    selectedIconTheme: const IconThemeData(
+                      color: AppColors.lime,
+                    ),
+                    unselectedLabelTextStyle: const TextStyle(
+                      color: Color(0xFFB8D1C4),
+                    ),
+                    selectedLabelTextStyle: const TextStyle(
+                      color: AppColors.lime,
+                      fontWeight: FontWeight.bold,
+                    ),
                     extended: MediaQuery.of(context).size.width >= 1100,
                     minExtendedWidth: 220,
                     leading: Padding(
@@ -198,12 +209,12 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
                           Container(
                             padding: const EdgeInsets.all(8),
                             decoration: BoxDecoration(
-                              color: AppColors.primary,
+                              color: AppColors.lime,
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: const Icon(
                               Icons.bolt_rounded,
-                              color: Colors.white,
+                              color: AppColors.primaryDark,
                               size: 24,
                             ),
                           ),
@@ -217,16 +228,14 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
                                   style: TextStyle(
                                     fontSize: 18,
                                     fontWeight: FontWeight.bold,
-                                    color: theme.colorScheme.onSurface,
+                                    color: Colors.white,
                                   ),
                                 ),
                                 Text(
                                   'AI Task & Finance',
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: isDark
-                                        ? const Color(0xFF94A3B8)
-                                        : const Color(0xFF64748B),
+                                    color: const Color(0xFFB8D1C4),
                                   ),
                                 ),
                               ],
@@ -277,13 +286,13 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
                                       borderRadius: BorderRadius.circular(20),
                                       child: CircleAvatar(
                                         radius: 16,
-                                        backgroundColor: AppColors.primary,
+                                        backgroundColor: AppColors.lime,
                                         child: Text(
                                           initialChar,
                                           style: const TextStyle(
                                             fontSize: 13,
                                             fontWeight: FontWeight.bold,
-                                            color: Colors.white,
+                                            color: AppColors.primaryDark,
                                           ),
                                         ),
                                       ),
@@ -301,7 +310,7 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
                         icon: const Icon(Icons.dashboard_outlined),
                         selectedIcon: Icon(
                           Icons.dashboard_rounded,
-                          color: theme.colorScheme.primary,
+                          color: AppColors.lime,
                         ),
                         label: const Text('Tổng quan'),
                       ),
@@ -309,7 +318,7 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
                         icon: const Icon(Icons.account_balance_wallet_outlined),
                         selectedIcon: Icon(
                           Icons.account_balance_wallet_rounded,
-                          color: theme.colorScheme.primary,
+                          color: AppColors.lime,
                         ),
                         label: const Text('Tài chính'),
                       ),
@@ -326,7 +335,7 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
                           backgroundColor: AppColors.warning,
                           child: Icon(
                             Icons.task_alt_rounded,
-                            color: theme.colorScheme.primary,
+                            color: AppColors.lime,
                           ),
                         ),
                         label: const Text('Công việc'),
@@ -344,7 +353,7 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
                           backgroundColor: AppColors.expense,
                           child: Icon(
                             Icons.alarm_on_rounded,
-                            color: theme.colorScheme.primary,
+                            color: AppColors.lime,
                           ),
                         ),
                         label: const Text('Deadline'),
@@ -353,7 +362,7 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
                         icon: const Icon(Icons.smart_toy_outlined),
                         selectedIcon: Icon(
                           Icons.smart_toy_rounded,
-                          color: theme.colorScheme.primary,
+                          color: AppColors.lime,
                         ),
                         label: const Text('Trợ lý AI'),
                       ),

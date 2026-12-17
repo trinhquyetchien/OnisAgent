@@ -359,7 +359,7 @@ class _AssistantScreenState extends State<AssistantScreen>
 
     return Column(
       children: [
-        // Top Architecture Status Bar
+        // Assistant guidance
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
           decoration: BoxDecoration(
@@ -368,15 +368,17 @@ class _AssistantScreenState extends State<AssistantScreen>
               bottom: BorderSide(color: theme.colorScheme.outline),
             ),
           ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          child: Wrap(
+            spacing: 12,
+            runSpacing: 6,
+            alignment: WrapAlignment.spaceBetween,
             children: [
               const Row(
                 children: [
                   Icon(Icons.bolt_rounded, color: AppColors.primary, size: 16),
                   SizedBox(width: 6),
                   Text(
-                    'Kev Fast Path (~5-12ms)',
+                    'Trò chuyện tự động',
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
@@ -394,7 +396,7 @@ class _AssistantScreenState extends State<AssistantScreen>
                   ),
                   const SizedBox(width: 6),
                   Text(
-                    'Ollama Grounded',
+                    'Duyệt việc quan trọng',
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
@@ -502,7 +504,7 @@ class _AssistantScreenState extends State<AssistantScreen>
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  'Kev Fast Path đang phản xạ (~6ms)...',
+                  'Trợ lý đang xử lý...',
                   style: TextStyle(
                     fontSize: 12,
                     color: isDark ? Colors.grey[400] : Colors.grey[600],

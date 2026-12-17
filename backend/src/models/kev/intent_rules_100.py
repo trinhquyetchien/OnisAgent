@@ -64,6 +64,18 @@ def resolve_100_intent(text: str) -> str | None:
         return "task.create_subtask"
     if _has(value, "xem mot task cu the", "xem chi tiet task", "chi tiet cong viec"):
         return "task.get"
+    if _has(
+        value,
+        "phien lam viec",
+        "buoi lam viec",
+        "lich su lam viec",
+        "thoi gian lam viec",
+        "lam viec nhung phien",
+    ):
+        if _has(value, "xoa", "huy", "bo", "loai"):
+            return "task.delete_work_session"
+        if _has(value, "xem", "liet ke", "danh sach", "tong hop", "nhung", "nao"):
+            return "task.query_work_session"
     if _has(value, "xoa", "huy", "bo cong viec", "bo dau viec") and _has(
         value, "task", "cong viec", "nhiem vu", "dau viec"
     ):
@@ -108,6 +120,64 @@ def resolve_100_intent(text: str) -> str | None:
         return "task.cancel"
     if _has(value, "tao nhac nho", "tao deadline", "them viec", "tao viec"):
         return "task.create"
+    if _has(value, "ke hoach", "plan") and _has(value, "xoa", "huy", "bo", "loai"):
+        return "cross.delete_plan"
+    if _has(value, "ke hoach", "plan") and _has(
+        value, "xem", "liet ke", "danh sach", "tra cuu", "tim lai", "dang luu", "la gi", "dang co"
+    ):
+        return "cross.query_plan"
+    if _has(
+        value,
+        "canh bao ngan sach",
+        "canh bao chi tieu",
+        "nguong canh bao",
+        "nguong canh bao ngan sach",
+        "thong bao ngan sach",
+        "canh bao budget",
+    ):
+        if _has(value, "xoa", "huy", "bo", "loai"):
+            return "finance.delete_budget_alert"
+        if _has(value, "xem", "liet ke", "danh sach", "tra cuu", "nhung", "nao", "dang bat"):
+            return "finance.query_budget_alert"
+    if _has(
+        value,
+        "dong gop tiet kiem",
+        "khoan dong gop",
+        "dong gop vao quy",
+        "khoan gop",
+        "gop tien vao quy",
+        "gop quy",
+        "gop tiet kiem",
+        "lan nap tien",
+        "lich su nap tien",
+        "lich su gop tien",
+        "khoan tich luy",
+    ):
+        if _has(value, "xoa", "huy", "bo", "loai", "go khoan"):
+            return "finance.delete_savings_contribution"
+        if _has(value, "xem", "liet ke", "danh sach", "lich su", "tong hop", "nhung", "nao"):
+            return "finance.query_savings_contributions"
+    if _has(value, "tra no", "thanh toan no", "thu hoi no", "bien nhan tra no"):
+        if _has(value, "xoa", "huy", "bo", "loai"):
+            return "finance.delete_debt_repayment"
+        if _has(
+            value,
+            "xem",
+            "xem lai",
+            "hien thi",
+            "liet ke",
+            "danh sach",
+            "lich su",
+            "tong hop",
+            "bao nhieu",
+            "nhung",
+            "nao",
+        ):
+            return "finance.query_debt_repayments"
+    if _has(value, "khoan no", "mon no", "ban ghi no", "khoan vay", "mon vay") and _has(
+        value, "xoa", "huy", "bo", "loai", "go"
+    ):
+        return "finance.delete_debt"
     if _has(value, "huong dan", "tinh nang gi", "lam duoc nhung gi", "cach su dung", "ma tran") and _has(value, "tro ly", "onis", "len ke hoach", "cong viec"):
         return "system.help"
     if re.search(r"(?:^|[,.!?]\s*)chi\s+\d|\b(?:vua|da|moi)\s+chi\s+\d", value) and _has(value, "tien", "an", "mua", "tra", "het"):

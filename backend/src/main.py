@@ -64,7 +64,13 @@ import jwt
 
 # ----------------- CONSTANTS & PATHS -----------------
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-MODEL_PATH = PROJECT_ROOT / "models" / "checkpoints" / "kev" / "kev_intent_model.joblib"
+_DEFAULT_MODEL = PROJECT_ROOT / "models" / "checkpoints" / "kev" / "kev_intent_model.joblib"
+_EXPANDED_MODEL = PROJECT_ROOT / "models" / "checkpoints" / "kev" / "kev_intent_model_query_delete_111_aug3.joblib"
+_configured_model = os.getenv("KEV_MODEL_PATH", "").strip()
+MODEL_PATH = (
+    Path(_configured_model).expanduser().resolve()
+    if _configured_model else (_EXPANDED_MODEL if _EXPANDED_MODEL.exists() else _DEFAULT_MODEL)
+)
 CONFIDENCE_THRESHOLD = 0.75
 logger = logging.getLogger(__name__)
 
@@ -797,7 +803,7 @@ class HitlApprovalRequest(BaseModel):
     user_id: str = "default_user"
     action: str = Field(
         ...,
-        pattern="^(task_delete|savings_create|loan_apply|transfer|transaction_delete|budget_delete|savings_delete|event_delete|reminder_delete)$",
+        pattern="^(task_delete|savings_create|loan_apply|transfer|transaction_delete|budget_delete|savings_delete|event_delete|reminder_delete|debt_delete|debt_repayment_delete|plan_delete|work_session_delete|savings_contribution_delete|budget_alert_delete)$",
     )
     payload: dict[str, Any] = Field(default_factory=dict)
 
@@ -915,7 +921,7 @@ def create_task(request: TaskRequest, authorization: str | None = Header(default
 def update_task(task_id: str, request: dict[str, Any], authorization: str | None = Header(default=None)):
     user = _resolve_user(authorization)
     user_id = user["id"] if user else "default_user"
-    new_status = str(request.get("status", "pending"))
+    new_status = str(request["status"]) if request.get("status") is not None else None
     item = storage.update_task(user_id, {"task_id": task_id, **request}, new_status)
     if not item:
         raise HTTPException(status_code=404, detail="Không tìm thấy công việc.")
@@ -959,6 +965,24 @@ def create_savings_goal(request: RecordRequest, authorization: str | None = Head
     return {"savings_goal": item}
 
 
+@app.post("/api/v1/savings-goals/{goal_id}/contributions", status_code=status.HTTP_201_CREATED, tags=["Savings"])
+def create_savings_contribution(
+    goal_id: str, request: RecordRequest, authorization: str | None = Header(default=None)
+):
+    user = _resolve_user(authorization)
+    user_id = user["id"] if user else "default_user"
+    try:
+        amount = Decimal(str(request.values.get("amount", "0")))
+        result = storage.record_savings_contribution(user_id, goal_id, amount)
+    except (ValueError, InvalidOperation) as exc:
+        raise HTTPException(status_code=422, detail="Số tiền đóng góp không hợp lệ.") from exc
+    if result is None:
+        raise HTTPException(status_code=404, detail="Không tìm thấy mục tiêu tiết kiệm.")
+    if result.get("error"):
+        raise HTTPException(status_code=409, detail="Số dư mục tiêu không đủ để rút.")
+    return result
+
+
 @app.get("/api/v1/debts", tags=["Debts"])
 def list_debts(authorization: str | None = Header(default=None)):
     user = _resolve_user(authorization)
@@ -972,6 +996,32 @@ def create_debt(request: RecordRequest, authorization: str | None = Header(defau
     user_id = user["id"] if user else "default_user"
     item = storage.add_record("debts", user_id, request.values)
     return {"debt": item}
+
+
+@app.post("/api/v1/debts/{debt_id}/repayments", status_code=status.HTTP_201_CREATED, tags=["Debts"])
+def create_debt_repayment(
+    debt_id: str, request: RecordRequest, authorization: str | None = Header(default=None)
+):
+    user = _resolve_user(authorization)
+    user_id = user["id"] if user else "default_user"
+    debt = storage.get_record("debts", user_id, debt_id)
+    if debt is None:
+        raise HTTPException(status_code=404, detail="Không tìm thấy khoản nợ.")
+    try:
+        amount = Decimal(str(request.values.get("amount", "0")))
+    except (ValueError, InvalidOperation) as exc:
+        raise HTTPException(status_code=422, detail="Số tiền trả không hợp lệ.") from exc
+    if not amount.is_finite() or amount <= 0:
+        raise HTTPException(status_code=422, detail="Số tiền trả phải lớn hơn 0.")
+    result = storage.repay_debt(
+        user_id, str(debt.get("person", "")), str(debt.get("debt_type", "")), amount,
+        debt_id=debt_id,
+    )
+    if result is None:
+        raise HTTPException(status_code=409, detail="Khoản nợ đã đóng hoặc không thể ghi nhận trả nợ.")
+    if result.get("error"):
+        raise HTTPException(status_code=409, detail="Số tiền trả vượt dư nợ còn lại.")
+    return result
 
 
 DOMAIN_RECORD_COLLECTIONS = {
@@ -1037,7 +1087,10 @@ def delete_domain_record(
         raise HTTPException(status_code=404, detail="Không tìm thấy nhóm dữ liệu.")
     user = _resolve_user(authorization)
     user_id = user["id"] if user else "default_user"
-    record = storage.delete_record(collection, user_id, record_id)
+    try:
+        record = storage.delete_record(collection, user_id, record_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
     if record is None:
         raise HTTPException(status_code=404, detail="Không tìm thấy dữ liệu.")
     return {"record": record}
@@ -1106,11 +1159,33 @@ def approve_hitl(request: HitlApprovalRequest, authorization: str | None = Heade
     elif request.action == "transaction_delete":
         if not storage.get_transaction(user_id, str(payload.get("transaction_id", ""))):
             raise HTTPException(status_code=404, detail="Không tìm thấy giao dịch cần xóa.")
-    elif request.action in {"budget_delete", "savings_delete", "reminder_delete"}:
+    elif request.action == "debt_repayment_delete":
+        repayment = storage.get_record(
+            "debt_repayments", user_id, str(payload.get("record_id", ""))
+        )
+        if not repayment:
+            raise HTTPException(status_code=404, detail="Không tìm thấy lần trả nợ cần xóa.")
+        if not storage.get_record("debts", user_id, str(repayment.get("debt_id", ""))):
+            raise HTTPException(status_code=409, detail="Khoản nợ gốc không còn tồn tại.")
+    elif request.action in {
+        "budget_delete",
+        "savings_delete",
+        "reminder_delete",
+        "debt_delete",
+        "plan_delete",
+        "work_session_delete",
+        "savings_contribution_delete",
+        "budget_alert_delete",
+    }:
         collection = {
             "budget_delete": "budgets",
             "savings_delete": "savings_goals",
             "reminder_delete": "reminders",
+            "debt_delete": "debts",
+            "plan_delete": "plans",
+            "work_session_delete": "work_sessions",
+            "savings_contribution_delete": "savings_contributions",
+            "budget_alert_delete": "budget_alerts",
         }[request.action]
         if not storage.get_record(collection, user_id, str(payload.get("record_id", ""))):
             raise HTTPException(status_code=404, detail="Không tìm thấy dữ liệu cần xóa.")
@@ -1130,9 +1205,12 @@ def approve_hitl(request: HitlApprovalRequest, authorization: str | None = Heade
             raise HTTPException(status_code=422, detail="Thông tin kế hoạch vay không hợp lệ.")
         if not principal.is_finite() or principal <= 0 or months <= 0 or not rate.is_finite() or rate < 0:
             raise HTTPException(status_code=422, detail="Thông tin kế hoạch vay không hợp lệ.")
-    approval = storage.approve_and_execute(
-        user_id, request.idempotency_key, request.action, payload,
-    )
+    try:
+        approval = storage.approve_and_execute(
+            user_id, request.idempotency_key, request.action, payload,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
 
     return {"ok": True, "approval": approval}
 
@@ -1245,6 +1323,12 @@ def _run_rag_agent(
             "savings_delete",
             "event_delete",
             "reminder_delete",
+            "debt_delete",
+            "debt_repayment_delete",
+            "plan_delete",
+            "work_session_delete",
+            "savings_contribution_delete",
+            "budget_alert_delete",
         }
         if not isinstance(action, str) or action not in allowed_actions or not isinstance(payload, dict):
             raise HTTPException(
@@ -1780,7 +1864,10 @@ def classify_intent(request: ClassifyRequest, authorization: str | None = Header
         intent = "task.query_today"
 
     if intent != model.classes_[best_idx]:
-        confidence = float(probs[list(model.classes_).index(intent)])
+        if intent in model.classes_:
+            confidence = float(probs[list(model.classes_).index(intent)])
+        elif fast_override:
+            confidence = kev_confidence = 1.0
 
     # If intent belongs to Reasoning Path OR confidence is lower than threshold
     REASONING_INTENTS = {
@@ -1864,7 +1951,10 @@ def chat(request: ChatRequest, authorization: str | None = Header(default=None))
         intent_overridden = False
 
     if intent_overridden and detected_intent != model.classes_[best_idx]:
-        confidence = float(probs[list(model.classes_).index(detected_intent)])
+        if detected_intent in model.classes_:
+            confidence = float(probs[list(model.classes_).index(detected_intent)])
+        else:
+            confidence = kev_confidence = 1.0
 
     # If the session is actively waiting for clarification and confidence is borderline,
     # respect the pending intent

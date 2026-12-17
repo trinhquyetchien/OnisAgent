@@ -156,12 +156,13 @@ class DomainStorage:
             return next((row for row in rows if str(title).casefold() in row.title.casefold()), None)
         return None
 
-    def update_task(self, user_id: str, slots: dict[str, Any], status: str) -> dict[str, Any] | None:
+    def update_task(self, user_id: str, slots: dict[str, Any], status: str | None) -> dict[str, Any] | None:
         with postgres.SessionLocal.begin() as db:
             row = self._find_task(db, user_id, slots)
             if row is None:
                 return None
-            row.status = status
+            if status is not None:
+                row.status = status
             changes = {key: value for key, value in slots.items() if key not in {"task_id", "id", "user_id", "status", "title"}}
             if changes:
                 row.values = {**row.values, **_jsonable(changes)}
@@ -218,8 +219,108 @@ class DomainStorage:
             if row is None:
                 return None
             result = self._record(row)
+            if collection in {"debts", "savings_goals"}:
+                self._delete_child_records(db, user_id, row)
+            elif collection == "savings_contributions":
+                self._reverse_savings_contribution(db, user_id, row)
+            elif collection == "debt_repayments":
+                self._reverse_debt_repayment(db, user_id, row)
             db.delete(row)
             return result
+
+    @staticmethod
+    def _delete_child_records(db: Any, user_id: str, parent: DomainRecord) -> None:
+        child_collection, parent_key = {
+            "debts": ("debt_repayments", "debt_id"),
+            "savings_goals": ("savings_contributions", "goal_id"),
+        }[parent.collection]
+        children = db.scalars(select(DomainRecord).where(
+            DomainRecord.user_id == user_id,
+            DomainRecord.collection == child_collection,
+        )).all()
+        for child in children:
+            if child.values.get(parent_key) == parent.id:
+                db.delete(child)
+
+    @staticmethod
+    def _reverse_savings_contribution(db: Any, user_id: str, contribution: DomainRecord) -> None:
+        goal = db.scalar(select(DomainRecord).where(
+            DomainRecord.user_id == user_id,
+            DomainRecord.collection == "savings_goals",
+            DomainRecord.id == contribution.values.get("goal_id"),
+        ).with_for_update())
+        if goal is None:
+            raise ValueError("Mục tiêu tiết kiệm gốc không còn tồn tại.")
+        contribution_amount = Decimal(str(contribution.values.get("amount", "0")))
+        current_amount = Decimal(str(goal.values.get("current_amount", "0")))
+        new_amount = current_amount - contribution_amount
+        if (not contribution_amount.is_finite() or not current_amount.is_finite()
+                or new_amount < 0):
+            raise ValueError("Không thể xóa khoản góp vì số dư quỹ sẽ không hợp lệ.")
+        goal.values = _jsonable({**goal.values, "current_amount": str(new_amount)})
+        goal.updated_at = _now()
+
+    @staticmethod
+    def _reverse_debt_repayment(db: Any, user_id: str, repayment: DomainRecord) -> None:
+        debt = db.scalar(select(DomainRecord).where(
+            DomainRecord.user_id == user_id,
+            DomainRecord.collection == "debts",
+            DomainRecord.id == repayment.values.get("debt_id"),
+        ).with_for_update())
+        if debt is None:
+            raise ValueError("Khoản nợ gốc không còn tồn tại.")
+        repayment_amount = Decimal(str(repayment.values.get("amount", "0")))
+        original_amount = Decimal(str(debt.values.get("original_amount", "0")))
+        current_amount = Decimal(str(
+            debt.values.get("remaining_amount", debt.values.get("amount", "0"))
+        ))
+        restored_amount = current_amount + repayment_amount
+        if (not repayment_amount.is_finite() or repayment_amount <= 0
+                or not original_amount.is_finite() or not current_amount.is_finite()
+                or restored_amount > original_amount):
+            raise ValueError("Lịch sử trả nợ không khớp với số dư nợ hiện tại.")
+        debt.values = _jsonable({
+            **debt.values,
+            "amount": str(restored_amount),
+            "remaining_amount": str(restored_amount),
+            "status": "open" if restored_amount == original_amount else "partial",
+        })
+        debt.updated_at = _now()
+
+    def record_savings_contribution(
+        self, user_id: str, goal_id: str, amount: Decimal
+    ) -> dict[str, Any] | None:
+        """Update a savings balance and its history in one transaction."""
+        if not amount.is_finite() or amount == 0:
+            raise ValueError("Số tiền đóng góp không hợp lệ.")
+        with postgres.SessionLocal.begin() as db:
+            goal = db.scalar(select(DomainRecord).where(
+                DomainRecord.user_id == user_id,
+                DomainRecord.collection == "savings_goals",
+                DomainRecord.id == goal_id,
+            ).with_for_update())
+            if goal is None:
+                return None
+            current = Decimal(str(goal.values.get("current_amount", "0")))
+            new_amount = current + amount
+            if not current.is_finite() or new_amount < 0:
+                return {"error": "insufficient_balance", "current_amount": str(current)}
+            goal.values = _jsonable({**goal.values, "current_amount": str(new_amount)})
+            goal.updated_at = _now()
+            contribution = DomainRecord(
+                id=f"savings_contributions_{uuid4().hex[:12]}",
+                user_id=user_id,
+                collection="savings_contributions",
+                values=_jsonable({
+                    "goal_id": goal.id,
+                    "goal_name": goal.values.get("title", goal.values.get("goal_name")),
+                    "amount": amount,
+                }),
+                created_at=_now(),
+            )
+            db.add(contribution)
+            db.flush()
+            return {"goal": self._record(goal), "contribution": self._record(contribution)}
 
     def repay_debt(
         self,
@@ -227,6 +328,7 @@ class DomainStorage:
         person: str,
         debt_type: str,
         amount: Any,
+        debt_id: str | None = None,
     ) -> dict[str, Any] | None:
         """Apply a repayment to one matching open debt and persist its receipt atomically."""
         payment_amount = Decimal(str(amount))
@@ -237,7 +339,8 @@ class DomainStorage:
             )).all()
             matches = [
                 row for row in rows
-                if str(row.values.get("person", "")).casefold() == person.casefold()
+                if (debt_id is None or row.id == debt_id)
+                and str(row.values.get("person", "")).casefold() == person.casefold()
                 and row.values.get("debt_type") == debt_type
                 and row.values.get("status", "open") in {"open", "partial"}
             ]
@@ -326,11 +429,34 @@ class DomainStorage:
                     ))
                     if transaction is not None:
                         db.delete(transaction)
-                elif action in {"budget_delete", "savings_delete", "reminder_delete"}:
+                elif action == "debt_repayment_delete":
+                    repayment = db.scalar(select(DomainRecord).where(
+                        DomainRecord.user_id == user_id,
+                        DomainRecord.collection == "debt_repayments",
+                        DomainRecord.id == payload.get("record_id"),
+                    ))
+                    if repayment is not None:
+                        self._reverse_debt_repayment(db, user_id, repayment)
+                        db.delete(repayment)
+                elif action in {
+                    "budget_delete",
+                    "savings_delete",
+                    "reminder_delete",
+                    "debt_delete",
+                    "plan_delete",
+                    "work_session_delete",
+                    "savings_contribution_delete",
+                    "budget_alert_delete",
+                }:
                     collection = {
                         "budget_delete": "budgets",
                         "savings_delete": "savings_goals",
                         "reminder_delete": "reminders",
+                        "debt_delete": "debts",
+                        "plan_delete": "plans",
+                        "work_session_delete": "work_sessions",
+                        "savings_contribution_delete": "savings_contributions",
+                        "budget_alert_delete": "budget_alerts",
                     }[action]
                     record = db.scalar(select(DomainRecord).where(
                         DomainRecord.user_id == user_id,
@@ -338,6 +464,10 @@ class DomainStorage:
                         DomainRecord.id == payload.get("record_id"),
                     ))
                     if record is not None:
+                        if action == "savings_contribution_delete":
+                            self._reverse_savings_contribution(db, user_id, record)
+                        elif action in {"debt_delete", "savings_delete"}:
+                            self._delete_child_records(db, user_id, record)
                         db.delete(record)
                 elif action in {"savings_create", "loan_apply"}:
                     collection = "savings_goals" if action == "savings_create" else "plans"

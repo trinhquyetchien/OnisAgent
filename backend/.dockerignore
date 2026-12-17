@@ -26,3 +26,4 @@ models/checkpoints/*
 !models/checkpoints/kev/
 models/checkpoints/kev/*
 !models/checkpoints/kev/kev_intent_model.joblib
+!models/checkpoints/kev/kev_intent_model_query_delete_111_aug3.joblib

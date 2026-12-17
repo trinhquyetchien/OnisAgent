@@ -14,7 +14,7 @@ def test_100_intent_corpus_has_grouped_holdouts():
     }
     labels = [{item["target"]["intent"] for item in items} for items in rows.values()]
     assert labels[0] == labels[1] == labels[2]
-    assert len(labels[0]) == 100
+    assert len(labels[0]) == 111
     assert NEW_100_INTENTS <= labels[0]
     keys = [{" ".join(item["input"].casefold().split()) for item in items} for items in rows.values()]
     assert not keys[0] & keys[1]
@@ -67,6 +67,24 @@ def test_100_intent_lexical_rules_disambiguate_known_confusions():
         "Liệt kê danh sách việc tag Học tập": "task.query_by_tag",
         "Xem toàn bộ việc của dự án tốt nghiệp VKU": "task.query_by_tag",
         "Nhắc nè: liệt kê giúp tôi các việc sắp đến hạn trong 3 ngày tới giùm với": "task.query_today",
+        "Xóa khoản nợ của Nam khỏi sổ nợ": "finance.delete_debt",
+        "Liệt kê lịch sử các khoản trả nợ": "finance.query_debt_repayments",
+        "Xóa lần trả nợ 200 nghìn cho Nam": "finance.delete_debt_repayment",
+        "Liệt kê các khoản đóng góp vào quỹ tiết kiệm": "finance.query_savings_contributions",
+        "Xóa khoản góp 500 nghìn vào quỹ du lịch": "finance.delete_savings_contribution",
+        "Xem cảnh báo ngân sách đang bật": "finance.query_budget_alert",
+        "Xóa cảnh báo ngân sách ăn uống": "finance.delete_budget_alert",
+        "Liệt kê các phiên làm việc đã ghi": "task.query_work_session",
+        "Xóa phiên làm việc gần nhất": "task.delete_work_session",
+        "Tôi đã làm việc những phiên nào": "task.query_work_session",
+        "Loại khoản vay cũ khỏi sổ theo dõi": "finance.delete_debt",
+        "Hiển thị các lần trả nợ gần đây": "finance.query_debt_repayments",
+        "Xem lại biên nhận thanh toán nợ": "finance.query_debt_repayments",
+        "Tổng hợp những lần góp quỹ tiết kiệm": "finance.query_savings_contributions",
+        "Bỏ cảnh báo budget đã lưu": "finance.delete_budget_alert",
+        "Xem các kế hoạch chi tiêu đã lưu": "cross.query_plan",
+        "Plan chi tiêu đang lưu là gì": "cross.query_plan",
+        "Xóa kế hoạch chi tiêu chuyến đi": "cross.delete_plan",
         "Tôi đã làm việc ba tiếng hôm nay": "task.record_work_session",
         "Đổi priority của task này sang cao": "task.set_priority",
     }

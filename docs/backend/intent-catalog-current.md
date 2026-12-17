@@ -1,10 +1,11 @@
 # Danh mục intent hiện tại
 
-Trang này liệt kê taxonomy của checkpoint Kev đang được nạp tại
-`backend/models/checkpoints/kev/kev_intent_model.joblib`. Danh mục được đối
-chiếu với checkpoint 100 nhãn, checkpoint 59 nhãn và các tập handler trong
-`backend/src/engine/`. Nếu checkpoint được huấn luyện lại, hãy cập nhật danh
-mục bằng danh sách lớp thực tế trong checkpoint.
+Trang này liệt kê 111 nhãn của checkpoint Kev
+`backend/models/checkpoints/kev/kev_intent_model_query_delete_111_aug3.joblib`.
+API ưu tiên checkpoint này khi tệp có mặt; `KEV_MODEL_PATH` có thể chọn tệp khác,
+và bản 100 nhãn là phương án dự phòng. Trạng thái xử lý được đối chiếu với
+`backend/src/engine/`, `backend/src/main.py` và checkpoint. Nếu thay checkpoint,
+hãy đối chiếu lại toàn bộ danh sách lớp.
 
 ## Cách đọc trạng thái
 
@@ -14,21 +15,18 @@ mục bằng danh sách lớp thực tế trong checkpoint.
 - **Đọc / giới hạn:** Handler mở rộng trong `expanded_intents.py` trả dữ liệu
   nội bộ ở những trường hợp hỗ trợ, hoặc báo rõ khi cần nguồn dữ liệu/tích hợp
   chưa có.
-- **Mới, đã có xử lý đọc:** Bổ sung trong checkpoint 100 nhãn; bốn intent này
-  đọc dữ liệu đã lưu trong `intent_100.py`.
+- **Mới, đã có xử lý đọc:** Đọc dữ liệu đã lưu trong `intent_100.py`.
 - **Mới, có handler:** Các intent mới được định tuyến tới handler nghiệp vụ.
   Handler có thể hỏi thêm slot bắt buộc, yêu cầu xác nhận HITL, hoặc nêu rõ
   giới hạn tích hợp; không suy ra thao tác thành công nếu chưa thực hiện.
 
-**Lưu ý:** “100 intent” là số nhãn phân loại, không đồng nghĩa mọi câu hỏi
-đều đủ thông tin để hoàn tất ngay. QA trên 300 câu đạt 300/300 nhãn; 239 câu
-được xử lý ngay, 37 câu hỏi làm rõ slot còn thiếu và 24 thao tác HITL được
-xác nhận qua API. 25 intent thuộc nhóm đọc/giới hạn và 41 intent mới được ép
-qua Fast Path trong luồng chat hiện tại. Các intent kế thừa khác được định tuyến theo quy
-tắc và confidence ở `backend/src/main.py`. Luồng HITL có quy tắc theo từng
-thao tác; không phải mọi thay đổi dữ liệu đều tự động được xác nhận.
+**Lưu ý:** Có nhãn trong checkpoint không đồng nghĩa câu hỏi luôn đủ slot hoặc
+thao tác đã hoàn tất. QA 300 câu của bản 100 nhãn là kết quả lịch sử; xem
+[đánh giá AI](../ai.md). Luồng HITL phụ thuộc từng action; API ghi dữ liệu trực
+tiếp vẫn tồn tại. Intent được định tuyến theo quy tắc và confidence trong
+`backend/src/main.py`.
 
-## Tài chính — 47 intent
+## Tài chính — 54 intent
 
 | Intent | Mục đích | Trạng thái |
 |---|---|---|
@@ -44,7 +42,11 @@ thao tác; không phải mọi thay đổi dữ liệu đều tự động đư�
 | `finance.compare_periods` | So sánh các kỳ tài chính | Đọc / giới hạn |
 | `finance.debt_repay` | Ghi nhận trả/thu hồi nợ | Kế thừa (59) |
 | `finance.delete_budget` | Xóa ngân sách | Mới, có handler |
+| `finance.delete_budget_alert` | Xóa cảnh báo ngân sách | Mới, có handler |
+| `finance.delete_debt` | Xóa khoản nợ và lịch sử trả nợ liên kết | Mới, có handler |
+| `finance.delete_debt_repayment` | Xóa một lần trả nợ và hoàn lại dư nợ | Mới, có handler |
 | `finance.delete_saving_goal` | Xóa mục tiêu tiết kiệm | Mới, có handler |
+| `finance.delete_savings_contribution` | Xóa khoản góp và điều chỉnh số dư quỹ | Mới, có handler |
 | `finance.delete_transaction` | Xóa giao dịch | Mới, có handler |
 | `finance.exchange_rate` | Hỏi tỷ giá | Đọc / giới hạn |
 | `finance.financial_report` | Báo cáo, phân tích tài chính | Kế thừa (59) |
@@ -56,12 +58,15 @@ thao tác; không phải mọi thay đổi dữ liệu đều tự động đư�
 | `finance.market_price` | Hỏi giá thị trường | Đọc / giới hạn |
 | `finance.pay_bill` | Ghi nhận thanh toán hóa đơn | Kế thừa (59) |
 | `finance.query_budget` | Tra cứu ngân sách đã lưu | Đọc / giới hạn |
+| `finance.query_budget_alert` | Tra cứu cảnh báo ngân sách | Mới, đã có xử lý đọc |
 | `finance.query_category_total` | Tổng chi theo danh mục | Đọc / giới hạn |
 | `finance.query_debt` | Tra cứu khoản nợ | Kế thừa (59) |
+| `finance.query_debt_repayments` | Tra cứu lịch sử trả nợ | Mới, đã có xử lý đọc |
 | `finance.query_expense` | Tổng hợp khoản chi đã ghi | Đọc / giới hạn |
 | `finance.query_income` | Tổng hợp khoản thu đã ghi | Đọc / giới hạn |
 | `finance.query_recurring_bills` | Tra cứu hóa đơn định kỳ đã lưu | Đọc / giới hạn |
 | `finance.query_savings_progress` | Tra cứu tiến độ mục tiêu tiết kiệm | Đọc / giới hạn |
+| `finance.query_savings_contributions` | Tra cứu lịch sử góp quỹ | Mới, đã có xử lý đọc |
 | `finance.query_transactions` | Tra cứu lịch sử giao dịch | Kế thừa (59) |
 | `finance.record_debt` | Ghi nhận khoản nợ | Kế thừa (59) |
 | `finance.record_refund` | Ghi nhận khoản hoàn tiền | Mới, có handler |
@@ -80,7 +85,7 @@ thao tác; không phải mọi thay đổi dữ liệu đều tự động đư�
 | `finance.update_transaction` | Sửa giao dịch | Mới, có handler |
 | `finance.withdraw_savings` | Rút tiền từ mục tiêu tiết kiệm | Mới, có handler |
 
-## Công việc và lịch — 42 intent
+## Công việc và lịch — 44 intent
 
 | Intent | Mục đích | Trạng thái |
 |---|---|---|
@@ -95,6 +100,7 @@ thao tác; không phải mọi thay đổi dữ liệu đều tự động đư�
 | `task.delete` | Xóa công việc (API hiện có thể yêu cầu HITL) | Kế thừa (59) |
 | `task.delete_event` | Xóa sự kiện lịch | Mới, có handler |
 | `task.delete_reminder` | Xóa lời nhắc | Mới, có handler |
+| `task.delete_work_session` | Xóa phiên làm việc | Mới, có handler |
 | `task.detect_schedule_conflict` | Phát hiện xung đột lịch | Mới, có handler |
 | `task.estimate_workload` | Ước lượng khối lượng công việc | Đọc / giới hạn |
 | `task.external_calendar` | Tương tác lịch bên ngoài | Đọc / giới hạn |
@@ -114,6 +120,7 @@ thao tác; không phải mọi thay đổi dữ liệu đều tự động đư�
 | `task.query_recurring` | Tra cứu công việc định kỳ | Đọc / giới hạn |
 | `task.query_today` | Tra cứu việc hôm nay | Kế thừa (59) |
 | `task.query_upcoming` | Tra cứu việc sắp đến hạn | Đọc / giới hạn |
+| `task.query_work_session` | Tra cứu phiên làm việc | Mới, đã có xử lý đọc |
 | `task.record_work_session` | Ghi nhận phiên làm việc | Mới, có handler |
 | `task.reopen` | Mở lại công việc đã hoàn tất | Mới, có handler |
 | `task.reschedule` | Dời deadline/lịch công việc | Kế thừa (59) |
@@ -127,12 +134,14 @@ thao tác; không phải mọi thay đổi dữ liệu đều tự động đư�
 | `task.update_event` | Cập nhật sự kiện lịch | Mới, có handler |
 | `task.update_reminder` | Cập nhật lời nhắc | Mới, có handler |
 
-## Giao thoa — 2 intent
+## Giao thoa — 4 intent
 
 | Intent | Mục đích | Trạng thái |
 |---|---|---|
 | `cross.bill_due_reminder` | Nhắc hạn hóa đơn, có thể kèm số tiền | Kế thừa (59) |
+| `cross.delete_plan` | Xóa kế hoạch đã lưu | Mới, có handler |
 | `cross.plan_expense_task` | Lập kế hoạch công việc gắn chi phí | Kế thừa (59) |
+| `cross.query_plan` | Tra cứu kế hoạch đã lưu | Mới, đã có xử lý đọc |
 
 ## Hệ thống và hội thoại — 9 intent
 
@@ -150,10 +159,9 @@ thao tác; không phải mọi thay đổi dữ liệu đều tự động đư�
 
 ## Nguồn triển khai và tài liệu liên quan
 
-- Checkpoint và các lớp: `backend/models/checkpoints/kev/kev_intent_model.joblib`.
-- 41 nhãn mới được xử lý trong `backend/src/engine/intent_100.py`.
+- Checkpoint và các lớp: `backend/models/checkpoints/kev/kev_intent_model_query_delete_111_aug3.joblib`.
+- Các nhãn mở rộng được xử lý trong `backend/src/engine/intent_100.py`.
 - Các handler đọc/giới hạn mở rộng: `backend/src/engine/expanded_intents.py`.
 - Quy tắc phân biệt intent gần nhau: `backend/src/models/kev/intent_rules_100.py`.
 - Định tuyến và handler nghiệp vụ cũ: `backend/src/main.py`.
-- Dữ liệu, phương pháp huấn luyện và giới hạn đánh giá: [Huấn luyện Kev 100 intent](../kev-training-100.md).
-- [Catalog 33 intent ban đầu](intent_catalog.md) là tài liệu thiết kế lịch sử, không phải danh sách đầy đủ của checkpoint hiện tại.
+- Dữ liệu, kết quả và giới hạn đánh giá: [Đánh giá AI](../ai.md).

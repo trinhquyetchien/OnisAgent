@@ -1,40 +1,21 @@
 # Phát triển và kiểm thử
 
-## Điểm vào mã nguồn
-
-| Thư mục/file | Trách nhiệm |
+| Mã nguồn | Trách nhiệm |
 |---|---|
-| `backend/src/main.py` | Route nghiệp vụ, classify/chat, luồng thực thi |
-| `backend/src/api_auth.py` | Route tài khoản, token, OTP |
-| `backend/src/database/domain_storage.py` | Truy vấn/ghi dữ liệu nghiệp vụ theo user |
-| `backend/src/database/postgres.py` | Engine/session PostgreSQL và kiểm tra schema |
-| `backend/src/models/` | SQLAlchemy models |
-| `backend/src/engine/` | Session, slot validation, template phản hồi |
-| `backend/src/agents/` | Ollama và các thành phần suy luận |
-| `backend/src/tools/` | Công cụ tính tiền bằng Decimal |
+| `backend/src/main.py`, `api_auth.py` | API nghiệp vụ, chat, tài khoản |
+| `backend/src/database/`, `models/` | Truy cập và định nghĩa dữ liệu PostgreSQL |
+| `backend/src/engine/`, `agents/`, `tools/` | Intent, slot, RAG/Ollama, công cụ Decimal |
 | `backend/alembic/` | Migration |
-| `app/lib/services/` | API, auth, dữ liệu ứng dụng, voice |
-| `app/lib/screens/` | UI |
+| `app/lib/screens/`, `services/` | Flutter UI và kết nối backend |
 
-## Kiểm thử
-
-Từ `backend/` với dependency đã cài và môi trường test phù hợp:
+Từ `backend/`, sau khi cài `requirements.txt` và chuẩn bị môi trường:
 
 ```bash
-PYTHONPATH=. python -m pytest tests/
+PYTHONPATH=. python -m pytest tests -q
 ```
 
-Bộ test gồm API, auth, domain storage, session/slot, công cụ tính toán, Ollama/agent và chuẩn hóa tiếng Việt. Một số test dùng SQLite tách biệt và fixture mock; chúng không chứng minh migration PostgreSQL trên server thật. Với schema, thử Alembic trên PostgreSQL riêng theo [hướng dẫn migration](backend/development/database-migration-guide.md).
+Test gồm API, xác thực, storage, intent, session, parser và công cụ tính toán. Một số test dùng SQLite cô lập hoặc mock; kiểm chứng migration trên PostgreSQL cần làm riêng theo [quy trình dữ liệu](data.md). Từ `app/` chạy `flutter analyze` và `flutter test`; dùng `bash -n run.sh` cho script khởi chạy. Lệnh có thể bị giới hạn bởi SDK hoặc dependency của máy; khi báo kết quả cần phân biệt lỗi mã với lỗi môi trường.
 
-Từ `app/`:
+Khi đổi endpoint, đồng bộ [API](api.md) và test hợp đồng. Khi đổi schema, cập nhật model, migration và [dữ liệu](data.md). Khi thêm intent, đồng bộ corpus, checkpoint, quy tắc nhận diện, parser/validator, handler, [danh mục](backend/intent-catalog-current.md) và [đánh giá AI](ai.md). Mọi thao tác tiền dùng `Decimal`; mọi route/storage phải lọc theo user. Không đưa secret hoặc `backend/.env` vào repository.
 
-```bash
-flutter analyze
-flutter test
-```
-
-Kiểm tra định dạng shell bằng `bash -n run.sh`. Sau khi chỉnh tài liệu, kiểm tra liên kết tương đối và so lại lệnh/biến môi trường với `run.sh`, Compose, `.env.example`, Pydantic schema và Flutter build define. Khi cập nhật API, cập nhật [API](api.md) và tài liệu chi tiết trong `docs/backend/`; khi đổi bảng, cập nhật [dữ liệu](data.md) và schema/ERD.
-
-## Quy trình thay đổi
-
-Giữ migration độc lập với startup; không dùng `Base.metadata.create_all()` thay Alembic. Kiểm tra quyền truy cập theo user ở route/storage khi thêm endpoint. Dùng `Decimal` cho tính toán tiền ở backend. Khi thêm intent, đồng bộ checkpoint/huấn luyện, parser, validator, handler và tài liệu; một tên trong catalog chưa có handler không có nghĩa là tính năng đã hoàn thành. Không đưa credential hoặc nội dung `backend/.env` vào repository.
+Trước khi báo hoàn tất, kiểm tra `git status`, diff và test/build liên quan; giữ nguyên thay đổi không thuộc việc đang làm. Báo rõ phiên bản checkpoint được đo, tập dữ liệu, số câu và giới hạn của phép đo; không suy diễn chất lượng đầu cuối từ accuracy phân loại.

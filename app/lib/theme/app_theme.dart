@@ -3,38 +3,39 @@ import 'package:google_fonts/google_fonts.dart';
 
 class AppColors {
   // Brand Primary
-  static const Color primary = Color(0xFF6366F1); // Indigo 500
-  static const Color primaryLight = Color(0xFF818CF8); // Indigo 400
-  static const Color primaryDark = Color(0xFF4338CA); // Indigo 700
-  static const Color primarySubtleLight = Color(0xFFEEF2FF); // Indigo 50
-  static const Color primarySubtleDark = Color(0xFF312E81); // Indigo 900
+  static const Color primary = Color(0xFF10533D);
+  static const Color primaryLight = Color(0xFF9DDC73);
+  static const Color primaryDark = Color(0xFF073B2B);
+  static const Color primarySubtleLight = Color(0xFFEAF5E9);
+  static const Color primarySubtleDark = Color(0xFF193F34);
+  static const Color lime = Color(0xFFD0F56A);
 
   // Semantic & Status
-  static const Color accent = Color(0xFF10B981); // Emerald 500
+  static const Color accent = Color(0xFF20A879);
   static const Color expense = Color(0xFFEF4444); // Red 500
   static const Color warning = Color(0xFFF59E0B); // Amber 500
-  static const Color info = Color(0xFF3B82F6); // Blue 500
+  static const Color info = Color(0xFF5699D2);
 
   // Dark Theme Palette
-  static const Color backgroundDark = Color(0xFF0F172A); // Slate 900
-  static const Color surfaceDark = Color(0xFF1E293B); // Slate 800
-  static const Color cardDark = Color(0xFF1E293B); // Slate 800
-  static const Color cardSecondaryDark = Color(0xFF334155); // Slate 700
-  static const Color borderDark = Color(0xFF334155); // Slate 700
-  static const Color borderSubtleDark = Color(0xFF1E293B);
+  static const Color backgroundDark = Color(0xFF0B1814);
+  static const Color surfaceDark = Color(0xFF14251F);
+  static const Color cardDark = Color(0xFF14251F);
+  static const Color cardSecondaryDark = Color(0xFF223A30);
+  static const Color borderDark = Color(0xFF2E493C);
+  static const Color borderSubtleDark = Color(0xFF1B3329);
   static const Color textPrimaryDark = Colors.white;
   static const Color textSecondaryDark = Color(0xFF94A3B8);
   static const Color textMutedDark = Color(0xFF64748B);
 
   // Light Theme Palette
-  static const Color backgroundLight = Color(0xFFF8FAFC); // Slate 50
+  static const Color backgroundLight = Color(0xFFF6F8F3);
   static const Color surfaceLight = Color(0xFFFFFFFF); // White
   static const Color cardLight = Color(0xFFFFFFFF); // White
-  static const Color cardSecondaryLight = Color(0xFFF1F5F9); // Slate 100
-  static const Color borderLight = Color(0xFFE2E8F0); // Slate 200
-  static const Color borderSubtleLight = Color(0xFFF1F5F9);
-  static const Color textPrimaryLight = Color(0xFF0F172A); // Slate 900
-  static const Color textSecondaryLight = Color(0xFF475569); // Slate 600
+  static const Color cardSecondaryLight = Color(0xFFEEF4EC);
+  static const Color borderLight = Color(0xFFDDE8DC);
+  static const Color borderSubtleLight = Color(0xFFEAF1E8);
+  static const Color textPrimaryLight = Color(0xFF14231D);
+  static const Color textSecondaryLight = Color(0xFF55685E);
   static const Color textMutedLight = Color(0xFF94A3B8); // Slate 400
 }
 
@@ -62,7 +63,7 @@ class AppTheme {
         error: AppColors.expense,
         onError: Colors.white,
         outline: AppColors.borderLight,
-        outlineVariant: Color(0xFFF1F5F9),
+        outlineVariant: AppColors.borderSubtleLight,
       ),
       textTheme: baseTextTheme.copyWith(
         headlineMedium: baseTextTheme.headlineMedium?.copyWith(
@@ -98,13 +99,13 @@ class AppTheme {
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(22),
           side: const BorderSide(color: AppColors.borderLight, width: 1),
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: AppColors.surfaceLight,
-        indicatorColor: AppColors.primary.withAlpha(25),
+        indicatorColor: AppColors.lime,
         elevation: 0,
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
@@ -140,7 +141,7 @@ class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: const Color(0xFFF8FAFC),
+        fillColor: AppColors.backgroundLight,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: AppColors.borderLight),
@@ -194,8 +195,8 @@ class AppTheme {
       colorScheme: const ColorScheme.dark(
         primary: AppColors.primary,
         onPrimary: Colors.white,
-        primaryContainer: Color(0xFF312E81),
-        onPrimaryContainer: Color(0xFFE0E7FF),
+        primaryContainer: AppColors.primarySubtleDark,
+        onPrimaryContainer: AppColors.lime,
         secondary: AppColors.accent,
         onSecondary: Colors.white,
         surface: AppColors.surfaceDark,

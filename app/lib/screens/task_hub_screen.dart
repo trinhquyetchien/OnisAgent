@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../services/api_service.dart';
+import '../services/app_data_service.dart';
 import 'domain_records_screen.dart';
 import 'tasks_screen.dart';
 
@@ -174,14 +175,18 @@ class _TaskEventsScreenState extends State<_TaskEventsScreen> {
     }
   }
 
-  Future<void> _createEvent() async {
-    final title = TextEditingController();
-    final startTime = TextEditingController();
-    final location = TextEditingController();
+  Future<void> _createEvent([Map<String, dynamic>? event]) async {
+    final title = TextEditingController(text: event?['title']?.toString());
+    final startTime = TextEditingController(
+      text: event?['start_time']?.toString(),
+    );
+    final location = TextEditingController(
+      text: event?['location']?.toString(),
+    );
     final saved = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Tạo sự kiện'),
+        title: Text(event == null ? 'Tạo sự kiện' : 'Sửa sự kiện'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -213,16 +218,27 @@ class _TaskEventsScreenState extends State<_TaskEventsScreen> {
                 return;
               }
               try {
-                await _api.createTask(
-                  title: title.text.trim(),
-                  deadline: startTime.text.trim(),
-                  category: 'Sự kiện',
-                  extraValues: {
-                    'is_event': true,
-                    'start_time': startTime.text.trim(),
-                    'location': location.text.trim(),
-                  },
-                );
+                final values = {
+                  'is_event': true,
+                  'start_time': startTime.text.trim(),
+                  'location': location.text.trim(),
+                };
+                if (event == null) {
+                  await _api.createTask(
+                    title: title.text.trim(),
+                    deadline: startTime.text.trim(),
+                    category: 'Sự kiện',
+                    extraValues: values,
+                  );
+                } else {
+                  await _api.updateTask(
+                    id: event['id'].toString(),
+                    title: title.text.trim(),
+                    deadline: startTime.text.trim(),
+                    category: 'Sự kiện',
+                    extraValues: values,
+                  );
+                }
                 if (context.mounted) Navigator.pop(context, true);
               } on Exception catch (error) {
                 if (context.mounted) {
@@ -240,7 +256,36 @@ class _TaskEventsScreenState extends State<_TaskEventsScreen> {
     title.dispose();
     startTime.dispose();
     location.dispose();
-    if (saved == true) await _load();
+    if (saved == true) {
+      await _load();
+      await AppDataService().refresh();
+    }
+  }
+
+  Future<void> _deleteEvent(Map<String, dynamic> event) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Xóa sự kiện?'),
+        content: Text(event['title']?.toString() ?? 'Sự kiện'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Hủy'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Xóa'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    await AppDataService().deleteTask(event['id'].toString());
+    if (!mounted) return;
+    final error = AppDataService().errorMessage;
+    await _load();
+    if (mounted && error != null) setState(() => _error = error);
   }
 
   @override
@@ -300,6 +345,16 @@ class _TaskEventsScreenState extends State<_TaskEventsScreen> {
                               .whereType<String>()
                               .where((value) => value.isNotEmpty)
                               .join(' • '),
+                        ),
+                        trailing: PopupMenuButton<String>(
+                          onSelected: (action) {
+                            if (action == 'edit') _createEvent(event);
+                            if (action == 'delete') _deleteEvent(event);
+                          },
+                          itemBuilder: (_) => const [
+                            PopupMenuItem(value: 'edit', child: Text('Sửa')),
+                            PopupMenuItem(value: 'delete', child: Text('Xóa')),
+                          ],
                         ),
                       ),
                     );

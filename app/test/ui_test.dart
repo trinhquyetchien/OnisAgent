@@ -29,6 +29,7 @@ void main() {
 
     await tester.tap(find.text('Trợ lý AI').last);
     await tester.pump(const Duration(milliseconds: 100));
+    expect(tester.takeException(), isNull);
     expect(find.byType(AssistantScreen), findsOneWidget);
   });
 
@@ -38,5 +39,36 @@ void main() {
     expect(find.byType(NavigationRail), findsOneWidget);
     expect(find.byType(NavigationBar), findsNothing);
     expect(find.byType(HomeScreen), findsOneWidget);
+  });
+
+  testWidgets('phone dashboard shows financial charts without overflow', (
+    tester,
+  ) async {
+    await showShell(tester, const Size(390, 844));
+
+    expect(find.text('Dòng tiền 6 tháng'), findsOneWidget);
+    expect(find.text('Chi theo danh mục'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.text('Công việc').last);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.text('Tạo task'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Người phụ trách (tùy chọn)'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    Navigator.of(tester.element(find.text('Tạo công việc mới'))).pop();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    await tester.tap(find.text('Tài chính').last);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.text('Deadline').last);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.text('Trợ lý AI').last);
+    await tester.pump(const Duration(milliseconds: 100));
   });
 }

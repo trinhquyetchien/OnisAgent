@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
 import '../services/api_service.dart';
+import '../services/app_data_service.dart';
 
 enum DomainFieldType { text, amount, date, choice }
 
@@ -88,6 +89,7 @@ class _DomainRecordsScreenState extends State<DomainRecordsScreen> {
               (field.choices.isEmpty ? '' : field.choices.first),
     };
     String? validationError;
+    var saving = false;
 
     final saved = await showDialog<bool>(
       context: context,
@@ -129,58 +131,91 @@ class _DomainRecordsScreenState extends State<DomainRecordsScreen> {
           ),
           actions: [
             TextButton(
-              onPressed: () => Navigator.pop(dialogContext, false),
+              onPressed: saving
+                  ? null
+                  : () => Navigator.pop(dialogContext, false),
               child: const Text('Hủy'),
             ),
             FilledButton(
-              onPressed: () async {
-                final values = <String, dynamic>{};
-                for (final field in widget.fields) {
-                  final value = field.type == DomainFieldType.choice
-                      ? choices[field.key]
-                      : controllers[field.key]!.text.trim();
-                  if (field.required && (value == null || value.isEmpty)) {
-                    setDialogState(
-                      () => validationError =
-                          'Vui lòng nhập ${field.label.toLowerCase()}.',
-                    );
-                    return;
-                  }
-                  if (value == null || value.isEmpty) continue;
-                  if (field.type == DomainFieldType.amount) {
-                    final parsed = double.tryParse(
-                      value.replaceAll(',', '').replaceAll(' ', ''),
-                    );
-                    if (parsed == null || !parsed.isFinite || parsed < 0) {
-                      setDialogState(
-                        () => validationError =
-                            '${field.label} phải là số hợp lệ.',
-                      );
-                      return;
-                    }
-                    values[field.key] = parsed;
-                  } else {
-                    values[field.key] = value;
-                  }
-                }
+              onPressed: saving
+                  ? null
+                  : () async {
+                      final values = <String, dynamic>{};
+                      for (final field in widget.fields) {
+                        final value = field.type == DomainFieldType.choice
+                            ? choices[field.key]
+                            : controllers[field.key]!.text.trim();
+                        if (field.required &&
+                            (value == null || value.isEmpty)) {
+                          setDialogState(
+                            () => validationError =
+                                'Vui lòng nhập ${field.label.toLowerCase()}.',
+                          );
+                          return;
+                        }
+                        if (value == null || value.isEmpty) continue;
+                        if (field.type == DomainFieldType.date &&
+                            DateTime.tryParse(value) == null) {
+                          setDialogState(
+                            () => validationError =
+                                '${field.label} phải có định dạng YYYY-MM-DD.',
+                          );
+                          return;
+                        }
+                        if (field.type == DomainFieldType.amount) {
+                          final parsed = double.tryParse(
+                            value.replaceAll(',', '').replaceAll(' ', ''),
+                          );
+                          if (parsed == null ||
+                              !parsed.isFinite ||
+                              parsed < 0) {
+                            setDialogState(
+                              () => validationError =
+                                  '${field.label} phải là số hợp lệ.',
+                            );
+                            return;
+                          }
+                          values[field.key] = parsed;
+                        } else if (field.type == DomainFieldType.choice &&
+                            (value == 'true' || value == 'false')) {
+                          values[field.key] = value == 'true';
+                        } else {
+                          values[field.key] = value;
+                        }
+                      }
 
-                try {
-                  if (record == null) {
-                    await _api.createDomainRecord(widget.collection, values);
-                  } else {
-                    await _api.updateDomainRecord(
-                      widget.collection,
-                      record['id'].toString(),
-                      values,
-                    );
-                  }
-                  if (dialogContext.mounted) {
-                    Navigator.pop(dialogContext, true);
-                  }
-                } on Exception catch (error) {
-                  setDialogState(() => validationError = error.toString());
-                }
-              },
+                      setDialogState(() {
+                        saving = true;
+                        validationError = null;
+                      });
+                      try {
+                        if (record == null) {
+                          await _api.createDomainRecord(
+                            widget.collection,
+                            values,
+                          );
+                        } else {
+                          await _api.updateDomainRecord(
+                            widget.collection,
+                            record['id'].toString(),
+                            values,
+                          );
+                        }
+                        if (dialogContext.mounted) {
+                          Navigator.pop(dialogContext, true);
+                        }
+                      } on Exception catch (error) {
+                        if (dialogContext.mounted) {
+                          setDialogState(
+                            () => validationError = error.toString(),
+                          );
+                        }
+                      } finally {
+                        if (dialogContext.mounted) {
+                          setDialogState(() => saving = false);
+                        }
+                      }
+                    },
               child: const Text('Lưu'),
             ),
           ],
@@ -190,7 +225,10 @@ class _DomainRecordsScreenState extends State<DomainRecordsScreen> {
     for (final controller in controllers.values) {
       controller.dispose();
     }
-    if (saved == true) await _load();
+    if (saved == true) {
+      await _load();
+      await AppDataService().refresh();
+    }
   }
 
   Widget _buildField(
@@ -258,6 +296,7 @@ class _DomainRecordsScreenState extends State<DomainRecordsScreen> {
     try {
       await _api.deleteDomainRecord(widget.collection, record['id'].toString());
       await _load();
+      await AppDataService().refresh();
     } on Exception catch (error) {
       if (mounted) setState(() => _error = error.toString());
     }

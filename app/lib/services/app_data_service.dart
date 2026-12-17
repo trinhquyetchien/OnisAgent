@@ -21,6 +21,7 @@ class AppDataService extends ChangeNotifier {
   final List<ChatMessage> _messages = [];
   bool _isLoading = false;
   String? _errorMessage;
+  int _userDataGeneration = 0;
 
   List<TransactionItem> get transactions => List.unmodifiable(_transactions);
   List<TaskItem> get tasks => List.unmodifiable(_tasks);
@@ -58,36 +59,31 @@ class AppDataService extends ChangeNotifier {
       : (completedTasksCount / _tasks.length).clamp(0.0, 1.0);
 
   Future<void> refresh() async {
+    final generation = _userDataGeneration;
     _isLoading = true;
     _errorMessage = null;
     notifyListeners();
     try {
-      _transactions = (await _apiService.listTransactions())
-          .map((item) => TransactionItem.fromJson(_asObject(item)))
-          .toList();
-      _tasks = (await _apiService.listTasks())
-          .map((item) => TaskItem.fromJson(_asObject(item)))
-          .toList();
-      _savingsGoals = (await _apiService.listSavingsGoals())
-          .map((item) => SavingsGoal.fromJson(_asObject(item)))
-          .toList();
-      _debts = (await _apiService.listDebts()).map(_asObject).toList();
+      await _loadRemoteLists(generation);
     } on Exception catch (error) {
-      _errorMessage = error.toString();
+      if (generation == _userDataGeneration) _errorMessage = error.toString();
     } finally {
-      _isLoading = false;
-      notifyListeners();
+      if (generation == _userDataGeneration) {
+        _isLoading = false;
+        notifyListeners();
+      }
     }
   }
 
   Future<void> addTransaction(TransactionItem item) async {
-    await _perform(() async {
+    await _perform((generation) async {
       final result = await _apiService.createTransaction(
         amount: item.amount,
         type: item.type,
         description: item.description,
         category: item.category,
       );
+      if (generation != _userDataGeneration) return;
       _transactions.insert(
         0,
         TransactionItem.fromJson(_nestedObject(result, 'transaction')),
@@ -97,7 +93,7 @@ class AppDataService extends ChangeNotifier {
   }
 
   Future<void> updateTransaction(TransactionItem item) async {
-    await _perform(() async {
+    await _perform((generation) async {
       final result = await _apiService.updateTransaction(
         id: item.id,
         amount: item.amount,
@@ -105,6 +101,7 @@ class AppDataService extends ChangeNotifier {
         description: item.description,
         category: item.category,
       );
+      if (generation != _userDataGeneration) return;
       final updated = TransactionItem.fromJson(
         _nestedObject(result, 'transaction'),
       );
@@ -120,13 +117,14 @@ class AppDataService extends ChangeNotifier {
     TransactionItem transaction,
     String correctedCategory,
   ) async {
-    await _perform(() async {
+    await _perform((generation) async {
       await _apiService.correctTransactionCategory(
         transactionId: transaction.id,
         rawDescription: transaction.description,
         predictedCategory: transaction.category,
         correctedCategory: correctedCategory,
       );
+      if (generation != _userDataGeneration) return;
       final index = _transactions.indexWhere(
         (item) => item.id == transaction.id,
       );
@@ -146,15 +144,16 @@ class AppDataService extends ChangeNotifier {
   }
 
   Future<void> deleteTransaction(String id) async {
-    await _perform(() async {
+    await _perform((generation) async {
       await _apiService.deleteTransaction(id);
+      if (generation != _userDataGeneration) return;
       _transactions.removeWhere((transaction) => transaction.id == id);
       notifyListeners();
     });
   }
 
   Future<void> addTask(TaskItem task) async {
-    await _perform(() async {
+    await _perform((generation) async {
       final result = await _apiService.createTask(
         title: task.title,
         description: task.description,
@@ -162,8 +161,39 @@ class AppDataService extends ChangeNotifier {
         priority: task.priority.name,
         category: task.category,
         isImportant: task.isImportant,
+        extraValues: {
+          if (task.assignee != null) 'assignee': task.assignee,
+          if (task.recurrence != null) 'recurrence': task.recurrence,
+          if (task.parentId != null) 'parent_id': task.parentId,
+        },
       );
+      if (generation != _userDataGeneration) return;
       _tasks.insert(0, TaskItem.fromJson(_nestedObject(result, 'task')));
+      notifyListeners();
+    });
+  }
+
+  Future<void> editTask(TaskItem task) async {
+    await _perform((generation) async {
+      final result = await _apiService.updateTask(
+        id: task.id,
+        title: task.title,
+        description: task.description ?? '',
+        deadline: task.deadline?.toIso8601String(),
+        priority: task.priority.name,
+        isImportant: task.isImportant,
+        category: task.category,
+        extraValues: {
+          'assignee': task.assignee,
+          'recurrence': task.recurrence,
+          'parent_id': task.parentId,
+        },
+      );
+      if (generation != _userDataGeneration) return;
+      final index = _tasks.indexWhere((item) => item.id == task.id);
+      if (index >= 0) {
+        _tasks[index] = TaskItem.fromJson(_nestedObject(result, 'task'));
+      }
       notifyListeners();
     });
   }
@@ -172,19 +202,21 @@ class AppDataService extends ChangeNotifier {
     final index = _tasks.indexWhere((task) => task.id == id);
     if (index < 0) return;
     final task = _tasks[index];
-    await _perform(() async {
+    await _perform((generation) async {
       final result = await _apiService.updateTask(
         id: id,
         status: task.isCompleted ? 'pending' : 'completed',
       );
+      if (generation != _userDataGeneration) return;
       _tasks[index] = TaskItem.fromJson(_nestedObject(result, 'task'));
       notifyListeners();
     });
   }
 
   Future<void> deleteTask(String id) async {
-    await _perform(() async {
+    await _perform((generation) async {
       final result = await _apiService.deleteTask(id);
+      if (generation != _userDataGeneration) return;
       if (result['requires_hitl'] == true) {
         _addHitlProposal(
           action: 'task_delete',
@@ -202,13 +234,14 @@ class AppDataService extends ChangeNotifier {
   }
 
   Future<void> addSavingsGoal(SavingsGoal goal) async {
-    await _perform(() async {
+    await _perform((generation) async {
       final result = await _apiService.createSavingsGoal(
         title: goal.title,
         targetAmount: goal.targetAmount,
         currentAmount: goal.currentAmount,
         deadlineDate: goal.deadlineDate.toIso8601String(),
       );
+      if (generation != _userDataGeneration) return;
       _savingsGoals.add(
         SavingsGoal.fromJson(_nestedObject(result, 'savings_goal')),
       );
@@ -222,13 +255,14 @@ class AppDataService extends ChangeNotifier {
     required String debtType,
     String? note,
   }) async {
-    await _perform(() async {
+    await _perform((generation) async {
       final result = await _apiService.createDebt(
         person: person,
         amount: amount,
         debtType: debtType,
         note: note,
       );
+      if (generation != _userDataGeneration) return;
       _debts.add(_nestedObject(result, 'debt'));
       notifyListeners();
     });
@@ -237,12 +271,13 @@ class AppDataService extends ChangeNotifier {
   Future<void> approveHitlProposal(String proposalId) async {
     final proposal = _findProposal(proposalId);
     if (proposal == null) return;
-    await _perform(() async {
+    await _perform((generation) async {
       await _apiService.approveHitl(
         idempotencyKey: proposal.idempotencyKey,
         action: proposal.actionType,
         payload: proposal.payload,
       );
+      if (generation != _userDataGeneration) return;
       proposal.status = HitlStatus.approved;
       if (proposal.actionType == 'task_delete' &&
           proposal.payload['task_id'] != null) {
@@ -250,9 +285,9 @@ class AppDataService extends ChangeNotifier {
           (task) => task.id == proposal.payload['task_id'].toString(),
         );
       } else {
-        await _loadRemoteLists();
+        await _loadRemoteLists(generation);
       }
-      notifyListeners();
+      if (generation == _userDataGeneration) notifyListeners();
     });
   }
 
@@ -271,6 +306,19 @@ class AppDataService extends ChangeNotifier {
   void clearChatHistory() {
     if (_messages.isEmpty) return;
     _messages.clear();
+    notifyListeners();
+  }
+
+  /// Clear all cached data when the authenticated account changes.
+  void clearUserData() {
+    _userDataGeneration++;
+    _transactions = [];
+    _tasks = [];
+    _savingsGoals = [];
+    _debts = [];
+    _messages.clear();
+    _isLoading = false;
+    _errorMessage = null;
     notifyListeners();
   }
 
@@ -297,27 +345,36 @@ class AppDataService extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> _loadRemoteLists() async {
-    _transactions = (await _apiService.listTransactions())
+  Future<void> _loadRemoteLists(int generation) async {
+    final transactions = (await _apiService.listTransactions())
         .map((item) => TransactionItem.fromJson(_asObject(item)))
         .toList();
-    _tasks = (await _apiService.listTasks())
+    if (generation != _userDataGeneration) return;
+    final tasks = (await _apiService.listTasks())
         .map((item) => TaskItem.fromJson(_asObject(item)))
         .toList();
-    _savingsGoals = (await _apiService.listSavingsGoals())
+    if (generation != _userDataGeneration) return;
+    final savingsGoals = (await _apiService.listSavingsGoals())
         .map((item) => SavingsGoal.fromJson(_asObject(item)))
         .toList();
-    _debts = (await _apiService.listDebts()).map(_asObject).toList();
+    if (generation != _userDataGeneration) return;
+    final debts = (await _apiService.listDebts()).map(_asObject).toList();
+    if (generation != _userDataGeneration) return;
+    _transactions = transactions;
+    _tasks = tasks;
+    _savingsGoals = savingsGoals;
+    _debts = debts;
   }
 
-  Future<void> _perform(Future<void> Function() action) async {
+  Future<void> _perform(Future<void> Function(int generation) action) async {
+    final generation = _userDataGeneration;
     _errorMessage = null;
     try {
-      await action();
+      await action(generation);
     } on Exception catch (error) {
-      _errorMessage = error.toString();
+      if (generation == _userDataGeneration) _errorMessage = error.toString();
     } finally {
-      notifyListeners();
+      if (generation == _userDataGeneration) notifyListeners();
     }
   }
 

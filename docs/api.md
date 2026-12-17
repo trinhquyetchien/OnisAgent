@@ -1,56 +1,56 @@
 # API hiện tại
 
-Base URL cục bộ: `http://127.0.0.1:8000`. Các route nghiệp vụ ở `/api/v1`. Swagger tại `/docs` và OpenAPI JSON tại `/openapi.json` là nguồn hợp đồng chi tiết theo phiên bản đang chạy. Route dữ liệu, classify và chat yêu cầu `Authorization: Bearer <access_token>` khi `AUTH_REQUIRED=true` (mặc định).
+Base URL cục bộ: `http://127.0.0.1:8000`; route nghiệp vụ bắt đầu bằng `/api/v1`. Swagger tại `/docs` và JSON schema tại `/openapi.json` mô tả kiểu dữ liệu chính xác của bản chạy. Route dữ liệu, classify và chat yêu cầu `Authorization: Bearer <access_token>` khi `AUTH_REQUIRED=true` (mặc định). User ID được lấy từ token.
 
 ## Xác thực
 
-| Method | Route | Chức năng |
+| Method | Route dưới `/api/v1/auth` | Chức năng |
 |---|---|---|
-| POST | `/api/v1/auth/register` | Đăng ký, gửi OTP email; HTTP 201 |
-| POST | `/api/v1/auth/login` | Đăng nhập email/mật khẩu |
-| POST | `/api/v1/auth/google` | Xác minh Google ID token |
-| POST | `/api/v1/auth/refresh` | Đổi refresh token lấy cặp token mới |
-| POST | `/api/v1/auth/logout`, `/logout-all` | Thu hồi session hiện tại hoặc tất cả |
-| GET | `/api/v1/auth/me` | Người dùng hiện tại |
-| POST | `/api/v1/auth/verify-email`, `/resend-verification` | Xác minh/gửi lại OTP |
-| POST | `/api/v1/auth/forgot-password`, `/verify-reset-token`, `/reset-password` | Khôi phục mật khẩu |
-| POST | `/api/v1/auth/change-password` | Đổi mật khẩu khi đã đăng nhập |
+| POST | `/register`, `/login`, `/google` | Đăng ký (201), đăng nhập mật khẩu hoặc xác minh Google ID token |
+| POST | `/refresh`, `/logout`, `/logout-all` | Đổi cặp token, thu hồi một hoặc mọi refresh session |
+| GET | `/me` | Tài khoản hiện tại |
+| POST | `/verify-email`, `/resend-verification` | Xác minh email hoặc gửi OTP mới |
+| POST | `/forgot-password`, `/verify-reset-token`, `/reset-password` | Khôi phục mật khẩu |
+| POST | `/change-password` | Đổi mật khẩu khi đã đăng nhập |
 
-Ví dụ đăng nhập: `{"email":"user@example.com","password":"StrongPass123!"}`. Response gồm `user`, `access_token`, `refresh_token`, `token_type`. Access token mặc định sống 15 phút; refresh token mặc định 30 ngày. OTP cần SMTP; Compose gửi đến Mailpit. Xem [chi tiết xác thực](backend/api/authentication.md).
+Ví dụ `POST /login`: `{"email":"user@example.com","password":"StrongPass123!"}`. Response có `user`, `access_token`, `refresh_token`, `token_type`, `expires_in`. Access JWT mặc định 15 phút; refresh token mặc định 30 ngày, được lưu dạng hash ở server và đổi sau mỗi lần refresh. Dùng lại refresh token đã thu hồi sẽ thu hồi các session của user. Client lưu refresh token trong secure storage; access token ở bộ nhớ. OTP sáu chữ số gắn với email: xác minh email hết hạn sau 10 phút, đặt lại mật khẩu sau 30 phút. `verify-email` và `verify-reset-token` nhận `{"email":"...","token":"123456"}`. SMTP lỗi trả 503; đăng ký có thể đã tạo tài khoản, khi đó dùng `resend-verification`. Google ID token phải khớp `GOOGLE_WEB_CLIENT_ID`; tài khoản cùng email không tự liên kết với Google identity.
 
-## Sức khỏe và trợ lý
+## Health và trợ lý
 
-| Method | Route | Body / kết quả |
+| Method | Route | Kết quả |
 |---|---|---|
-| GET | `/`, `/health`, `/api/v1/health` | Thông tin dịch vụ; health kiểm tra PostgreSQL và báo trạng thái model |
+| GET | `/`, `/health`, `/api/v1/health` | Thông tin dịch vụ; health kiểm tra PostgreSQL và trạng thái checkpoint |
 | POST | `/api/v1/intent/classify` | `{"text":"..."}` → intent, confidence, route, latency, raw_slots |
-| POST | `/api/v1/chat` | `ChatRequest` → `ChatResponse` |
+| POST | `/api/v1/chat` | Văn bản, trạng thái, slots, data và gợi ý trả lời |
 
 Ví dụ chat:
 
 ```json
-{
-  "session_id": "conversation-1",
-  "text": "Hôm nay tôi có việc gì?",
-  "response_mode": "text"
-}
+{"session_id":"conversation-1","text":"Hôm nay tôi có việc gì?","response_mode":"text"}
 ```
 
-`ChatRequest` còn nhận `slots` (object), `user_confirmed` (boolean, mặc định false), `idempotency_key` (string) và `user_id` cho chế độ không xác thực. `response_mode` nhận `text` hoặc `voice`; voice chỉ thay cách tạo câu trả lời, không gửi audio. `ChatResponse` có `session_id`, `intent`, `confidence`, `route`, `status`, `message`, `reply`, `quick_replies`, `slots`, `data`, `requires_hitl`, `latency_ms`. Trạng thái gồm `READY`, `NEED_CLARIFICATION`, `BLOCKED`, `FAILED`. Khi thiếu Kev checkpoint, classify/chat trả 503.
+`ChatRequest` còn nhận `slots` (object), `user_confirmed` (boolean), `idempotency_key` (string) và `user_id` cho chế độ không xác thực. `response_mode` là `text` hoặc `voice`; voice vẫn gửi transcript, không gửi audio. `ChatResponse` có `session_id`, `intent`, `confidence`, `route`, `status`, `message`, `reply`, `quick_replies`, `slots`, `data`, `requires_hitl`, `latency_ms`. `status` có thể là `READY`, `NEED_CLARIFICATION`, `BLOCKED`, `FAILED`. Classify/chat trả 503 nếu thiếu checkpoint.
 
-## Nghiệp vụ
+## Dữ liệu nghiệp vụ
 
 | Method | Route | Ghi chú |
 |---|---|---|
-| GET, POST | `/api/v1/transactions` | Danh sách, tạo giao dịch; POST cần `amount > 0`, `type` income/expense/transfer, `description` |
-| GET, PATCH, DELETE | `/api/v1/transactions/{transaction_id}` | Đọc, sửa, xóa giao dịch của user |
-| POST | `/api/v1/transactions/corrections` | Ghi nhận sửa danh mục dự đoán và cập nhật giao dịch |
-| GET, POST | `/api/v1/tasks` | Danh sách (`status_filter`), tạo task với `title` |
-| PATCH, DELETE | `/api/v1/tasks/{task_id}` | Sửa task; DELETE trả `BLOCKED`, không xóa ngay |
-| GET, POST | `/api/v1/savings-goals` | Danh sách/tạo record; POST body `{"values":{...}}` |
-| GET, POST | `/api/v1/debts` | Danh sách/tạo record; POST body `{"values":{...}}` |
-| POST | `/api/v1/hitl/approve` | Phê duyệt action với `idempotency_key`, `action`, `payload` |
+| GET, POST | `/api/v1/transactions` | Liệt kê/tạo giao dịch; POST yêu cầu `amount > 0`, type `income`, `expense` hoặc `transfer`, và description |
+| GET, PATCH, DELETE | `/api/v1/transactions/{id}` | Đọc, sửa, xóa trực tiếp giao dịch thuộc user |
+| POST | `/api/v1/transactions/corrections` | Ghi sửa nhãn danh mục và cập nhật giao dịch |
+| GET, POST | `/api/v1/tasks` | Liệt kê (`status_filter`) hoặc tạo task |
+| PATCH, DELETE | `/api/v1/tasks/{id}` | Sửa task; DELETE trả `BLOCKED`, không xóa ngay |
+| GET, POST | `/api/v1/savings-goals`, `/api/v1/debts` | Liệt kê/tạo record; POST nhận `{"values":{...}}` |
+| POST | `/api/v1/savings-goals/{id}/contributions` | Góp hoặc rút quỹ với `{"values":{"amount":"25000"}}`; số âm là rút, cập nhật số dư và lịch sử cùng lúc |
+| POST | `/api/v1/debts/{id}/repayments` | Ghi trả nợ với `{"values":{"amount":"25000"}}`; cập nhật dư nợ và lịch sử cùng lúc |
+| GET, POST | `/api/v1/records/{collection}` | Liệt kê/tạo record mở rộng |
+| PATCH, DELETE | `/api/v1/records/{collection}/{id}` | Sửa/xóa record mở rộng thuộc user |
+| POST | `/api/v1/hitl/approve` | Duyệt action bằng `idempotency_key`, `action`, `payload` |
 
-`/hitl/approve` chấp nhận `task_delete`, `savings_create`, `loan_apply`, `transfer`, `balance_override`, `bulk_delete`. Idempotency key là duy nhất theo user. `DELETE /transactions/{id}` là xóa trực tiếp theo code hiện tại; các endpoint POST tạo savings/debt cũng ghi trực tiếp. Vì vậy client phải áp đúng luồng xác nhận của từng route thay vì giả định mọi thao tác nhạy cảm đều tự chặn.
+`collection` được phép: `budgets`, `debts`, `debt_repayments`, `savings_goals`, `reminders`, `plans`, `work_sessions`, `savings_contributions`, `budget_alerts`, `user_memories`. Luồng xóa khoản góp và trả nợ điều chỉnh số dư liên quan; nếu lịch sử không nhất quán, API trả 409. Xóa khoản nợ hoặc mục tiêu tiết kiệm xóa cả lịch sử con tương ứng.
 
-Số tiền nhận bằng `Decimal` ở backend và lưu `NUMERIC(20,4)` trong PostgreSQL. Client nên gửi dạng chuỗi thập phân khi cần giữ độ chính xác. Response giao dịch được chuẩn hóa theo [storage](data.md). Chi tiết kiểu dữ liệu đọc từ Pydantic schema trong `backend/src/main.py` hoặc OpenAPI của bản chạy.
+Để ghi khoản góp quỹ hoặc lần trả nợ mới, dùng hai route chuyên biệt ở trên thay vì `POST /records/{collection}`; chúng kiểm tra số dư và ghi hai bản ghi trong một giao dịch.
+
+HITL hiện chấp nhận `task_delete`, `savings_create`, `loan_apply`, `transfer`, `transaction_delete`, `budget_delete`, `savings_delete`, `event_delete`, `reminder_delete`, `debt_delete`, `debt_repayment_delete`, `plan_delete`, `work_session_delete`, `savings_contribution_delete`, `budget_alert_delete`. Cùng key và user trả lại approval cũ, không thực thi lại. Chỉ dùng action/payload do bước đề xuất xác nhận tạo ra và kiểm tra `requires_hitl` trước khi gọi; các endpoint CRUD trực tiếp không tự đi qua HITL.
+
+Số tiền dùng `Decimal` ở backend; `transactions.amount` lưu `NUMERIC(20,4)`. Client nên gửi chuỗi thập phân khi cần giữ chính xác. Xem [dữ liệu](data.md) và Pydantic schema trong `backend/src/main.py` cho từng trường.
