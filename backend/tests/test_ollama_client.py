@@ -31,6 +31,38 @@ def test_ollama_client_is_available_live_or_mock():
     assert isinstance(res, bool)
 
 
+def test_intent_selection_retries_malformed_first_model_reply():
+    client = OllamaClient()
+    malformed = MagicMock()
+    malformed.json.return_value = {"message": {"content": "not json"}}
+    valid = MagicMock()
+    valid.json.return_value = {
+        "message": {"content": '{"intent":"finance.query_expense"}'},
+    }
+
+    with patch("httpx.Client.post", side_effect=[malformed, valid]) as post:
+        intent = client.select_intent(
+            "tôi đã chi gì", ["finance.query_expense", "finance.query_transactions"],
+        )
+
+    assert intent == "finance.query_expense"
+    assert post.call_count == 2
+
+
+def test_slot_extraction_retries_invalid_first_shape():
+    client = OllamaClient()
+    malformed = MagicMock()
+    malformed.json.return_value = {"message": {"content": '{"slots":[]}'}}
+    valid = MagicMock()
+    valid.json.return_value = {"message": {"content": '{"slots":{"amount":35000}}'}}
+
+    with patch("httpx.Client.post", side_effect=[malformed, valid]) as post:
+        slots = client.extract_intent_slots("mới nợ 35k", "finance.record_debt")
+
+    assert slots == {"amount": 35000}
+    assert post.call_count == 2
+
+
 def test_ollama_generate_reasoning_response_fallback_on_error():
     client = OllamaClient(base_url="http://127.0.0.1:99999", timeout=0.1)
     prompt = "Phân tích tài chính cá nhân giúp tôi"

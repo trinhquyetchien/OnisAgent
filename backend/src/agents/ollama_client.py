@@ -60,6 +60,35 @@ class OllamaClient:
         except Exception:
             return False
 
+    def _structured_reply(
+        self, messages: list[dict[str, str]], *, num_ctx: int,
+        validator: Callable[[Any], bool],
+    ) -> Any:
+        """Retry one malformed model answer before failing the chat request."""
+        for attempt in range(2):
+            request_messages = list(messages)
+            if attempt:
+                request_messages.append({
+                    "role": "user",
+                    "content": "Câu trả lời trước không hợp lệ. Chỉ trả JSON đúng cấu trúc và giá trị được yêu cầu.",
+                })
+            with httpx.Client(timeout=self.timeout) as client:
+                response = client.post(f"{self.base_url}/api/chat", json={
+                    "model": self.model, "messages": request_messages,
+                    "format": "json", "stream": False,
+                    "options": {"temperature": 0.0, "num_ctx": num_ctx},
+                })
+                response.raise_for_status()
+            try:
+                parsed = json.loads(response.json()["message"]["content"])
+            except (KeyError, TypeError, ValueError):
+                logger.warning("Ollama returned malformed structured JSON (attempt %s/2)", attempt + 1)
+                continue
+            if validator(parsed):
+                return parsed
+            logger.warning("Ollama returned invalid structured data (attempt %s/2)", attempt + 1)
+        raise RuntimeError("Invalid structured model response after retry")
+
     def extract_intent_slots(
         self, prompt: str, intent: str, history: list[dict[str, str]] | None = None,
     ) -> dict[str, Any]:
@@ -95,16 +124,11 @@ class OllamaClient:
             "intent": intent, "text": prompt,
             "current_datetime": datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).isoformat(),
         }, ensure_ascii=False)})
-        with httpx.Client(timeout=self.timeout) as client:
-            response = client.post(f"{self.base_url}/api/chat", json={
-                "model": self.model, "messages": messages, "format": "json", "stream": False,
-                "options": {"temperature": 0.0, "num_ctx": 2048},
-            })
-            response.raise_for_status()
-        try:
-            parsed = json.loads(response.json()["message"]["content"])
-        except (KeyError, TypeError, ValueError) as exc:
-            raise RuntimeError("Invalid structured slot extraction") from exc
+        parsed = self._structured_reply(
+            messages, num_ctx=2048,
+            validator=lambda value: isinstance(value, dict)
+            and isinstance(value.get("slots", value), dict),
+        )
         slots = parsed.get("slots", parsed) if isinstance(parsed, dict) else None
         if not isinstance(slots, dict):
             raise RuntimeError("Invalid structured slot extraction")
@@ -147,19 +171,12 @@ class OllamaClient:
         }]
         messages.extend(self._recent_history(history))
         messages.append({"role": "user", "content": prompt})
-        with httpx.Client(timeout=self.timeout) as client:
-            response = client.post(f"{self.base_url}/api/chat", json={
-                "model": self.model, "messages": messages, "format": "json", "stream": False,
-                "options": {"temperature": 0.0, "num_ctx": 4096},
-            })
-            response.raise_for_status()
-        try:
-            selected = json.loads(response.json()["message"]["content"])["intent"]
-        except (KeyError, TypeError, ValueError) as exc:
-            raise RuntimeError("Invalid LLM intent selection") from exc
-        if selected not in allowed_intents:
-            raise RuntimeError("LLM selected an unknown intent")
-        return selected
+        parsed = self._structured_reply(
+            messages, num_ctx=4096,
+            validator=lambda value: isinstance(value, dict)
+            and value.get("intent") in allowed_intents,
+        )
+        return parsed["intent"]
 
     def generate_reasoning_response(
         self,
