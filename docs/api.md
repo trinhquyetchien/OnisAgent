@@ -29,7 +29,7 @@ Ví dụ chat:
 {"session_id":"conversation-1","text":"Hôm nay tôi có việc gì?","response_mode":"text"}
 ```
 
-`ChatRequest` còn nhận `slots` (object), `user_confirmed` (boolean), `idempotency_key` (string) và `user_id` cho chế độ không xác thực. `response_mode` là `text` hoặc `voice`; voice vẫn gửi transcript, không gửi audio. `ChatResponse` có `session_id`, `intent`, `confidence`, `route`, `status`, `message`, `reply`, `quick_replies`, `slots`, `data`, `requires_hitl`, `latency_ms`. Chat dùng route `LLM_TOOL_PATH`; `intent` hiển thị tool do agent chọn (`tool.<name>`) hoặc `llm.response`, còn dự đoán Kev chỉ nằm trong `data.kev_prediction`/`data.kev_confidence`. Confidence chat bằng 0 vì Kev không chấm độ tin cậy cho lựa chọn tool. `/intent/classify` chỉ chạy Kev diagnostics và trả `ADVISORY_ONLY` cùng `raw_slots` rỗng. Thiếu checkpoint chỉ làm classify trả 503; chat cần Ollama sẵn có.
+`ChatRequest` còn nhận `slots` (object), `user_confirmed` (boolean), `idempotency_key` (string) và `user_id` cho chế độ không xác thực. `response_mode` là `text` hoặc `voice`; voice vẫn gửi transcript, không gửi audio. `ChatResponse` có `session_id`, `intent`, `confidence`, `route`, `status`, `message`, `reply`, `quick_replies`, `slots`, `data`, `requires_hitl`, `latency_ms`. Chat trả `KEV_INTENT_PATH` khi confidence Kev từ 0,75 trở lên, hoặc `LLM_INTENT_PATH` khi thấp hơn. Cả hai nhánh dùng bước trích tham số JSON và validator trước khi gọi handler. Thiếu checkpoint Kev trả 503.
 
 ## Dữ liệu nghiệp vụ
 

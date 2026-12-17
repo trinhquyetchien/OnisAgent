@@ -9,6 +9,7 @@ import json
 import logging
 from datetime import date, datetime
 from typing import Any, Callable
+from zoneinfo import ZoneInfo
 import httpx
 
 from src.config import load_settings
@@ -58,6 +59,74 @@ class OllamaClient:
                 return res.status_code == 200
         except Exception:
             return False
+
+    def extract_intent_slots(
+        self, prompt: str, intent: str, history: list[dict[str, str]] | None = None,
+    ) -> dict[str, Any]:
+        """Extract parameters for a fixed Kev intent without reclassifying it."""
+        messages = [{
+            "role": "system",
+            "content": (
+                "Trích tham số từ câu tiếng Việt cho intent đã cố định. "
+                "Chỉ trả JSON object chứa key slots (object). Không chọn intent khác. "
+                "Số tiền là VND; 35k = 35000. Không đoán dữ liệu thiếu. "
+                "Diễn giải ngày tương đối theo current_datetime trong dữ liệu đầu vào. "
+                "debt_type: borrow khi người dùng nợ người khác, lend khi người khác nợ người dùng; "
+                "nếu không rõ thì bỏ trống. Các trường có thể dùng: amount, category, note, "
+                "source, person, debt_type, title, deadline, keyword, transaction_id, "
+                "task_id, goal_name, target_amount, principal, annual_rate, term_months, "
+                "from_account, to_account, limit_amount."
+            ),
+        }]
+        messages.extend(self._recent_history(history))
+        messages.append({"role": "user", "content": json.dumps({
+            "intent": intent, "text": prompt,
+            "current_datetime": datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).isoformat(),
+        }, ensure_ascii=False)})
+        with httpx.Client(timeout=self.timeout) as client:
+            response = client.post(f"{self.base_url}/api/chat", json={
+                "model": self.model, "messages": messages, "format": "json", "stream": False,
+                "options": {"temperature": 0.0, "num_ctx": 2048},
+            })
+            response.raise_for_status()
+        try:
+            parsed = json.loads(response.json()["message"]["content"])
+        except (KeyError, TypeError, ValueError) as exc:
+            raise RuntimeError("Invalid structured slot extraction") from exc
+        slots = parsed.get("slots") if isinstance(parsed, dict) else None
+        if not isinstance(slots, dict):
+            raise RuntimeError("Invalid structured slot extraction")
+        return {key: value for key, value in slots.items() if value is not None}
+
+    def select_intent(
+        self, prompt: str, allowed_intents: list[str],
+        history: list[dict[str, str]] | None = None,
+    ) -> str:
+        """Choose one catalog intent when Kev is below the routing threshold."""
+        messages = [{
+            "role": "system",
+            "content": (
+                "Chọn đúng một intent để xử lý yêu cầu tiếng Việt. Chỉ trả JSON "
+                '{"intent":"<tên intent>"}. Không tạo tên ngoài danh sách. '
+                "Nếu người dùng hỏi, chọn intent đọc; nếu yêu cầu ghi, chọn intent ghi. "
+                f"Danh sách: {json.dumps(allowed_intents, ensure_ascii=False)}"
+            ),
+        }]
+        messages.extend(self._recent_history(history))
+        messages.append({"role": "user", "content": prompt})
+        with httpx.Client(timeout=self.timeout) as client:
+            response = client.post(f"{self.base_url}/api/chat", json={
+                "model": self.model, "messages": messages, "format": "json", "stream": False,
+                "options": {"temperature": 0.0, "num_ctx": 4096},
+            })
+            response.raise_for_status()
+        try:
+            selected = json.loads(response.json()["message"]["content"])["intent"]
+        except (KeyError, TypeError, ValueError) as exc:
+            raise RuntimeError("Invalid LLM intent selection") from exc
+        if selected not in allowed_intents:
+            raise RuntimeError("LLM selected an unknown intent")
+        return selected
 
     def generate_reasoning_response(
         self,

@@ -41,6 +41,8 @@ from src.engine.response_templates import (
     template_task_complete,
 )
 from src.engine.session_manager import SessionManager
+from src.engine.slot_validator import SlotValidator
+from src.schemas.base import ExecutionStatus
 from src.config import load_settings
 from src.engine.expanded_intents import EXPANDED_READ_ONLY_INTENTS, execute_expanded_intent
 from src.engine.intent_100 import NEW_100_INTENTS, execute_intent_100
@@ -66,6 +68,7 @@ MODEL_PATH = (
     if _configured_model else (_EXPANDED_MODEL if _EXPANDED_MODEL.exists() else _DEFAULT_MODEL)
 )
 logger = logging.getLogger(__name__)
+CONFIDENCE_THRESHOLD = 0.75
 
 
 def _task_due_datetime(task: dict[str, Any]) -> datetime | None:
@@ -214,7 +217,7 @@ class ClassifyRequest(BaseModel):
 class ClassifyResponse(BaseModel):
     intent: str
     confidence: float
-    route: str  # LLM_TOOL_PATH
+    route: str  # KEV_INTENT_PATH or LLM_INTENT_PATH
     latency_ms: float
     raw_slots: dict[str, Any] = Field(default_factory=dict)
 
@@ -1344,7 +1347,7 @@ def classify_intent(request: ClassifyRequest, authorization: str | None = Header
     confidence = float(probs[best_idx])
     latency_ms = (time.perf_counter() - start) * 1000
     # This endpoint reports Kev only; chat uses the LLM tool agent.
-    route = "ADVISORY_ONLY"
+    route = "KEV_INTENT_PATH" if confidence >= CONFIDENCE_THRESHOLD else "LLM_INTENT_PATH"
     raw_slots: dict[str, Any] = {}
 
     return ClassifyResponse(
@@ -1358,11 +1361,7 @@ def classify_intent(request: ClassifyRequest, authorization: str | None = Header
 
 @app.post("/api/v1/chat", response_model=ChatResponse, tags=["Chat Agent"])
 def chat(request: ChatRequest, authorization: str | None = Header(default=None)):
-    """Route every user utterance through LLM schema-based tool selection.
-
-    Kev predicts an advisory intent for observability only. The LLM interprets the
-    full utterance and chooses a database tool and its structured arguments.
-    """
+    """Dispatch confident Kev intents; let the LLM choose on low confidence."""
     auth_user = _resolve_user(authorization)
     user_id = auth_user["id"] if auth_user else request.user_id
 
@@ -1379,21 +1378,111 @@ def chat(request: ChatRequest, authorization: str | None = Header(default=None))
     model = get_kev_model()
     detected_intent = "unknown"
     confidence = 0.0
+    if model is None:
+        raise HTTPException(status_code=503, detail="Kev Intent Classifier is not loaded.")
     if model is not None:
         normalized_text = normalize_vietnamese_text(request.text)
         probs = model.predict_proba([normalized_text])[0]
         best_idx = int(np.argmax(probs))
         detected_intent = model.classes_[best_idx]
         confidence = float(probs[best_idx])
-    return _run_rag_agent(
-        request=request,
-        user_id=user_id,
-        intent=detected_intent,
-        confidence=confidence,
-        slots=request.slots,
-        history=recent_history,
-        started_at=start,
-    )
+    route = "KEV_INTENT_PATH"
+    if confidence < CONFIDENCE_THRESHOLD:
+        route = "LLM_INTENT_PATH"
+        try:
+            detected_intent = ollama_client.select_intent(
+                request.text, list(model.classes_), recent_history,
+            )
+        except httpx.HTTPError as exc:
+            raise HTTPException(status_code=503, detail="Không thể suy luận intent.") from exc
+        except RuntimeError as exc:
+            raise HTTPException(status_code=502, detail="Intent do mô hình chọn không hợp lệ.") from exc
+    if detected_intent:
+        try:
+            extracted = ollama_client.extract_intent_slots(
+                request.text, detected_intent, recent_history,
+            )
+        except httpx.HTTPError as exc:
+            raise HTTPException(status_code=503, detail="Không thể trích tham số cho intent.") from exc
+        except RuntimeError as exc:
+            raise HTTPException(status_code=502, detail="Tham số intent không hợp lệ.") from exc
+        extracted.update(request.slots or {})
+        action = SlotValidator.validate(detected_intent, extracted)
+        action_slots = action.slots or extracted
+        if detected_intent in {"finance.record_debt", "finance.debt_repay"} and action_slots.get("debt_type") not in {"lend", "borrow"}:
+            reply = "Đây là khoản bạn vay của người đó hay bạn cho họ vay?"
+            return _record_chat_response(ChatResponse(
+                session_id=request.session_id, intent=detected_intent,
+                confidence=round(confidence, 4), route=route,
+                status="NEED_CLARIFICATION", message=reply, reply=reply,
+                slots=action_slots, latency_ms=round((time.perf_counter() - start) * 1000, 2),
+            ), request.session_id, user_id)
+        if action.status != ExecutionStatus.READY:
+            reply = (
+                action.clarification.message if action.clarification
+                else action.message or "Vui lòng bổ sung thông tin cần thiết."
+            )
+            return _record_chat_response(ChatResponse(
+                session_id=request.session_id, intent=detected_intent,
+                confidence=round(confidence, 4), route=route,
+                status="NEED_CLARIFICATION" if action.status == ExecutionStatus.NEED_CLARIFICATION else "FAILED",
+                message=reply, reply=reply, slots=action_slots,
+                latency_ms=round((time.perf_counter() - start) * 1000, 2),
+            ), request.session_id, user_id)
+        if detected_intent in {"system.general_chat", "task.plan_schedule", "finance.financial_report"}:
+            context = {"intent": detected_intent, "slots": action_slots}
+            if detected_intent != "system.general_chat":
+                context["summary"] = {key: str(value) for key, value in storage.summary(user_id).items()}
+                context["tasks"] = storage.list_tasks(user_id, status="pending")[-10:]
+            reply = ollama_client.generate_reasoning_response(
+                request.text, context=context, history=recent_history,
+                voice_mode=request.response_mode == "voice",
+            )
+            return _record_chat_response(ChatResponse(
+                session_id=request.session_id, intent=detected_intent,
+                confidence=round(confidence, 4), route=route, status="READY",
+                message=reply, reply=reply, slots=action_slots,
+                data={"provider": "ollama", "intent_source": "kev" if route == "KEV_INTENT_PATH" else "llm"},
+                latency_ms=round((time.perf_counter() - start) * 1000, 2),
+            ), request.session_id, user_id)
+        approval_actions = {
+            "task.delete": "task_delete",
+            "finance.transfer": "transfer",
+            "finance.savings_goal": "savings_create",
+            "finance.loan_installment_plan": "loan_apply",
+            "finance.loan.calculate": "loan_apply",
+        }
+        if detected_intent in approval_actions:
+            reply = "Hãy xác nhận thao tác trước khi ghi dữ liệu."
+            return _record_chat_response(ChatResponse(
+                session_id=request.session_id, intent=detected_intent,
+                confidence=round(confidence, 4), route=route,
+                status="BLOCKED", message=reply, reply=reply, slots=action_slots,
+                data={
+                    "requires_confirmation": True,
+                    "hitl_action": approval_actions[detected_intent],
+                    "hitl_payload": action_slots,
+                    "idempotency_key": request.idempotency_key or uuid4().hex,
+                },
+                requires_hitl=True, latency_ms=round((time.perf_counter() - start) * 1000, 2),
+            ), request.session_id, user_id)
+        reply, data, quick_replies = execute_fast_path_action(detected_intent, action_slots, user_id)
+        response_status = (
+            "NEED_CLARIFICATION" if data and data.get("needs_clarification")
+            else "FAILED" if data and (data.get("implemented") is False or data.get("unhandled"))
+            else "READY"
+        )
+        if data and data.get("requires_confirmation") and not request.user_confirmed:
+            response_status = "BLOCKED"
+        return _record_chat_response(ChatResponse(
+            session_id=request.session_id, intent=detected_intent,
+            confidence=round(confidence, 4), route=route,
+            status=response_status, message=reply, reply=reply,
+            quick_replies=quick_replies, slots=action_slots, data=data,
+            requires_hitl=response_status == "BLOCKED",
+            latency_ms=round((time.perf_counter() - start) * 1000, 2),
+        ), request.session_id, user_id)
+
 
 
 if __name__ == "__main__":

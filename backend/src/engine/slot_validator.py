@@ -81,7 +81,7 @@ class SlotValidator:
         # fall through as READY without checking required action fields.
         required_slots = {
             "finance.transfer": ("amount", "from_account", "to_account"),
-            "finance.record_debt": ("amount", "person"),
+            "finance.record_debt": ("amount", "person", "debt_type"),
             "finance.debt_repay": ("amount", "person"),
             "finance.update_budget": ("limit_amount",),
             "task.create_recurring": ("title",),
